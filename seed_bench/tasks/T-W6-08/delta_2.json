@@ -1,0 +1,34 @@
+{
+  "edit_type": "material_and_parameter_shift",
+  "edit_summary": "Use a satin cobalt finish and set speed_m_s to 2.15. Recompute motion and depth.",
+  "material": "satin cobalt",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "count": 6,
+    "sphere_mass_kg": 0.7,
+    "sphere_radius_m": 0.6,
+    "start_x_m": -6.28,
+    "speed_m_s": 2.15,
+    "domino_mass_kg": 1,
+    "domino_size_m": [
+      0.34,
+      2.24,
+      1
+    ],
+    "first_pivot_x_m": -3.2,
+    "pitches_m": [
+      1.32,
+      1.62,
+      1.35,
+      1.58,
+      1.4
+    ],
+    "gravity_model": "hinged_slender_rod",
+    "restitution": 0.55,
+    "domino_restitution": 0,
+    "floor_restitution": 0,
+    "table_y_m": 0
+  },
+  "edit_scope": "global"
+}

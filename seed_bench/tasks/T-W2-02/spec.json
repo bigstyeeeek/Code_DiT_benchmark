@@ -1,0 +1,74 @@
+{
+  "task_id": "T-W2-02",
+  "workflow": 2,
+  "archetype": "cloud_inversion",
+  "title": "Valley inversion",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "cool dawn",
+  "palette": [
+    "#38577a",
+    "#8faec7",
+    "#e1f7ff"
+  ],
+  "phenomenon_domain": "meteorological",
+  "subject": "low fog spilling rightward through a saddle below two peaks",
+  "comparator": {
+    "saddle": [
+      424,
+      220
+    ],
+    "peaks": [
+      [
+        222,
+        80
+      ],
+      [
+        661,
+        104
+      ]
+    ],
+    "front_x": [
+      200,
+      692
+    ],
+    "curl_px": 30,
+    "layers": 8
+  },
+  "scene_prompt": "Show low fog spilling rightward through a saddle below two peaks in cool dawn. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Two dark summits bracket a saddle at (424,220). Keep the sky clear above the peaks. Keep a locked viewpoint and exclude lettering.",
+  "timing": "At 0 fog pools on the left. Cross the saddle around 40 and curl down the far slope through 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "meteorological",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track fog front displacement against a stable landmark to separate genuine valley inversion motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "fog front displacement",
+      "summit visibility",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "summit outlines",
+      "saddle position",
+      "flow direction"
+    ]
+  }
+}

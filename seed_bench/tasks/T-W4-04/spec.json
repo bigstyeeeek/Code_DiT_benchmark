@@ -1,0 +1,88 @@
+{
+  "task_id": "T-W4-04",
+  "workflow": 4,
+  "archetype": "monolith_to_pill",
+  "title": "Rounding monolith",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "shape_library": {
+    "monolith": {
+      "half_extents": [
+        0.42,
+        0.9
+      ]
+    },
+    "pill": {
+      "half_extents": [
+        0.46,
+        1
+      ],
+      "corner_radius": 0.46
+    },
+    "rounded_square": {
+      "half_extents": [
+        0.75,
+        0.75
+      ],
+      "corner_radius": 0.21
+    }
+  },
+  "start_shape": "monolith",
+  "end_shape": "pill",
+  "sides": 2,
+  "start_color": "#eff8ff",
+  "color": "#83f3b9",
+  "center": [
+    424,
+    240
+  ],
+  "radius": 156,
+  "background": "#0c1827",
+  "transition": "signed_distance",
+  "wave_orders": [
+    5,
+    9
+  ],
+  "wave_amplitudes_px": [
+    21,
+    10
+  ],
+  "wave_phase_rad": [
+    12,
+    -16
+  ],
+  "scene_prompt": "Melt a silver monolith through rippling liquid metal into a pill (#83f3b9) centered on navy. Use a locked front camera, soft overhead light and no text.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "FiVE-Bench",
+      "CodingVBench"
+    ],
+    "category": "human-created / monolith_to_pill",
+    "capability_axes": [
+      "anchor fidelity",
+      "metamorphic amplitude",
+      "temporal coherence"
+    ],
+    "design_rationale": "The monolith boundary must reorganize into a pill. Endpoint overlap alone cannot rule out a cut."
+  },
+  "verification": {
+    "automated_family": "anchor_and_transition",
+    "primary_gates": [
+      "first/last mask IoU",
+      "target order and tint",
+      "intermediate motion",
+      "cut detection"
+    ],
+    "invariants": [
+      "the first silhouette",
+      "anchor scale and center",
+      "unlettered navy background"
+    ]
+  }
+}

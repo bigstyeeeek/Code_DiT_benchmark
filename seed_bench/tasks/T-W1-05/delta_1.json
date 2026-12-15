@@ -1,0 +1,13 @@
+{
+  "edit_type": "timing_update",
+  "edit_summary": "Change Mix start_pct to 15, end_pct to 52.",
+  "box": [
+    244,
+    178,
+    476,
+    223
+  ],
+  "row": "Mix",
+  "start_pct": 15,
+  "end_pct": 52
+}

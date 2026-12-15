@@ -1,0 +1,58 @@
+{
+  "task_id": "T-W1-01",
+  "workflow": 1,
+  "archetype": "vertical_bars",
+  "title": "Regional volume",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Place the heading at (84,48), labels at y=430 and target values 23 px above each top. The camera and lighting are fixed.",
+  "timing": "At frame 0 show the values above a common baseline. Height is round(3 * value * min(1,1.4*f/80)). Hold from 58 to 80.",
+  "baseline": 400,
+  "width": 96,
+  "centers": [
+    160,
+    336,
+    512,
+    688
+  ],
+  "scale": 3,
+  "heading": "REGIONAL VOLUME",
+  "growth_rate": 1.4,
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / vertical_bars",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Equal normalized growth exposes row swaps even when final heights are correct."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "bar height",
+      "synchronous growth",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "baseline y=400",
+      "96 px widths",
+      "unselected columns fixed"
+    ]
+  }
+}

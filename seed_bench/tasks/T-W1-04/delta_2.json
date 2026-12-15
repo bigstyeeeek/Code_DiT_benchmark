@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change Disk value to 37, color to #ff7892.",
+  "box": [
+    566,
+    152,
+    763,
+    349
+  ],
+  "row": "Disk",
+  "value": 37,
+  "color": "#ff7892"
+}

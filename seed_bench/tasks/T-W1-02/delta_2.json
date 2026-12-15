@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change Ship value to 48, color to #ff7892.",
+  "box": [
+    176,
+    329,
+    790,
+    382
+  ],
+  "row": "Ship",
+  "value": 48,
+  "color": "#ff7892"
+}

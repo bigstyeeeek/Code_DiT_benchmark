@@ -1,0 +1,15 @@
+{
+  "edit_type": "unit_and_palette_conversion",
+  "edit_summary": "Display STORAGE in m3 at precision 2 with an amber trace.",
+  "box": [
+    32,
+    304,
+    816,
+    464
+  ],
+  "unit": "m3",
+  "color": "#ffae52",
+  "display_scale": 0.001,
+  "display_offset": 0,
+  "decimals": 2
+}

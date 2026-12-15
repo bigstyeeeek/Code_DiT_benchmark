@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under violet twilight with matching sky or background, subject and highlights.",
+  "light": "violet twilight",
+  "palette": [
+    "#44345d",
+    "#314377",
+    "#dcc7ff"
+  ],
+  "edit_scope": "global"
+}

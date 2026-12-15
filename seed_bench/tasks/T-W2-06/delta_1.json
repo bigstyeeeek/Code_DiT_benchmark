@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under honey afternoon light with matching sky or background, subject and highlights.",
+  "light": "honey afternoon light",
+  "palette": [
+    "#625842",
+    "#d7ad63",
+    "#fff3cd"
+  ],
+  "edit_scope": "global"
+}

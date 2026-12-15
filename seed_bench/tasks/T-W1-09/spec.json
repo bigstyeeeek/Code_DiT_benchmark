@@ -1,0 +1,91 @@
+{
+  "task_id": "T-W1-09",
+  "workflow": 1,
+  "archetype": "orbital_clockwork",
+  "title": "Orbital telemetry",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Place an ID and integer angle in degrees for each orbit inside the inner ring. Place three colored status badges in a left column. Start angles run clockwise from twelve.",
+  "timing": "Advance each angle by omega_deg_s*f/16 modulo 360. At 40 check 2.5 seconds of travel. Continue through 80 without a reset at wraparound.",
+  "center": [
+    424,
+    250
+  ],
+  "radii": [
+    64,
+    118,
+    172
+  ],
+  "node_radius": 9,
+  "hud_centers": [
+    [
+      424,
+      220
+    ],
+    [
+      424,
+      250
+    ],
+    [
+      424,
+      280
+    ]
+  ],
+  "badge_centers": [
+    [
+      116,
+      170
+    ],
+    [
+      116,
+      250
+    ],
+    [
+      116,
+      330
+    ]
+  ],
+  "badge_size": [
+    144,
+    44
+  ],
+  "scene_prompt": "Rotate three nodes at different speeds around a common center on navy with live angle readings and status badges. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / orbital_clockwork",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Local badge edits and a separate speed edit test whether motion can change without changing ring geometry."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "angular speed",
+      "angle wrap",
+      "badge identity",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "three fixed radii",
+      "badge positions",
+      "unselected speeds"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task_id": "T-W2-05",
+  "workflow": 2,
+  "archetype": "ember_plume",
+  "title": "Rising embers",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "dim red firelight",
+  "palette": [
+    "#190f16",
+    "#e45727",
+    "#ffea86"
+  ],
+  "phenomenon_domain": "thermodynamics",
+  "subject": "sparks spiraling upward and fading over a glowing coal bed",
+  "comparator": {
+    "source_box": [
+      283,
+      384,
+      565,
+      433
+    ],
+    "particles": 96,
+    "lifetime_frames": [
+      19,
+      43
+    ],
+    "drift_px": 45,
+    "rise_px": 330
+  },
+  "scene_prompt": "Show sparks spiraling upward and fading over a glowing coal bed in dim red firelight. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Confine the bright source to a central bed near the bottom. Keep the upper field dark. Keep a locked viewpoint and exclude lettering.",
+  "timing": "From 0 emit small groups at irregular offsets. By 40 older sparks fade above new ones. Continue the turnover to 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "Physics-IQ Verified",
+      "ChronoMagic-Bench",
+      "CodingVBench"
+    ],
+    "category": "thermodynamics",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track spark rise against a stable landmark to separate genuine rising embers motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "spark rise",
+      "intensity decay",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "coal bed outline",
+      "upward bias",
+      "fading trails"
+    ]
+  }
+}

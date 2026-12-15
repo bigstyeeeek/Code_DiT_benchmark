@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change Orders value to 840, color to #ffae52.",
+  "box": [
+    72,
+    88,
+    404,
+    248
+  ],
+  "row": "Orders",
+  "value": 840,
+  "color": "#ffae52"
+}

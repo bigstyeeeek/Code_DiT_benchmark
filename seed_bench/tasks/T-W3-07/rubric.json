@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W3-07",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Transcribe the distance heading, values and units at frames 0, 25, 40, 55 and 80, including punctuation.",
+    "Does the rising curve agree with the readout while the road bend stays fixed? Cite any jump or camera shift."
+  ],
+  "edit_question": "Does the requested edit persist across all sampled frames? Report any unrelated changes outside the edit target.",
+  "scoring_anchors": {
+    "0": "The requested desert traverse evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

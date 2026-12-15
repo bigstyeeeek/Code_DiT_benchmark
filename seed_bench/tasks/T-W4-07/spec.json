@@ -1,0 +1,104 @@
+{
+  "task_id": "T-W4-07",
+  "workflow": 4,
+  "archetype": "twin_to_diamond",
+  "title": "Twin fusion",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "shape_library": {
+    "twin_disks": {
+      "centers": [
+        [
+          -0.55,
+          0
+        ],
+        [
+          0.55,
+          0
+        ]
+      ],
+      "radius": 0.45
+    },
+    "diamond": {
+      "vertices": [
+        [
+          0,
+          -1
+        ],
+        [
+          0.74,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -0.74,
+          0
+        ]
+      ]
+    },
+    "hexagon": {
+      "regular": 6
+    }
+  },
+  "start_shape": "twin_disks",
+  "end_shape": "diamond",
+  "sides": 4,
+  "start_color": "#eff8ff",
+  "color": "#94eadf",
+  "center": [
+    424,
+    240
+  ],
+  "radius": 156,
+  "background": "#0c1827",
+  "transition": "signed_distance",
+  "wave_orders": [
+    5,
+    9
+  ],
+  "wave_amplitudes_px": [
+    21,
+    10
+  ],
+  "wave_phase_rad": [
+    12,
+    -16
+  ],
+  "scene_prompt": "Melt two silver disks through rippling liquid metal into a diamond (#94eadf) centered on navy. Use a locked front camera, soft overhead light and no text.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "FiVE-Bench",
+      "CodingVBench"
+    ],
+    "category": "human-created / twin_to_diamond",
+    "capability_axes": [
+      "anchor fidelity",
+      "metamorphic amplitude",
+      "temporal coherence"
+    ],
+    "design_rationale": "The twin disks boundary must reorganize into a diamond. Endpoint overlap alone cannot rule out a cut."
+  },
+  "verification": {
+    "automated_family": "anchor_and_transition",
+    "primary_gates": [
+      "first/last mask IoU",
+      "target order and tint",
+      "intermediate motion",
+      "cut detection"
+    ],
+    "invariants": [
+      "the first silhouette",
+      "anchor scale and center",
+      "unlettered navy background"
+    ]
+  }
+}

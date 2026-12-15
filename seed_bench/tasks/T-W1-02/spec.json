@@ -1,0 +1,64 @@
+{
+  "task_id": "T-W1-02",
+  "workflow": 1,
+  "archetype": "horizontal_bars",
+  "title": "Quota progress",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Anchor row names at x=150 right aligned. Draw 520 px tracks, 44 px tall, and fixed target percentages at x=720 left aligned.",
+  "timing": "Start at frames 0, 8, 16 and 24. Ramp linearly over 48 frames per row and hold all four from 72 to 80.",
+  "origin_x": 180,
+  "start_frames": [
+    0,
+    8,
+    16,
+    24
+  ],
+  "height": 44,
+  "y_centers": [
+    130,
+    205,
+    280,
+    355
+  ],
+  "max_width": 520,
+  "duration_frames": 48,
+  "scene_prompt": "Fill four labeled quota bars to their percentages from left to right on navy with staggered starts. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / horizontal_bars",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Independent onsets distinguish a stagger from a single masked wipe."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "onset order",
+      "quota width",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "left edge x=180",
+      "track lengths",
+      "other row timings"
+    ]
+  }
+}

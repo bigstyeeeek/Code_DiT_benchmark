@@ -1,0 +1,12 @@
+{
+  "edit_type": "value_update",
+  "edit_summary": "Change A omega_deg_s to 108.",
+  "box": [
+    348,
+    174,
+    501,
+    327
+  ],
+  "row": "A",
+  "omega_deg_s": 108
+}

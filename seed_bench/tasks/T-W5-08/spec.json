@@ -1,0 +1,101 @@
+{
+  "task_id": "T-W5-08",
+  "workflow": 5,
+  "archetype": "condenser_drip",
+  "title": "Condenser drip",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "card": "FLASK A",
+  "card_header": "DISTILLATE",
+  "card_subtext": "1.0 mL MAX",
+  "color": "#354f81",
+  "roi": [
+    64,
+    16,
+    416,
+    368
+  ],
+  "card_box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "readout_start": 0,
+  "readout_end": 0.5,
+  "readout_unit": "mL",
+  "readout_decimals": 2,
+  "liquid_color": "#6dbee6",
+  "stream_color": "#c3f5ff",
+  "inpaint_prompt": "Closeup drops forming at a chilled coil and falling into a narrow receiver, locked camera, dark navy background, soft laboratory light, no text",
+  "source_xy": [
+    240,
+    146
+  ],
+  "vessel_box": [
+    190,
+    222,
+    290,
+    342
+  ],
+  "level_y": [
+    335,
+    278
+  ],
+  "readout_box": [
+    64,
+    368,
+    417,
+    460
+  ],
+  "mask_box_local": [
+    1,
+    2,
+    350,
+    340
+  ],
+  "drop_period_frames": 8,
+  "readout_color": "#43edcc",
+  "background": "#0c1827",
+  "scene_prompt": "Under soft lab light, show drops forming at a chilled coil and falling into a narrow receiver on the left. Lock the camera and show only a counter below (0.00mL to 0.50mL) and a right-hand card labeled FLASK A.",
+  "scene_layout": "Confine the close-up to the 352 px square at (64,16). Place the condenser drip display below it and center FLASK A beneath DISTILLATE on the right. Keep all lettering outside the moving inset.",
+  "timing": "Grow and release one bead every eight frames. Collect five by 40 and ten by 80 in small level steps. Count linearly from 0.00mL at 0 through 0.25mL at 40 to 0.50mL at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "PAI-Studio",
+      "TextVBench",
+      "VTR-Bench",
+      "FiVE-Bench",
+      "Physics-IQ Verified"
+    ],
+    "category": "SCI / condenser_drip",
+    "capability_axes": [
+      "region preservation",
+      "boundary consistency",
+      "temporal transcription",
+      "material continuity"
+    ],
+    "design_rationale": "Pair the condenser drip motion with a separately composited readout. A card substitution must leave the coil outlet unchanged."
+  },
+  "verification": {
+    "automated_family": "instrument_composite",
+    "primary_gates": [
+      "drop arrivals and steps",
+      "readout sequence",
+      "card text and fill",
+      "rim seam",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the inset and its timing",
+      "the lower readout",
+      "card header and subtext",
+      "the coil outlet"
+    ]
+  }
+}

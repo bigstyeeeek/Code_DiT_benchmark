@@ -1,0 +1,76 @@
+{
+  "task_id": "T-W1-06",
+  "workflow": 1,
+  "archetype": "kpi_cards",
+  "title": "Production scorecards",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Use row-major cards with 24 px padding. Set name, integer and strip center at offsets y=30, 79 and 130. Tint the tile with its row color at 15 percent over navy.",
+  "timing": "Linearly increase each count from zero to its value over frames 0 to 80. At 40 show half totals. Strip fraction is unrounded count divided by capacity.",
+  "card_boxes": [
+    [
+      72,
+      88,
+      404,
+      248
+    ],
+    [
+      444,
+      88,
+      776,
+      248
+    ],
+    [
+      72,
+      276,
+      404,
+      436
+    ],
+    [
+      444,
+      276,
+      776,
+      436
+    ]
+  ],
+  "strip_width": 284,
+  "strip_height": 10,
+  "scene_prompt": "Count up four labeled production totals in a two by two navy grid with synchronized progress strips. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / kpi_cards",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Fixed capacities expose counters whose strips are incorrectly rescaled after an edit."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "count trajectory",
+      "strip ratio",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "card bounds",
+      "fixed capacities",
+      "other counters"
+    ]
+  }
+}

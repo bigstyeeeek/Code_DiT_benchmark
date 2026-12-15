@@ -1,0 +1,66 @@
+{
+  "task_id": "T-W2-06",
+  "workflow": 2,
+  "archetype": "underwater_caustics",
+  "title": "Pool caustics",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "turquoise noon light",
+  "palette": [
+    "#126077",
+    "#60c9c6",
+    "#e7fff9"
+  ],
+  "phenomenon_domain": "optics",
+  "subject": "refracted light bands drifting across a sandy pool floor and a fixed pebble",
+  "comparator": {
+    "pebble": [
+      569,
+      272,
+      39
+    ],
+    "cell_pitch_px": 96,
+    "drift_px": [
+      125,
+      40
+    ],
+    "warp_px": 22,
+    "cycles": 1.5
+  },
+  "scene_prompt": "Show refracted light bands drifting across a sandy pool floor and a fixed pebble in turquoise noon light. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Look down at sand and one round pebble right of center. A network of thin light ridges spans the floor. Keep a locked viewpoint and exclude lettering.",
+  "timing": "At 0 establish the network. Compress adjacent bands by 40 and drift the focal pattern past the stone by 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "Physics-IQ Verified",
+      "ChronoMagic-Bench",
+      "CodingVBench"
+    ],
+    "category": "optics",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track ridge displacement against a stable landmark to separate genuine pool caustics motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "ridge displacement",
+      "band contrast",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "sand texture coordinates",
+      "pebble contour",
+      "floor perspective"
+    ]
+  }
+}

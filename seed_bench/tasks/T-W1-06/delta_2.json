@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change Crates value to 172, color to #72caff.",
+  "box": [
+    444,
+    276,
+    776,
+    436
+  ],
+  "row": "Crates",
+  "value": 172,
+  "color": "#72caff"
+}

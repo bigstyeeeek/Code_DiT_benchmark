@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under cold predawn fill with matching sky or background, subject and highlights.",
+  "light": "cold predawn fill",
+  "palette": [
+    "#171e35",
+    "#b73827",
+    "#ffab53"
+  ],
+  "edit_scope": "global"
+}

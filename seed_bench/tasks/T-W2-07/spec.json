@@ -1,0 +1,64 @@
+{
+  "task_id": "T-W2-07",
+  "workflow": 2,
+  "archetype": "lava_crust",
+  "title": "Cooling basalt skin",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "red volcanic glow",
+  "palette": [
+    "#201721",
+    "#d33b14",
+    "#ffc558"
+  ],
+  "phenomenon_domain": "phase_change",
+  "subject": "a glowing lava sheet darkening into crust around narrow molten seams",
+  "comparator": {
+    "banks_x": [
+      96,
+      752
+    ],
+    "islands": 24,
+    "coverage": [
+      0.12,
+      0.81
+    ],
+    "seam_width_px": 12
+  },
+  "scene_prompt": "Show a glowing lava sheet darkening into crust around narrow molten seams in red volcanic glow. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Look down on a molten channel bordered by jagged rock. Leave a thin central hot seam. Keep a locked viewpoint and exclude lettering.",
+  "timing": "Show exposed melt at 0. Grow dark islands inward from both banks by 40. At 80 join patches around surviving bright fissures.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "phase_change",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track crust coverage against a stable landmark to separate genuine cooling basalt skin motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "crust coverage",
+      "seam continuity",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "channel banks",
+      "connected hot seam",
+      "cooling direction"
+    ]
+  }
+}

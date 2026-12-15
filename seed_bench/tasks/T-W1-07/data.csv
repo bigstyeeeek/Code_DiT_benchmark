@@ -1,0 +1,5 @@
+label,base,delta,color
+Open,0,60,#43edcc
+Gain,60,28,#43edcc
+Loss,88,-14,#ff966e
+Fees,74,-9,#ff966e

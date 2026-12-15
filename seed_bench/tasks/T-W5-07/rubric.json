@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W5-07",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Transcribe the header, identifier and small print on the gas collection card and the first and last readings with units.",
+    "Do bubbles rise along both electrodes while the trapped gas pockets enlarge? Check the inset edges for seams or flicker."
+  ],
+  "edit_question": "Does the requested edit persist across all sampled frames? Report any unrelated changes outside the edit target.",
+  "scoring_anchors": {
+    "0": "The requested gas collection evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

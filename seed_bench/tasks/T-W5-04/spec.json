@@ -1,0 +1,101 @@
+{
+  "task_id": "T-W5-04",
+  "workflow": 5,
+  "archetype": "cylinder_fill",
+  "title": "Cylinder filling",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "card": "LOT 01",
+  "card_header": "VOLUME",
+  "card_subtext": "500 mL MAX",
+  "color": "#215971",
+  "roi": [
+    64,
+    16,
+    416,
+    368
+  ],
+  "card_box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "readout_start": 0,
+  "readout_end": 450,
+  "readout_unit": "mL",
+  "readout_decimals": 0,
+  "liquid_color": "#2795ed",
+  "stream_color": "#99e3ff",
+  "inpaint_prompt": "Closeup a blue jet filling a tall graduated cylinder with a curved meniscus, locked camera, dark navy background, soft laboratory light, no text",
+  "source_xy": [
+    240,
+    48
+  ],
+  "vessel_box": [
+    201,
+    96,
+    279,
+    346
+  ],
+  "level_y": [
+    337,
+    121
+  ],
+  "readout_box": [
+    64,
+    368,
+    417,
+    460
+  ],
+  "mask_box_local": [
+    1,
+    2,
+    350,
+    340
+  ],
+  "drop_period_frames": null,
+  "readout_color": "#43edcc",
+  "background": "#0c1827",
+  "scene_prompt": "Under soft lab light, show a blue jet filling a tall graduated cylinder with a curved meniscus on the left. Lock the camera and show only a counter below (0mL to 450mL) and a right-hand card labeled LOT 01.",
+  "scene_layout": "Confine the close-up to the 352 px square at (64,16). Place the cylinder filling display below it and center LOT 01 beneath VOLUME on the right. Keep all lettering outside the moving inset.",
+  "timing": "Keep the jet centered as the meniscus passes the middle graduations near frame 40. Count linearly from 0mL at 0 through 225mL at 40 to 450mL at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "PAI-Studio",
+      "TextVBench",
+      "VTR-Bench",
+      "FiVE-Bench",
+      "Physics-IQ Verified"
+    ],
+    "category": "SCI / cylinder_fill",
+    "capability_axes": [
+      "region preservation",
+      "boundary consistency",
+      "temporal transcription",
+      "material continuity"
+    ],
+    "design_rationale": "Pair the cylinder filling motion with a separately composited readout. A card substitution must leave the graduation marks unchanged."
+  },
+  "verification": {
+    "automated_family": "instrument_composite",
+    "primary_gates": [
+      "meniscus rise",
+      "readout sequence",
+      "card text and fill",
+      "rim seam",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the inset and its timing",
+      "the lower readout",
+      "card header and subtext",
+      "the graduation marks"
+    ]
+  }
+}

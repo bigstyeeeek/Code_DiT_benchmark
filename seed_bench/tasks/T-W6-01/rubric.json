@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W6-01",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Count the standing dominoes. Track the same sphere through contact and rebound.",
+    "Does each domino fall only after impact? Cite any penetration, disappearance or early motion."
+  ],
+  "edit_question": "Does the requested edit persist? Report any unrelated changes.",
+  "scoring_anchors": {
+    "0": "The requested seven domino cascade evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

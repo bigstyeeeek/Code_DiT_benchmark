@@ -1,0 +1,27 @@
+{
+  "edit_type": "material_and_parameter_shift",
+  "edit_summary": "Use a satin cobalt finish and set speed_m_s to 0.9. Recompute motion and depth.",
+  "material": "satin cobalt",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "sphere_mass_kg": 1,
+    "radius_m": 0.42,
+    "block_mass_kg": 2.5,
+    "block_size_m": [
+      0.9,
+      1,
+      0.9
+    ],
+    "block_center_x_m": 2.27,
+    "ramp_length_m": 4,
+    "incline_rad": 0.36,
+    "foot_x_m": -1,
+    "table_y_m": 0,
+    "speed_m_s": 0.9,
+    "inertia_factor": 0.4,
+    "restitution": 0.5,
+    "junction": "lossless_tangent_redirect"
+  },
+  "edit_scope": "global"
+}

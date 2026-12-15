@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change Build value to 91, color to #ffae52.",
+  "box": [
+    176,
+    179,
+    790,
+    232
+  ],
+  "row": "Build",
+  "value": 91,
+  "color": "#ffae52"
+}

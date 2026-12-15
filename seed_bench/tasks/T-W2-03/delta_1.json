@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under warm side light with matching sky or background, subject and highlights.",
+  "light": "warm side light",
+  "palette": [
+    "#ffe6cc",
+    "#432349",
+    "#b56575"
+  ],
+  "edit_scope": "global"
+}

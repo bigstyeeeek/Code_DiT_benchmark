@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change D4 radius to 32, color to #ffae52.",
+  "box": [
+    537,
+    267,
+    654,
+    384
+  ],
+  "row": "D4",
+  "radius": 32,
+  "color": "#ffae52"
+}

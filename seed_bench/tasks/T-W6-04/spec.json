@@ -1,0 +1,87 @@
+{
+  "task_id": "T-W6-04",
+  "workflow": 6,
+  "archetype": "damped_bounce",
+  "title": "Three diminishing rebounds",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "cool silver studio",
+  "material": "brushed silver",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "mass_kg": 0.8,
+    "radius_m": 0.42,
+    "center0_m": [
+      -7,
+      8.0840625,
+      0
+    ],
+    "velocity0_m_s": [
+      2.8,
+      0,
+      0
+    ],
+    "floor_y_m": 0,
+    "restitution": 0.72
+  },
+  "control_prompt": "Follow the supplied depth motion exactly. Show a ball falling to the right and rebounding three times from a horizontal floor, fixed oblique orthographic camera, no text.",
+  "camera": {
+    "projection": "orthographic",
+    "yaw_rad": 0.29,
+    "pitch_rad": 0.31,
+    "px_per_m": 42,
+    "origin_px": [
+      424,
+      407
+    ],
+    "depth_bias": 153,
+    "depth_gain": 16,
+    "depth_clip": [
+      32,
+      255
+    ],
+    "background_depth": 12
+  },
+  "scene_prompt": "Show a ball falling to the right and rebounding three times from a horizontal floor in cool studio light. Lock the oblique orthographic camera to the reference view, with no text.",
+  "scene_layout": "Use a clear gap beneath the initial ball. The floor extends across the screen. Use a fixed orthographic view, with height along world Y and motion in the plane z=0. No lettering.",
+  "timing": "Drop at 0 with horizontal speed. Contacts near 20, 49 and 70 launch successively shorter arcs. End before a fourth impact. Sample the baseline at t=f/16 seconds. Recompute event times for a changed initial state.",
+  "literature": {
+    "primary_benchmarks": [
+      "Morpheus",
+      "RigidBench",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "solid mechanics / damped_bounce",
+    "capability_axes": [
+      "trajectory fidelity",
+      "event causality",
+      "depth ordering",
+      "physical invariants"
+    ],
+    "design_rationale": "Use three impacts to test the governing dynamics of three diminishing rebounds separately from agreement in projected appearance."
+  },
+  "verification": {
+    "automated_family": "rigid_rollout_and_depth",
+    "primary_gates": [
+      "three impacts",
+      "apex ratios",
+      "horizontal velocity",
+      "track continuity",
+      "depth order"
+    ],
+    "invariants": [
+      "camera pose and scale",
+      "body identities",
+      "constant horizontal speed",
+      "floor elevation",
+      "normal restitution 0.72"
+    ]
+  }
+}

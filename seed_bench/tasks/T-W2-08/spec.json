@@ -1,0 +1,62 @@
+{
+  "task_id": "T-W2-08",
+  "workflow": 2,
+  "archetype": "aurora_fjord",
+  "title": "Aurora over water",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "green polar glow",
+  "palette": [
+    "#091732",
+    "#34bd97",
+    "#ccffce"
+  ],
+  "phenomenon_domain": "optics",
+  "subject": "a luminous aurora folding over a fjord with a rippling reflection",
+  "comparator": {
+    "waterline_y": 313,
+    "fold_x": [
+      148,
+      700
+    ],
+    "ribbon_y": 120,
+    "ripple_px": 9,
+    "reflection_gain": 0.42
+  },
+  "scene_prompt": "Show a luminous aurora folding over a fjord with a rippling reflection in green polar glow. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Mountains flank a level fjord. Place a curtain in the upper sky and its broken reflection below the waterline. Keep a locked viewpoint and exclude lettering.",
+  "timing": "Build a fold on the left at 0. Move it past the center at 40 and toward the right bank at 80. Echo its brightness on the water.",
+  "literature": {
+    "primary_benchmarks": [
+      "Physics-IQ Verified",
+      "ChronoMagic-Bench",
+      "CodingVBench"
+    ],
+    "category": "optics",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track curtain travel against a stable landmark to separate genuine aurora over water motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "curtain travel",
+      "reflection correlation",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "shoreline",
+      "mountain notches",
+      "reflection alignment"
+    ]
+  }
+}

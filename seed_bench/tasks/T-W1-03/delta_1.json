@@ -1,0 +1,12 @@
+{
+  "edit_type": "value_update",
+  "edit_summary": "Change Q3 Supply to 61.",
+  "box": [
+    265,
+    150,
+    606,
+    275
+  ],
+  "row": "Q3",
+  "Supply": 61
+}

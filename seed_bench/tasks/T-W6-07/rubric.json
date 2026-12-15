@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W6-07",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Locate the pivot and bob. Is the connecting rod straight and of constant apparent length after accounting for the view?",
+    "Where is the bob fastest? Does it slow and reverse smoothly at both extremes?"
+  ],
+  "edit_question": "Does the requested edit persist across all sampled frames? Report any unrelated changes outside the edit target.",
+  "scoring_anchors": {
+    "0": "The requested large angle pendulum evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under lilac twilight with matching sky or background, subject and highlights.",
+  "light": "lilac twilight",
+  "palette": [
+    "#261d43",
+    "#987fc1",
+    "#f0e3ff"
+  ],
+  "edit_scope": "global"
+}

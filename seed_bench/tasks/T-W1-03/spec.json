@@ -1,0 +1,69 @@
+{
+  "task_id": "T-W1-03",
+  "workflow": 1,
+  "archetype": "dual_line",
+  "title": "Crossing forecasts",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Place Supply and Demand keys at y=54 and Q1 to Q5 at y=418. Map values to y=390-3v at equal x intervals. Show round markers and no numeric tags.",
+  "timing": "Clip both piecewise linear traces at x=110+650*f/80. Pass Q2 at 20, Q3 at 40, Q4 at 60 and finish at 80.",
+  "plot_box": [
+    110,
+    90,
+    760,
+    390
+  ],
+  "value_range": [
+    0,
+    100
+  ],
+  "series": [
+    "Supply",
+    "Demand"
+  ],
+  "series_colors": [
+    "#43edcc",
+    "#ffae52"
+  ],
+  "stroke": 5,
+  "marker_radius": 6,
+  "scene_prompt": "Reveal crossing mint and amber polylines from left to right over five labeled quarters on navy. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / dual_line",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "An interior point edit moves two adjacent segments but leaves the opposite series intact."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "vertex error",
+      "crossing count",
+      "reveal front",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "quarter spacing",
+      "legend colors",
+      "unmodified vertices"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "T-W5-03",
+  "workflow": 5,
+  "archetype": "crucible_melt",
+  "title": "Crucible melt",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "card": "ALLOY A",
+  "card_header": "FURNACE",
+  "card_subtext": "MELT FRACTION",
+  "color": "#713c38",
+  "roi": [
+    64,
+    16,
+    416,
+    368
+  ],
+  "card_box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "readout_start": 0,
+  "readout_end": 100,
+  "readout_unit": "%",
+  "readout_decimals": 0,
+  "liquid_color": "#ff8731",
+  "stream_color": "#ffdd73",
+  "inpaint_prompt": "Closeup silver pellets collapsing into a glowing pool in a dark crucible, locked camera, dark navy background, soft laboratory light, no text",
+  "source_xy": [
+    240,
+    215
+  ],
+  "vessel_box": [
+    140,
+    177,
+    340,
+    334
+  ],
+  "level_y": [
+    320,
+    232
+  ],
+  "readout_box": [
+    64,
+    368,
+    417,
+    460
+  ],
+  "mask_box_local": [
+    1,
+    2,
+    350,
+    340
+  ],
+  "drop_period_frames": null,
+  "readout_color": "#43edcc",
+  "background": "#0c1827",
+  "scene_prompt": "Under soft lab light, show silver pellets collapsing into a glowing pool in a dark crucible on the left. Lock the camera and show only a counter below (0% to 100%) and a right-hand card labeled ALLOY A.",
+  "scene_layout": "Confine the close-up to the 352 px square at (64,16). Place the crucible melt display below it and center ALLOY A beneath FURNACE on the right. Keep all lettering outside the moving inset.",
+  "timing": "Begin with solid pellets. At 40 a bright pool surrounds the lower pellets. Dissolve the last outlines at 80. Count linearly from 0% at 0 through 50% at 40 to 100% at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "PAI-Studio",
+      "TextVBench",
+      "VTR-Bench",
+      "FiVE-Bench",
+      "Physics-IQ Verified"
+    ],
+    "category": "SCI / crucible_melt",
+    "capability_axes": [
+      "region preservation",
+      "boundary consistency",
+      "temporal transcription",
+      "material continuity"
+    ],
+    "design_rationale": "Pair the crucible melt motion with a separately composited readout. A card substitution must leave the crucible wall unchanged."
+  },
+  "verification": {
+    "automated_family": "instrument_composite",
+    "primary_gates": [
+      "pool area and pellet loss",
+      "readout sequence",
+      "card text and fill",
+      "rim seam",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the inset and its timing",
+      "the lower readout",
+      "card header and subtext",
+      "the crucible wall"
+    ]
+  }
+}

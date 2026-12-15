@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under blue dusk fill with matching sky or background, subject and highlights.",
+  "light": "blue dusk fill",
+  "palette": [
+    "#152941",
+    "#d46a3a",
+    "#fff1a6"
+  ],
+  "edit_scope": "global"
+}

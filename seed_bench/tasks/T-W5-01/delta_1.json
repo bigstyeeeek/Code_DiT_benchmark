@@ -1,0 +1,12 @@
+{
+  "edit_type": "card_text_and_color_swap",
+  "edit_summary": "Change the card to SAMPLE B on burnt sienna.",
+  "box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "card": "SAMPLE B",
+  "color": "#984321"
+}

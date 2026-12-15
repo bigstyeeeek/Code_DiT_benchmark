@@ -1,0 +1,63 @@
+{
+  "task_id": "T-W2-10",
+  "workflow": 2,
+  "archetype": "dune_ripples",
+  "title": "Windblown sand",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "low desert sun",
+  "palette": [
+    "#875336",
+    "#d99d5b",
+    "#ffe6ac"
+  ],
+  "phenomenon_domain": "granular_flow",
+  "subject": "parallel dune ripples migrating right beneath a thin veil of blowing sand",
+  "comparator": {
+    "horizon_y": 92,
+    "rock": [
+      130,
+      115
+    ],
+    "pitch_px": 84,
+    "crest_shift_px": 31,
+    "grain_shift_px": 290,
+    "grains": 540
+  },
+  "scene_prompt": "Show parallel dune ripples migrating right beneath a thin veil of blowing sand in low desert sun. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Frame oblique foreground ridges below a distant fixed horizon and one dark outcrop on the left. Keep a locked viewpoint and exclude lettering.",
+  "timing": "At 0 resolve distinct crests. Let grains overtake them near 40. End at 80 with crests displaced less than one pitch.",
+  "literature": {
+    "primary_benchmarks": [
+      "Physics-IQ Verified",
+      "ChronoMagic-Bench",
+      "CodingVBench"
+    ],
+    "category": "granular_flow",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track crest drift against a stable landmark to separate genuine windblown sand motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "crest drift",
+      "grain velocity",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "horizon",
+      "rock position",
+      "crest order"
+    ]
+  }
+}

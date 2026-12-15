@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change C status to IDLE, badge_color to #ff7892.",
+  "box": [
+    44,
+    308,
+    188,
+    352
+  ],
+  "row": "C",
+  "status": "IDLE",
+  "badge_color": "#ff7892"
+}

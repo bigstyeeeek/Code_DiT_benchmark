@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under golden rim light with matching sky or background, subject and highlights.",
+  "light": "golden rim light",
+  "palette": [
+    "#332922",
+    "#ed877c",
+    "#ffe6af"
+  ],
+  "edit_scope": "global"
+}

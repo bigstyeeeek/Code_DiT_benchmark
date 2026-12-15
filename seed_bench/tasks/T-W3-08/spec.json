@@ -1,0 +1,80 @@
+{
+  "task_id": "T-W3-08",
+  "workflow": 3,
+  "archetype": "elevation_curve",
+  "title": "Ice core mass",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "panel_title": "CORE MASS",
+  "start": 125,
+  "end": 765,
+  "unit": "g",
+  "decimals": 0,
+  "color": "#96baff",
+  "curve_wave_hz": 0.9,
+  "curve_amp_px": 2,
+  "panel_box": [
+    32,
+    304,
+    815,
+    463
+  ],
+  "plate_theme": "glacier",
+  "plate_prompt": "Photoreal a glacier face in soft blue skylight, no text",
+  "plate_seed": 73,
+  "panel_color": "#0c1827",
+  "title_xy": [
+    64,
+    350
+  ],
+  "reading_xy": [
+    64,
+    400
+  ],
+  "curve_start": [
+    331,
+    432
+  ],
+  "curve_end": [
+    773,
+    336
+  ],
+  "display_scale": 1,
+  "display_offset": 0,
+  "scene_prompt": "Over a still photograph of a glacier face in soft blue skylight, draw a rising live core mass trace in a navy lower panel. Lock the camera and show only the panel title, value and unit.",
+  "literature": {
+    "primary_benchmarks": [
+      "TextVBench",
+      "VTR-Bench",
+      "MotionGraphicsBench",
+      "PAI-Studio",
+      "FiVE-Bench"
+    ],
+    "category": "UI / glacier",
+    "capability_axes": [
+      "temporal transcription",
+      "unit conversion",
+      "plate preservation"
+    ],
+    "design_rationale": "Compare CORE MASS against an independently converted signal while using the central crevasse to detect plate drift."
+  },
+  "verification": {
+    "automated_family": "telemetry_and_plate",
+    "primary_gates": [
+      "formatted reading",
+      "curve tip",
+      "plate lock",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the same photographic plate",
+      "fixed panel edges",
+      "curve and number in phase"
+    ]
+  }
+}

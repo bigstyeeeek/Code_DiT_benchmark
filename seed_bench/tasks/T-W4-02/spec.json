@@ -1,0 +1,81 @@
+{
+  "task_id": "T-W4-02",
+  "workflow": 4,
+  "archetype": "star_to_octagon",
+  "title": "Star collapse",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "shape_library": {
+    "five_point_star": {
+      "alternating_radii": [
+        1,
+        0.46
+      ],
+      "points": 5
+    },
+    "octagon": {
+      "regular": 8
+    },
+    "heptagon": {
+      "regular": 7
+    }
+  },
+  "start_shape": "five_point_star",
+  "end_shape": "octagon",
+  "sides": 8,
+  "start_color": "#eff8ff",
+  "color": "#72caff",
+  "center": [
+    424,
+    240
+  ],
+  "radius": 156,
+  "background": "#0c1827",
+  "transition": "signed_distance",
+  "wave_orders": [
+    5,
+    9
+  ],
+  "wave_amplitudes_px": [
+    21,
+    10
+  ],
+  "wave_phase_rad": [
+    12,
+    -16
+  ],
+  "scene_prompt": "Melt a silver five-point star through rippling liquid metal into an octagon (#72caff) centered on navy. Use a locked front camera, soft overhead light and no text.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "FiVE-Bench",
+      "CodingVBench"
+    ],
+    "category": "human-created / star_to_octagon",
+    "capability_axes": [
+      "anchor fidelity",
+      "metamorphic amplitude",
+      "temporal coherence"
+    ],
+    "design_rationale": "The five-point star boundary must reorganize into a octagon. Endpoint overlap alone cannot rule out a cut."
+  },
+  "verification": {
+    "automated_family": "anchor_and_transition",
+    "primary_gates": [
+      "first/last mask IoU",
+      "target order and tint",
+      "intermediate motion",
+      "cut detection"
+    ],
+    "invariants": [
+      "the first silhouette",
+      "anchor scale and center",
+      "unlettered navy background"
+    ]
+  }
+}

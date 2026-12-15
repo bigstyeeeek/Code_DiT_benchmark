@@ -1,0 +1,5 @@
+label,value,capacity,color
+Orders,720,1000,#43edcc
+Units,1560,2000,#72caff
+Returns,35,100,#ff7892
+Crates,110,200,#b897ff

@@ -1,0 +1,64 @@
+{
+  "task_id": "T-W1-05",
+  "workflow": 1,
+  "archetype": "gantt_timeline",
+  "title": "Pipeline windows",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Place names right aligned at x=140. Draw each dim interval from x=160+6*start_pct to x=160+6*end_pct.",
+  "timing": "Move the line uniformly from 160 to 760. At 40 fill only the parts left of 460. Retain all completed fills at 80.",
+  "y_centers": [
+    130,
+    200,
+    270,
+    340
+  ],
+  "playhead_x": [
+    160,
+    760
+  ],
+  "height": 36,
+  "playhead_y": [
+    90,
+    380
+  ],
+  "inactive_color": "#304357",
+  "scene_prompt": "Sweep a vertical playhead across four labeled, offset pipeline windows on navy, filling each as it passes. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / gantt_timeline",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Intervals test start and end triggers separately from global clock motion."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "activation frames",
+      "playhead position",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "row order",
+      "playhead speed",
+      "unselected windows"
+    ]
+  }
+}

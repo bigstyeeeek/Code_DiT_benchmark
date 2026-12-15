@@ -1,0 +1,13 @@
+{
+  "edit_type": "timing_update",
+  "edit_summary": "Change Pack start_pct to 68, end_pct to 95.",
+  "box": [
+    562,
+    318,
+    765,
+    363
+  ],
+  "row": "Pack",
+  "start_pct": 68,
+  "end_pct": 95
+}

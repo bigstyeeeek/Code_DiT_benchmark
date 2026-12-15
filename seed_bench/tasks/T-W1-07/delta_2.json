@@ -1,0 +1,12 @@
+{
+  "edit_type": "color_alteration",
+  "edit_summary": "Change Gain color to #72caff.",
+  "box": [
+    283,
+    119,
+    390,
+    217
+  ],
+  "row": "Gain",
+  "color": "#72caff"
+}

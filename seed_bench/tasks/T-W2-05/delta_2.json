@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under violet night fill with matching sky or background, subject and highlights.",
+  "light": "violet night fill",
+  "palette": [
+    "#291333",
+    "#fa7043",
+    "#ffe6bb"
+  ],
+  "edit_scope": "global"
+}

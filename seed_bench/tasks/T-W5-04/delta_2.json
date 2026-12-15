@@ -1,0 +1,12 @@
+{
+  "edit_type": "card_text_and_color_swap",
+  "edit_summary": "Change the card to LOT 03 on indigo.",
+  "box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "card": "LOT 03",
+  "color": "#40367e"
+}

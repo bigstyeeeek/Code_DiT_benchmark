@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under deep blue skylight with matching sky or background, subject and highlights.",
+  "light": "deep blue skylight",
+  "palette": [
+    "#10285a",
+    "#3979be",
+    "#c1e9ff"
+  ],
+  "edit_scope": "global"
+}

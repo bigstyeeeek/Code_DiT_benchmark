@@ -1,0 +1,4 @@
+label,bits,color
+CLK,0101010101,#43edcc
+DATA,0011000110,#72caff
+EN,0111111100,#ffae52

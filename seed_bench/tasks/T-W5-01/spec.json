@@ -1,0 +1,100 @@
+{
+  "task_id": "T-W5-01",
+  "workflow": 5,
+  "archetype": "beaker_pour",
+  "title": "Beaker pour",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "card": "SAMPLE A",
+  "card_header": "SPEC  /  01",
+  "card_subtext": "150.0 g     \u00b1 0.1 g",
+  "color": "#146579",
+  "roi": [
+    64,
+    16,
+    416,
+    368
+  ],
+  "card_box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "readout_start": 0,
+  "readout_end": 150,
+  "readout_unit": "g",
+  "readout_decimals": 1,
+  "liquid_color": "#ef9638",
+  "stream_color": "#ffc363",
+  "inpaint_prompt": "Closeup hand pouring amber liquid into a glass beaker, rising level, locked camera, dark navy background",
+  "source_xy": [
+    242,
+    105
+  ],
+  "vessel_box": [
+    160,
+    207,
+    320,
+    348
+  ],
+  "level_y": [
+    345,
+    226
+  ],
+  "readout_box": [
+    64,
+    368,
+    417,
+    460
+  ],
+  "mask_box_local": [
+    1,
+    2,
+    350,
+    340
+  ],
+  "drop_period_frames": null,
+  "readout_color": "#43edcc",
+  "background": "#0c1827",
+  "scene_layout": "Confine the close-up to the 352 px square at (64,16). Place the beaker pour display below it and center SAMPLE A beneath SPEC  /  01 on the right. Keep all lettering outside the moving inset.",
+  "timing": "Pour from the upper left into a fixed rim. At 40 the liquid has made half its rise. Count linearly from 0.0g at 0 through 75.0g at 40 to 150.0g at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "PAI-Studio",
+      "TextVBench",
+      "VTR-Bench",
+      "FiVE-Bench",
+      "Physics-IQ Verified"
+    ],
+    "category": "SCI / beaker_pour",
+    "capability_axes": [
+      "region preservation",
+      "boundary consistency",
+      "temporal transcription",
+      "material continuity"
+    ],
+    "design_rationale": "Pair the beaker pour motion with a separately composited readout. A card substitution must leave the beaker rim unchanged."
+  },
+  "verification": {
+    "automated_family": "instrument_composite",
+    "primary_gates": [
+      "stream connection and fill",
+      "readout sequence",
+      "card text and fill",
+      "rim seam",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the inset and its timing",
+      "the lower readout",
+      "card header and subtext",
+      "the beaker rim"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "task_id": "T-W2-03",
+  "workflow": 2,
+  "archetype": "ink_diffusion",
+  "title": "Submerged ink fan",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "soft white backlight",
+  "palette": [
+    "#ecf4fa",
+    "#152965",
+    "#5976b4"
+  ],
+  "phenomenon_domain": "fluid_dynamics",
+  "subject": "a dark ink drop descending into clear water and branching into tendrils",
+  "comparator": {
+    "source": [
+      424,
+      45
+    ],
+    "tip_y": 402,
+    "half_width_px": 196,
+    "branches": 12,
+    "split_frame": 25
+  },
+  "scene_prompt": "Show a dark ink drop descending into clear water and branching into tendrils in soft white backlight. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Frame a clear tank edge to edge with a single source near the upper center. Keep a locked viewpoint and exclude lettering.",
+  "timing": "Begin with a dense drop at frame 0. Form a mushroom cap by 25, divide it by 55 and broaden the wisps to 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "Physics-IQ Verified",
+      "ChronoMagic-Bench",
+      "CodingVBench"
+    ],
+    "category": "fluid_dynamics",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track plume spread against a stable landmark to separate genuine submerged ink fan motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "plume spread",
+      "centroid descent",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "single source",
+      "tank edges",
+      "downward drift"
+    ]
+  }
+}

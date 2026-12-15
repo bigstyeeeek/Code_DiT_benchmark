@@ -1,0 +1,12 @@
+{
+  "edit_type": "timing_update",
+  "edit_summary": "Change DATA bits to 0010100110.",
+  "box": [
+    332,
+    222,
+    465,
+    289
+  ],
+  "row": "DATA",
+  "bits": "0010100110"
+}

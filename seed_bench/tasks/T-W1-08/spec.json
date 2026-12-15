@@ -1,0 +1,62 @@
+{
+  "task_id": "T-W1-08",
+  "workflow": 1,
+  "archetype": "bubble_quadrant",
+  "title": "Portfolio quadrants",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Split the plot at (424,245). Draw the short white IDs centered over their disks at all times.",
+  "timing": "Scale radii by t*t*(3-2*t) with t=f/80. Start at zero, reach half radius at 40 and settle at full size at 80.",
+  "plot_box": [
+    100,
+    80,
+    748,
+    410
+  ],
+  "axes": [
+    424,
+    245
+  ],
+  "radius_range": [
+    24,
+    58
+  ],
+  "scene_prompt": "Grow four labeled colored circles smoothly about fixed centers in separate quadrants on navy. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / bubble_quadrant",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Fixed centers isolate a scale edit from translation and reflow."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "disk centers",
+      "radius trajectory",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "center positions",
+      "quadrant axes",
+      "label identities"
+    ]
+  }
+}

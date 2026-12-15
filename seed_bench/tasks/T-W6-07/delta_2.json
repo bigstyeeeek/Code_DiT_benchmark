@@ -1,0 +1,22 @@
+{
+  "edit_type": "material_and_parameter_shift",
+  "edit_summary": "Use a satin cobalt finish and set theta0_rad to 1.32. Recompute motion and depth.",
+  "material": "satin cobalt",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "mass_kg": 1.25,
+    "radius_m": 0.28,
+    "pivot_m": [
+      0,
+      3,
+      0
+    ],
+    "length_m": 3,
+    "theta0_rad": 1.32,
+    "omega0_rad_s": 0,
+    "damping_s_inv": 0,
+    "restitution": null
+  },
+  "edit_scope": "global"
+}

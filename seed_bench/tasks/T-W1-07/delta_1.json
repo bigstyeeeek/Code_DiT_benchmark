@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change Fees delta to -24, color to #ff7892.",
+  "box": [
+    635,
+    46,
+    742,
+    246
+  ],
+  "row": "Fees",
+  "delta": -24,
+  "color": "#ff7892"
+}

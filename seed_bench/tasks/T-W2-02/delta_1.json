@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under peach sunrise with matching sky or background, subject and highlights.",
+  "light": "peach sunrise",
+  "palette": [
+    "#794655",
+    "#d89475",
+    "#ffe8bf"
+  ],
+  "edit_scope": "global"
+}

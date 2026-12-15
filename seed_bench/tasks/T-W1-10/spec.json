@@ -1,0 +1,61 @@
+{
+  "task_id": "T-W1-10",
+  "workflow": 1,
+  "archetype": "logic_waveforms",
+  "title": "Logic analyzer",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Align names at x=124 right justified. Each bit spans 62 px. High is 28 px above the channel center and low is 28 px below.",
+  "timing": "Reveal one bit per eight frames with vertical edges at changes. The cursor reaches x=460 at frame 40 and x=770 at 80.",
+  "y_centers": [
+    145,
+    255,
+    365
+  ],
+  "sweep_x": [
+    150,
+    770
+  ],
+  "level_offset": 28,
+  "stroke": 4,
+  "bit_count": 10,
+  "scene_prompt": "Trace three labeled square waves across navy from left to right behind a single moving cursor. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / logic_waveforms",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Flipping adjacent bits tests preservation at both boundary edges of an edited interval."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "bit values",
+      "edge timing",
+      "cursor position",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "channel order",
+      "clock period",
+      "shared cursor"
+    ]
+  }
+}

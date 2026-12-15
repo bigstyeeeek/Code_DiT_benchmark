@@ -1,0 +1,12 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change the final reading to 4,450L and draw the curve in rose.",
+  "box": [
+    32,
+    304,
+    816,
+    464
+  ],
+  "end": 4450,
+  "color": "#ff7892"
+}

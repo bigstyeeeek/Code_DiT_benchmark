@@ -1,0 +1,7 @@
+fal-client
+httpx
+numpy
+pillow
+python-dotenv
+requests
+scipy

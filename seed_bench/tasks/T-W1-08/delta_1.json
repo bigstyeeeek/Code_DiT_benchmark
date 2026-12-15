@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change A1 radius to 58, color to #72caff.",
+  "box": [
+    190,
+    87,
+    311,
+    208
+  ],
+  "row": "A1",
+  "radius": 58,
+  "color": "#72caff"
+}

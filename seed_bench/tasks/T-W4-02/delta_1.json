@@ -1,0 +1,8 @@
+{
+  "edit_type": "non_rigid_target_morph",
+  "edit_summary": "Resolve into an amber heptagon with 7 sides.",
+  "end_shape": "heptagon",
+  "sides": 7,
+  "color": "#ffae52",
+  "edit_scope": "endpoint_morph"
+}

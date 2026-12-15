@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under pink polar glow with matching sky or background, subject and highlights.",
+  "light": "pink polar glow",
+  "palette": [
+    "#221335",
+    "#e570ae",
+    "#ffe1ef"
+  ],
+  "edit_scope": "global"
+}

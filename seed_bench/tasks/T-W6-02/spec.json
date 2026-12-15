@@ -1,0 +1,88 @@
+{
+  "task_id": "T-W6-02",
+  "workflow": 6,
+  "archetype": "newtons_cradle",
+  "title": "Five ball cradle",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "cool silver studio",
+  "material": "brushed silver",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "count": 5,
+    "mass_kg": 1,
+    "radius_m": 0.45,
+    "pivot_x_m": [
+      -1.8,
+      -0.9,
+      0,
+      0.9,
+      1.8
+    ],
+    "pivot_y_m": 3.2,
+    "length_m": 3.2,
+    "theta0_rad": -0.86,
+    "omega0_rad_s": 0,
+    "restitution": 1,
+    "impact_model": "instantaneous_equal_mass_transfer"
+  },
+  "control_prompt": "Follow the supplied depth motion exactly. Show five suspended balls transferring a single incoming swing to the far ball, fixed oblique orthographic camera, no text.",
+  "camera": {
+    "projection": "orthographic",
+    "yaw_rad": 0.29,
+    "pitch_rad": 0.31,
+    "px_per_m": 74,
+    "origin_px": [
+      424,
+      353
+    ],
+    "depth_bias": 153,
+    "depth_gain": 16,
+    "depth_clip": [
+      32,
+      255
+    ],
+    "background_depth": 12
+  },
+  "scene_prompt": "Show five suspended balls transferring a single incoming swing to the far ball in cool studio light. Lock the oblique orthographic camera to the reference view, with no text.",
+  "scene_layout": "Suspend five equal balls from a straight beam. Pull only the left ball out and release it from rest. Use a fixed orthographic view, with height along world Y and motion in the plane z=0. No lettering.",
+  "timing": "At 0 the left ball is raised. Transfer at the bottom near 15. The right ball rises, returns and sends the swing back near 45. Continue through 80. Sample the baseline at t=f/16 seconds. Recompute event times for a changed initial state.",
+  "literature": {
+    "primary_benchmarks": [
+      "Morpheus",
+      "RigidBench",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "solid mechanics / newtons_cradle",
+    "capability_axes": [
+      "trajectory fidelity",
+      "event causality",
+      "depth ordering",
+      "physical invariants"
+    ],
+    "design_rationale": "Use single outgoing bob to test the governing dynamics of five ball cradle separately from agreement in projected appearance."
+  },
+  "verification": {
+    "automated_family": "rigid_rollout_and_depth",
+    "primary_gates": [
+      "single outgoing bob",
+      "bottom speed transfer",
+      "energy residual",
+      "track continuity",
+      "depth order"
+    ],
+    "invariants": [
+      "camera pose and scale",
+      "body identities",
+      "equal string lengths",
+      "stationary inner three"
+    ]
+  }
+}

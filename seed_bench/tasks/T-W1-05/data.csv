@@ -1,0 +1,5 @@
+label,start_pct,end_pct,color
+Prep,0,25,#43edcc
+Mix,21,46,#72caff
+Cure,42,78,#b897ff
+Pack,75,100,#ffbf77

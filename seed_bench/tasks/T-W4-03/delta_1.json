@@ -1,0 +1,8 @@
+{
+  "edit_type": "non_rigid_target_morph",
+  "edit_summary": "Resolve into an amber decagon with 10 sides.",
+  "end_shape": "decagon",
+  "sides": 10,
+  "color": "#ffae52",
+  "edit_scope": "endpoint_morph"
+}

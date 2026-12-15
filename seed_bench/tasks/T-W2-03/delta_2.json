@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under cool cyan backlight with matching sky or background, subject and highlights.",
+  "light": "cool cyan backlight",
+  "palette": [
+    "#c8f9ff",
+    "#102856",
+    "#1688ad"
+  ],
+  "edit_scope": "global"
+}

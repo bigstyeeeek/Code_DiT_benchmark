@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change East value to 85, color to #ffae52.",
+  "box": [
+    448,
+    80,
+    576,
+    448
+  ],
+  "row": "East",
+  "value": 85,
+  "color": "#ffae52"
+}

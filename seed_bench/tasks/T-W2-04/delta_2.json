@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under blue greenhouse light with matching sky or background, subject and highlights.",
+  "light": "blue greenhouse light",
+  "palette": [
+    "#102d4a",
+    "#8175d0",
+    "#d9f2ff"
+  ],
+  "edit_scope": "global"
+}

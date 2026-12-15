@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change CPU value to 92, color to #ffae52.",
+  "box": [
+    86,
+    152,
+    283,
+    349
+  ],
+  "row": "CPU",
+  "value": 92,
+  "color": "#ffae52"
+}

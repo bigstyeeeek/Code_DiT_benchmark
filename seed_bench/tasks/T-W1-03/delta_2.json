@@ -1,0 +1,12 @@
+{
+  "edit_type": "value_update",
+  "edit_summary": "Change Q4 Demand to 24.",
+  "box": [
+    427,
+    248,
+    769,
+    345
+  ],
+  "row": "Q4",
+  "Demand": 24
+}

@@ -1,0 +1,65 @@
+{
+  "task_id": "T-W2-09",
+  "workflow": 2,
+  "archetype": "frost_dendrites",
+  "title": "Window frost",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "pale blue sidelight",
+  "palette": [
+    "#203954",
+    "#8ebcd9",
+    "#f1fcff"
+  ],
+  "phenomenon_domain": "phase_change",
+  "subject": "ice dendrites growing diagonally across a clear pane from its lower left corner",
+  "comparator": {
+    "root": [
+      64,
+      431
+    ],
+    "tip": [
+      760,
+      48
+    ],
+    "branches": 18,
+    "branch_angle_deg": 60,
+    "levels": 3
+  },
+  "scene_prompt": "Show ice dendrites growing diagonally across a clear pane from its lower left corner in pale blue sidelight. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Keep one rooted trunk against dark glass with fine side branches and clear space ahead. Keep a locked viewpoint and exclude lettering.",
+  "timing": "At 0 show the seed crystal. Grow the trunk toward the upper right through 40. Extend finer branches through 80 while old ice stays visible.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "phase_change",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track branch retention against a stable landmark to separate genuine window frost motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "branch retention",
+      "tip advance",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "root position",
+      "existing branches",
+      "glass alignment"
+    ]
+  }
+}

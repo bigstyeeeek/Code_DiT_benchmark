@@ -1,0 +1,65 @@
+{
+  "task_id": "T-W2-04",
+  "workflow": 2,
+  "archetype": "orchid_bloom",
+  "title": "Orchid opening",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "diffuse morning light",
+  "palette": [
+    "#173c32",
+    "#b96fbd",
+    "#ffe0fe"
+  ],
+  "phenomenon_domain": "biological",
+  "subject": "a single orchid bud opening over time on a stationary stem",
+  "comparator": {
+    "center": [
+      424,
+      210
+    ],
+    "segments": 5,
+    "radius_px": [
+      38,
+      169
+    ],
+    "tip_frame": 25,
+    "lip_frame": 55
+  },
+  "scene_prompt": "Show a single orchid bud opening over time on a stationary stem in diffuse morning light. Use a locked camera, photorealistic detail and no text.",
+  "scene_layout": "Place the flower above a narrow stem rooted on the bottom center line. Separate five outer segments from the central lip. Keep a locked viewpoint and exclude lettering.",
+  "timing": "Start folded at 0. Separate the upper tips by 25, unfurl the sides by 55 and expose the lip at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "biological",
+    "capability_axes": [
+      "phenomenon dynamics",
+      "temporal coherence",
+      "lighting response"
+    ],
+    "design_rationale": "Track corolla area against a stable landmark to separate genuine orchid opening motion from exposure changes."
+  },
+  "verification": {
+    "automated_family": "phenomenon_motion",
+    "primary_gates": [
+      "corolla area",
+      "stem displacement",
+      "light direction and hue",
+      "anchor stability"
+    ],
+    "invariants": [
+      "stem attachment",
+      "petal identity",
+      "one blossom"
+    ]
+  }
+}

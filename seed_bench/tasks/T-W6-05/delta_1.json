@@ -1,0 +1,6 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight in warm copper sunset with an identical depth sequence.",
+  "light": "warm copper sunset",
+  "edit_scope": "global"
+}

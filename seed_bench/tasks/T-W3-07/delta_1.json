@@ -1,0 +1,15 @@
+{
+  "edit_type": "unit_and_palette_conversion",
+  "edit_summary": "Display DISTANCE in m at precision 0 with an amber trace.",
+  "box": [
+    32,
+    304,
+    816,
+    464
+  ],
+  "unit": "m",
+  "color": "#ffae52",
+  "display_scale": 1000,
+  "display_offset": 0,
+  "decimals": 0
+}

@@ -1,0 +1,66 @@
+{
+  "task_id": "T-W1-04",
+  "workflow": 1,
+  "archetype": "radial_gauges",
+  "title": "Capacity dials",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Use 86 px radii and 18 px strokes. Center a name below each ring at y=370.",
+  "timing": "Start empty. At frame 40 reach half the requested sweep. At 80 show 3.6 degrees per percent and the rounded percentage.",
+  "centers": [
+    [
+      184,
+      250
+    ],
+    [
+      424,
+      250
+    ],
+    [
+      664,
+      250
+    ]
+  ],
+  "radius": 86,
+  "stroke": 18,
+  "start_angle_deg": -90,
+  "direction": "clockwise",
+  "scene_prompt": "Sweep three circular gauges clockwise from twelve on navy with centered live percentage counters. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / radial_gauges",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Two encodings of one quantity allow an independent arc versus text check."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "sweep angle",
+      "live percent",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "fixed centers",
+      "clockwise direction",
+      "neighbor counters"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under rosy evening light with matching sky or background, subject and highlights.",
+  "light": "rosy evening light",
+  "palette": [
+    "#643849",
+    "#ce7965",
+    "#ffd8b4"
+  ],
+  "edit_scope": "global"
+}

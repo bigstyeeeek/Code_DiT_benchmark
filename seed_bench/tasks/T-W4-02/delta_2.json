@@ -1,0 +1,6 @@
+{
+  "edit_type": "color_alteration",
+  "edit_summary": "Tint the final octagon violet while keeping its silhouette.",
+  "color": "#ba87ff",
+  "edit_scope": "endpoint_morph"
+}

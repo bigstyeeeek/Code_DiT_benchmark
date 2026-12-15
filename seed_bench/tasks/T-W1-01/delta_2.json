@@ -1,0 +1,13 @@
+{
+  "edit_type": "color_and_value_update",
+  "edit_summary": "Change North value to 75, color to #ff7892.",
+  "box": [
+    96,
+    132,
+    224,
+    448
+  ],
+  "row": "North",
+  "value": 75,
+  "color": "#ff7892"
+}

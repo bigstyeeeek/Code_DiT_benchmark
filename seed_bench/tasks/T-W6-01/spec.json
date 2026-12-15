@@ -1,0 +1,96 @@
+{
+  "task_id": "T-W6-01",
+  "workflow": 6,
+  "archetype": "domino_chain",
+  "title": "Seven domino cascade",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "cool silver studio",
+  "material": "teal enamel with amber sphere",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "count": 7,
+    "sphere_mass_kg": 0.7,
+    "sphere_radius_m": 0.6,
+    "start_x_m": -6.18,
+    "speed_m_s": 2,
+    "domino_mass_kg": 1,
+    "domino_size_m": [
+      0.24,
+      2.24,
+      1
+    ],
+    "first_pivot_x_m": -3.2,
+    "pitches_m": [
+      1.26,
+      1.26,
+      1.26,
+      1.26,
+      1.26,
+      1.26
+    ],
+    "gravity_model": "hinged_slender_rod",
+    "restitution": 0.55,
+    "domino_restitution": 0,
+    "floor_restitution": 0,
+    "table_y_m": 0
+  },
+  "control_prompt": "A rolling sphere hits seven standing dominoes from left to right on a tabletop. Fixed oblique camera. Follow the reference trajectory throughout.",
+  "camera": {
+    "projection": "orthographic",
+    "yaw_rad": 0.29,
+    "pitch_rad": 0.31,
+    "px_per_m": 52,
+    "origin_px": [
+      424,
+      317
+    ],
+    "depth_bias": 153,
+    "depth_gain": 32,
+    "depth_clip": [
+      32,
+      255
+    ],
+    "background_depth": 12
+  },
+  "scene_layout": "Align seven equally spaced thin slabs on the table. The ball rolls right and strikes the first just above its hinge. Use a fixed orthographic view, with height along world Y and motion in the plane z=0. No lettering.",
+  "timing": "Start upright, hit near frame 17 and transmit impacts along the chain by 44. Track the rebounding ball to 80. Sample the baseline at t=f/16 seconds. Recompute event times for a changed initial state.",
+  "literature": {
+    "primary_benchmarks": [
+      "RigidBench",
+      "Morpheus",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "solid mechanics / domino_chain",
+    "capability_axes": [
+      "trajectory fidelity",
+      "event causality",
+      "depth ordering",
+      "physical invariants"
+    ],
+    "design_rationale": "Use seven ordered onsets to test the governing dynamics of seven domino cascade separately from agreement in projected appearance."
+  },
+  "verification": {
+    "automated_family": "rigid_rollout_and_depth",
+    "primary_gates": [
+      "seven ordered onsets",
+      "sphere reversal",
+      "contact gaps",
+      "track continuity",
+      "depth order"
+    ],
+    "invariants": [
+      "camera pose and scale",
+      "body identities",
+      "seven front-foot hinges",
+      "equal pitch"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "task_id": "T-W6-10",
+  "workflow": 6,
+  "archetype": "staircase_bounce",
+  "title": "Four descending treads",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "light": "cool silver studio",
+  "material": "brushed silver",
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "substeps_per_frame": 32,
+    "mass_kg": 1,
+    "radius_m": 0.4,
+    "center0_m": [
+      -8.571428571428571,
+      13.0849306122449,
+      0
+    ],
+    "velocity0_m_s": [
+      3,
+      0,
+      0
+    ],
+    "count": 4,
+    "first_edge_x_m": -7.8,
+    "tread_width_m": 3.6,
+    "step_drop_m": 3.0270857142857146,
+    "lowest_y_m": 0,
+    "depth_m": 1.4,
+    "restitution": 0.4
+  },
+  "control_prompt": "Follow the supplied depth motion exactly. Show a sphere bouncing once on each of four descending steps from left to right, fixed oblique orthographic camera, no text.",
+  "camera": {
+    "projection": "orthographic",
+    "yaw_rad": 0.29,
+    "pitch_rad": 0.31,
+    "px_per_m": 27,
+    "origin_px": [
+      424,
+      422
+    ],
+    "depth_bias": 153,
+    "depth_gain": 16,
+    "depth_clip": [
+      32,
+      255
+    ],
+    "background_depth": 12
+  },
+  "scene_prompt": "Show a sphere bouncing once on each of four descending steps from left to right in cool studio light. Lock the oblique orthographic camera to the reference view, with no text.",
+  "scene_layout": "Align four equally spaced treads with sharp drops. The ball starts above the first and advances horizontally. Use a fixed orthographic view, with height along world Y and motion in the plane z=0. No lettering.",
+  "timing": "Begin in free fall. Strike successive treads near frames 14, 33, 52 and 71. End above the last step after its rebound. Sample the baseline at t=f/16 seconds. Recompute event times for a changed initial state.",
+  "literature": {
+    "primary_benchmarks": [
+      "RigidBench",
+      "Morpheus",
+      "Physics-IQ Verified",
+      "CodingVBench"
+    ],
+    "category": "solid mechanics / staircase_bounce",
+    "capability_axes": [
+      "trajectory fidelity",
+      "event causality",
+      "depth ordering",
+      "physical invariants"
+    ],
+    "design_rationale": "Use four distinct contacts to test the governing dynamics of four descending treads separately from agreement in projected appearance."
+  },
+  "verification": {
+    "automated_family": "rigid_rollout_and_depth",
+    "primary_gates": [
+      "four distinct contacts",
+      "edge clearance",
+      "restitution ratio",
+      "track continuity",
+      "depth order"
+    ],
+    "invariants": [
+      "camera pose and scale",
+      "body identities",
+      "four horizontal treads",
+      "vertical risers",
+      "one contact per tread"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "task_id": "T-W3-04",
+  "workflow": 3,
+  "archetype": "elevation_curve",
+  "title": "Reef depth",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "panel_title": "DEPTH",
+  "start": 3.25,
+  "end": 19.75,
+  "unit": "m",
+  "decimals": 2,
+  "color": "#69f2eb",
+  "curve_wave_hz": 0.5,
+  "curve_amp_px": 3,
+  "panel_box": [
+    32,
+    304,
+    815,
+    463
+  ],
+  "plate_theme": "reef",
+  "plate_prompt": "Photoreal a coral arch on a reef in filtered cyan sunlight, no text",
+  "plate_seed": 73,
+  "panel_color": "#0c1827",
+  "title_xy": [
+    64,
+    350
+  ],
+  "reading_xy": [
+    64,
+    400
+  ],
+  "curve_start": [
+    331,
+    432
+  ],
+  "curve_end": [
+    773,
+    336
+  ],
+  "display_scale": 1,
+  "display_offset": 0,
+  "scene_prompt": "Over a still photograph of a coral arch on a reef in filtered cyan sunlight, draw a rising live depth trace in a navy lower panel. Lock the camera and show only the panel title, value and unit.",
+  "literature": {
+    "primary_benchmarks": [
+      "TextVBench",
+      "VTR-Bench",
+      "MotionGraphicsBench",
+      "PAI-Studio",
+      "FiVE-Bench"
+    ],
+    "category": "UI / reef",
+    "capability_axes": [
+      "temporal transcription",
+      "unit conversion",
+      "plate preservation"
+    ],
+    "design_rationale": "Compare DEPTH against an independently converted signal while using the coral arch to detect plate drift."
+  },
+  "verification": {
+    "automated_family": "telemetry_and_plate",
+    "primary_gates": [
+      "formatted reading",
+      "curve tip",
+      "plate lock",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the same photographic plate",
+      "fixed panel edges",
+      "curve and number in phase"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under warm sunrise with matching sky or background, subject and highlights.",
+  "light": "warm sunrise",
+  "palette": [
+    "#503a37",
+    "#d59572",
+    "#fff4d1"
+  ],
+  "edit_scope": "global"
+}

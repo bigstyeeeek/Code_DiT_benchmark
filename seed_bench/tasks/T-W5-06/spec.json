@@ -1,0 +1,101 @@
+{
+  "task_id": "T-W5-06",
+  "workflow": 5,
+  "archetype": "hourglass_sand",
+  "title": "Sand transfer",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "card": "GLASS A",
+  "card_header": "TIMER",
+  "card_subtext": "5.0 s CYCLE",
+  "color": "#435576",
+  "roi": [
+    64,
+    16,
+    416,
+    368
+  ],
+  "card_box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "readout_start": 0,
+  "readout_end": 5,
+  "readout_unit": "s",
+  "readout_decimals": 1,
+  "liquid_color": "#d59948",
+  "stream_color": "#ffe090",
+  "inpaint_prompt": "Closeup gold sand falling through a glass waist onto a growing cone, locked camera, dark navy background, soft laboratory light, no text",
+  "source_xy": [
+    240,
+    191
+  ],
+  "vessel_box": [
+    136,
+    47,
+    344,
+    343
+  ],
+  "level_y": [
+    334,
+    232
+  ],
+  "readout_box": [
+    64,
+    368,
+    417,
+    460
+  ],
+  "mask_box_local": [
+    1,
+    2,
+    350,
+    340
+  ],
+  "drop_period_frames": null,
+  "readout_color": "#43edcc",
+  "background": "#0c1827",
+  "scene_prompt": "Under soft lab light, show gold sand falling through a glass waist onto a growing cone on the left. Lock the camera and show only a counter below (0.0s to 5.0s) and a right-hand card labeled GLASS A.",
+  "scene_layout": "Confine the close-up to the 352 px square at (64,16). Place the sand transfer display below it and center GLASS A beneath TIMER on the right. Keep all lettering outside the moving inset.",
+  "timing": "Begin with the upper bulb full. At 40 split the sand equally. End with the lower cone holding the transferred sand. Count linearly from 0.0s at 0 through 2.5s at 40 to 5.0s at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "PAI-Studio",
+      "TextVBench",
+      "VTR-Bench",
+      "FiVE-Bench",
+      "Physics-IQ Verified"
+    ],
+    "category": "SCI / hourglass_sand",
+    "capability_axes": [
+      "region preservation",
+      "boundary consistency",
+      "temporal transcription",
+      "material continuity"
+    ],
+    "design_rationale": "Pair the sand transfer motion with a separately composited readout. A card substitution must leave the narrow waist unchanged."
+  },
+  "verification": {
+    "automated_family": "instrument_composite",
+    "primary_gates": [
+      "opposed bulb volumes",
+      "readout sequence",
+      "card text and fill",
+      "rim seam",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the inset and its timing",
+      "the lower readout",
+      "card header and subtext",
+      "the narrow waist"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "task_id": "T-W4-10",
+  "workflow": 4,
+  "archetype": "hourglass_to_octagon",
+  "title": "Expanding waist",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "shape_library": {
+    "hourglass": {
+      "vertices": [
+        [
+          -0.62,
+          -0.78
+        ],
+        [
+          0.62,
+          -0.78
+        ],
+        [
+          0.16,
+          0
+        ],
+        [
+          0.62,
+          0.78
+        ],
+        [
+          -0.62,
+          0.78
+        ],
+        [
+          -0.16,
+          0
+        ]
+      ]
+    },
+    "octagon": {
+      "regular": 8
+    },
+    "decagon": {
+      "regular": 10
+    }
+  },
+  "start_shape": "hourglass",
+  "end_shape": "octagon",
+  "sides": 8,
+  "start_color": "#eff8ff",
+  "color": "#ed94cf",
+  "center": [
+    424,
+    240
+  ],
+  "radius": 156,
+  "background": "#0c1827",
+  "transition": "signed_distance",
+  "wave_orders": [
+    5,
+    9
+  ],
+  "wave_amplitudes_px": [
+    21,
+    10
+  ],
+  "wave_phase_rad": [
+    12,
+    -16
+  ],
+  "scene_prompt": "Melt a silver hourglass through rippling liquid metal into an octagon (#ed94cf) centered on navy. Use a locked front camera, soft overhead light and no text.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "FiVE-Bench",
+      "CodingVBench"
+    ],
+    "category": "human-created / hourglass_to_octagon",
+    "capability_axes": [
+      "anchor fidelity",
+      "metamorphic amplitude",
+      "temporal coherence"
+    ],
+    "design_rationale": "The hourglass boundary must reorganize into a octagon. Endpoint overlap alone cannot rule out a cut."
+  },
+  "verification": {
+    "automated_family": "anchor_and_transition",
+    "primary_gates": [
+      "first/last mask IoU",
+      "target order and tint",
+      "intermediate motion",
+      "cut detection"
+    ],
+    "invariants": [
+      "the first silhouette",
+      "anchor scale and center",
+      "unlettered navy background"
+    ]
+  }
+}

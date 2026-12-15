@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under steel moonlight with matching sky or background, subject and highlights.",
+  "light": "steel moonlight",
+  "palette": [
+    "#172338",
+    "#526a86",
+    "#c4ddeb"
+  ],
+  "edit_scope": "global"
+}

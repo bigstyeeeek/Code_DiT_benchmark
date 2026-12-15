@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under amber ambient light with matching sky or background, subject and highlights.",
+  "light": "amber ambient light",
+  "palette": [
+    "#42272a",
+    "#df641b",
+    "#ffea8c"
+  ],
+  "edit_scope": "global"
+}

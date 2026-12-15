@@ -1,0 +1,172 @@
+{
+  "task_id": "T-W4-08",
+  "workflow": 4,
+  "archetype": "crystal_to_teardrop",
+  "title": "Crystal droplet",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "shape_library": {
+    "crystal": {
+      "vertices": [
+        [
+          0,
+          -1
+        ],
+        [
+          0.57,
+          -0.4
+        ],
+        [
+          0.51,
+          0.47
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -0.51,
+          0.47
+        ],
+        [
+          -0.57,
+          -0.4
+        ]
+      ]
+    },
+    "teardrop": {
+      "cubic_path": [
+        [
+          0,
+          -1
+        ],
+        [
+          0.12,
+          -0.55
+        ],
+        [
+          0.7,
+          -0.12
+        ],
+        [
+          0.7,
+          0.3
+        ],
+        [
+          0.7,
+          0.69
+        ],
+        [
+          0.39,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -0.39,
+          1
+        ],
+        [
+          -0.7,
+          0.69
+        ],
+        [
+          -0.7,
+          0.3
+        ],
+        [
+          -0.7,
+          -0.12
+        ],
+        [
+          -0.12,
+          -0.55
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    "kite": {
+      "vertices": [
+        [
+          0,
+          -1
+        ],
+        [
+          0.78,
+          -0.16
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -0.78,
+          -0.16
+        ]
+      ]
+    }
+  },
+  "start_shape": "crystal",
+  "end_shape": "teardrop",
+  "sides": 1,
+  "start_color": "#eff8ff",
+  "color": "#6ed9ff",
+  "center": [
+    424,
+    240
+  ],
+  "radius": 156,
+  "background": "#0c1827",
+  "transition": "signed_distance",
+  "wave_orders": [
+    5,
+    9
+  ],
+  "wave_amplitudes_px": [
+    21,
+    10
+  ],
+  "wave_phase_rad": [
+    12,
+    -16
+  ],
+  "scene_prompt": "Melt a silver crystal through rippling liquid metal into a teardrop (#6ed9ff) centered on navy. Use a locked front camera, soft overhead light and no text.",
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "FiVE-Bench",
+      "CodingVBench"
+    ],
+    "category": "human-created / crystal_to_teardrop",
+    "capability_axes": [
+      "anchor fidelity",
+      "metamorphic amplitude",
+      "temporal coherence"
+    ],
+    "design_rationale": "The crystal boundary must reorganize into a teardrop. Endpoint overlap alone cannot rule out a cut."
+  },
+  "verification": {
+    "automated_family": "anchor_and_transition",
+    "primary_gates": [
+      "first/last mask IoU",
+      "target order and tint",
+      "intermediate motion",
+      "cut detection"
+    ],
+    "invariants": [
+      "the first silhouette",
+      "anchor scale and center",
+      "unlettered navy background"
+    ]
+  }
+}

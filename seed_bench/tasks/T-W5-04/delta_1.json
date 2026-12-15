@@ -1,0 +1,12 @@
+{
+  "edit_type": "card_text_and_color_swap",
+  "edit_summary": "Change the card to LOT 02 on burnt sienna.",
+  "box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "card": "LOT 02",
+  "color": "#984321"
+}

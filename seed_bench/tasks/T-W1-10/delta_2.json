@@ -1,0 +1,12 @@
+{
+  "edit_type": "timing_update",
+  "edit_summary": "Change EN bits to 0111110000.",
+  "box": [
+    518,
+    332,
+    651,
+    399
+  ],
+  "row": "EN",
+  "bits": "0111110000"
+}

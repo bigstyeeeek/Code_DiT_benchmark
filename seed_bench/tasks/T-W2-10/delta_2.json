@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under blue hour light with matching sky or background, subject and highlights.",
+  "light": "blue hour light",
+  "palette": [
+    "#202d49",
+    "#7282a6",
+    "#dbe5ff"
+  ],
+  "edit_scope": "global"
+}

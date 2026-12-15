@@ -1,0 +1,76 @@
+{
+  "task_id": "T-W4-01",
+  "workflow": 4,
+  "archetype": "polygon_melt",
+  "title": "Silver polygon melt",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "shape_library": {
+    "triangle": {
+      "regular": 3
+    },
+    "hexagon": {
+      "regular": 6
+    },
+    "pentagon": {
+      "regular": 5
+    }
+  },
+  "start_shape": "triangle",
+  "end_shape": "hexagon",
+  "sides": 6,
+  "start_color": "#eff8ff",
+  "color": "#43edcc",
+  "center": [
+    424,
+    240
+  ],
+  "radius": 156,
+  "background": "#0c1827",
+  "transition": "radial_harmonics",
+  "wave_orders": [
+    5,
+    9
+  ],
+  "wave_amplitudes_px": [
+    21,
+    10
+  ],
+  "wave_phase_rad": [
+    12,
+    -16
+  ],
+  "literature": {
+    "primary_benchmarks": [
+      "ChronoMagic-Bench",
+      "FiVE-Bench",
+      "CodingVBench"
+    ],
+    "category": "human-created / polygon_melt",
+    "capability_axes": [
+      "anchor fidelity",
+      "metamorphic amplitude",
+      "temporal coherence"
+    ],
+    "design_rationale": "The triangle boundary must reorganize into a hexagon. Endpoint overlap alone cannot rule out a cut."
+  },
+  "verification": {
+    "automated_family": "anchor_and_transition",
+    "primary_gates": [
+      "first/last mask IoU",
+      "target order and tint",
+      "intermediate motion",
+      "cut detection"
+    ],
+    "invariants": [
+      "the first silhouette",
+      "anchor scale and center",
+      "unlettered navy background"
+    ]
+  }
+}

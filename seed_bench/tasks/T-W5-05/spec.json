@@ -1,0 +1,101 @@
+{
+  "task_id": "T-W5-05",
+  "workflow": 5,
+  "archetype": "espresso_shot",
+  "title": "Espresso extraction",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "card": "BLEND A",
+  "card_header": "EXTRACT",
+  "card_subtext": "36.0 g TARGET",
+  "color": "#674033",
+  "roi": [
+    64,
+    16,
+    416,
+    368
+  ],
+  "card_box": [
+    480,
+    80,
+    800,
+    400
+  ],
+  "readout_start": 0,
+  "readout_end": 36,
+  "readout_unit": "g",
+  "readout_decimals": 1,
+  "liquid_color": "#673115",
+  "stream_color": "#db9950",
+  "inpaint_prompt": "Closeup a dark espresso thread filling a glass and forming a tan crema layer, locked camera, dark navy background, soft laboratory light, no text",
+  "source_xy": [
+    240,
+    120
+  ],
+  "vessel_box": [
+    154,
+    192,
+    326,
+    340
+  ],
+  "level_y": [
+    333,
+    228
+  ],
+  "readout_box": [
+    64,
+    368,
+    417,
+    460
+  ],
+  "mask_box_local": [
+    1,
+    2,
+    350,
+    340
+  ],
+  "drop_period_frames": null,
+  "readout_color": "#43edcc",
+  "background": "#0c1827",
+  "scene_prompt": "Under soft lab light, show a dark espresso thread filling a glass and forming a tan crema layer on the left. Lock the camera and show only a counter below (0.0g to 36.0g) and a right-hand card labeled BLEND A.",
+  "scene_layout": "Confine the close-up to the 352 px square at (64,16). Place the espresso extraction display below it and center BLEND A beneath EXTRACT on the right. Keep all lettering outside the moving inset.",
+  "timing": "Start with a thin dark stream. At 40 form a tan surface layer that persists through 80. Count linearly from 0.0g at 0 through 18.0g at 40 to 36.0g at 80.",
+  "literature": {
+    "primary_benchmarks": [
+      "PAI-Studio",
+      "TextVBench",
+      "VTR-Bench",
+      "FiVE-Bench",
+      "Physics-IQ Verified"
+    ],
+    "category": "SCI / espresso_shot",
+    "capability_axes": [
+      "region preservation",
+      "boundary consistency",
+      "temporal transcription",
+      "material continuity"
+    ],
+    "design_rationale": "Pair the espresso extraction motion with a separately composited readout. A card substitution must leave the glass outline unchanged."
+  },
+  "verification": {
+    "automated_family": "instrument_composite",
+    "primary_gates": [
+      "crema above coffee",
+      "readout sequence",
+      "card text and fill",
+      "rim seam",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "the inset and its timing",
+      "the lower readout",
+      "card header and subtext",
+      "the glass outline"
+    ]
+  }
+}

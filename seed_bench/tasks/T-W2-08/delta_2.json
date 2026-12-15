@@ -1,0 +1,11 @@
+{
+  "edit_type": "illumination_and_palette_shift",
+  "edit_summary": "Relight the same scene under icy blue radiance with matching sky or background, subject and highlights.",
+  "light": "icy blue radiance",
+  "palette": [
+    "#071e3d",
+    "#4e9eff",
+    "#d5fbff"
+  ],
+  "edit_scope": "global"
+}

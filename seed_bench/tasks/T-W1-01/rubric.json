@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W1-01",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Transcribe all labels and values at 10, 25, 40, 55 and 80. Compare with the data.",
+    "Do the bars grow together, keeping their identities, widths and baseline?"
+  ],
+  "edit_question": "Does the requested edit persist? Report any unrelated changes.",
+  "scoring_anchors": {
+    "0": "The requested regional volume evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

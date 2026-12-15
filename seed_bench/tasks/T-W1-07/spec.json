@@ -1,0 +1,59 @@
+{
+  "task_id": "T-W1-07",
+  "workflow": 1,
+  "archetype": "waterfall_chart",
+  "title": "Variance bridge",
+  "size": [
+    848,
+    480
+  ],
+  "fps": 16,
+  "frames": 81,
+  "seed": 73,
+  "csv": "data.csv",
+  "background": "#0c1827",
+  "layout": "Use y=390-3v. Place names at y=424 and signed deltas at y=68. Draw neutral horizontal connectors between facing bar edges.",
+  "timing": "At frames 0, 20, 40 and 60 start the next bar from its base. Extend linearly over 20 frames. Add the connector on completion. Finish at 80.",
+  "centers": [
+    160,
+    336,
+    512,
+    688
+  ],
+  "width": 96,
+  "baseline": 390,
+  "scale": 3,
+  "stage_frames": 20,
+  "scene_prompt": "Grow four signed variance bars in sequence on navy, joining each endpoint to the next base with a thin line. Use flat lighting, a locked camera and only the specified chart text.",
+  "literature": {
+    "primary_benchmarks": [
+      "MotionGraphicsBench",
+      "VTR-Bench",
+      "CodingVBench",
+      "FiVE-Bench"
+    ],
+    "category": "UI / waterfall_chart",
+    "capability_axes": [
+      "spatial structure",
+      "temporal sequencing",
+      "appearance and visibility",
+      "carrier transcription"
+    ],
+    "design_rationale": "Editing the terminal contribution avoids silently changing downstream bases."
+  },
+  "verification": {
+    "automated_family": "chart_geometry_and_text",
+    "primary_gates": [
+      "cumulative endpoints",
+      "connector continuity",
+      "stage timing",
+      "exact text",
+      "outside SSIM > 0.99"
+    ],
+    "invariants": [
+      "base continuity",
+      "prior bar heights",
+      "connector alignment"
+    ]
+  }
+}

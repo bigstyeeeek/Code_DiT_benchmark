@@ -1,0 +1,11 @@
+{
+  "edit_type": "global_illumination_shift",
+  "edit_summary": "Relight the same scene under amber sunset with matching sky or background, subject and highlights.",
+  "light": "amber sunset",
+  "palette": [
+    "#92553a",
+    "#15607b",
+    "#89cdd6"
+  ],
+  "edit_scope": "global"
+}

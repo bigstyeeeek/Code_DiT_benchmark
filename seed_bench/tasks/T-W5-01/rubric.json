@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W5-01",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Read the sample card, tolerance and weight. Does the scale count smoothly from 0.0g to 150.0g?",
+    "Does a connected stream visibly fill the beaker? Check the hand, rim, seams and flicker."
+  ],
+  "edit_question": "Does the requested edit persist? Report any unrelated changes.",
+  "scoring_anchors": {
+    "0": "The requested beaker pour evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

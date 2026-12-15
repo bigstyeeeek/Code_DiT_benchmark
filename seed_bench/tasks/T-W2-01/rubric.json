@@ -1,0 +1,22 @@
+{
+  "task_id": "T-W2-01",
+  "frame_indices": [
+    0,
+    10,
+    25,
+    40,
+    55,
+    68,
+    80
+  ],
+  "questions": [
+    "Is the surf photorealistic, with breaking foam interacting with basalt?",
+    "Is branching lightning temporally plausible and consistent with the illumination?"
+  ],
+  "edit_question": "Does the requested edit persist? Report any unrelated changes.",
+  "scoring_anchors": {
+    "0": "The requested basalt storm surf evidence is absent or contradicted, or the edit fails.",
+    "1": "The main feature is recognizable but incomplete, intermittently wrong or accompanied by visible drift. Cite the affected samples.",
+    "2": "All visible requirements of this question hold at the applicable samples. For an edit, both intended change and preservation hold."
+  }
+}

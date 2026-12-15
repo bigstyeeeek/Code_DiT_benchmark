@@ -1,0 +1,4 @@
+label,angle_deg,omega_deg_s,color,status,badge_color
+A,0,84,#43edcc,LOCK,#146579
+B,90,-60,#72caff,SYNC,#305985
+C,180,36,#ffae52,READY,#835124

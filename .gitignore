@@ -1,0 +1,29 @@
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS, Editor & Temp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tmp*/
+
+# Generated artifacts, caches & traces
+outputs/
+cache/
+traces/
+*.mp4
+*.mov
+*.png
+*.jpg
+*.webp
