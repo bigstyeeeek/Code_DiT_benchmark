@@ -1,0 +1,645 @@
+{
+  "task_id": "B3_03",
+  "family_id": "B3_03",
+  "regime": "D3_dual_demand",
+  "domain": "interactive_local_revision",
+  "title": "Platform departure amendment",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "text",
+      "revision_locality"
+    ],
+    "realism_axes": [
+      "material_appearance",
+      "integration"
+    ],
+    "coupling_nature": "local_change_to_history",
+    "presentation_target": "mixed",
+    "edit_turns": 2,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.35,
+      "presentation": 0.3,
+      "temporal": 0.2,
+      "seam": 0.15,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.245,
+      "presentation": 0.21,
+      "temporal": 0.14,
+      "seam": 0.105,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Combine a photorealistic scene with crisp, legible lettering. Frame a departure board above a passing train at a covered station. Show LINZ in the destination cell. Show 14:20 in the time cell. Show P3 in the track cell. Move six carriage windows past the same post during 5 s. Show blurred passenger silhouettes behind reflective windows. Align all three cells on one baseline. Keep the bezel shadow consistent across the display.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Show LINZ in the destination cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "text",
+          "spec": {
+            "target": "Show 14:20 in the time cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "text",
+          "spec": {
+            "target": "Show P3 in the track cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Move six carriage windows past the same post during 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the destination exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show LINZ in the destination cell."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Is departure time correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show 14:20 in the time cell."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "precision",
+          "question": "Is the track correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show P3 in the track cell."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "temporal",
+          "question": "Does the train pass smoothly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Move six carriage windows past the same post during 5 s."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is window reflection credible?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show blurred passenger silhouettes behind reflective windows."
+          }
+        },
+        {
+          "id": "T1.R6",
+          "dimension": "presentation_graphic",
+          "question": "Is the display aligned?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Align all three cells on one baseline."
+          }
+        },
+        {
+          "id": "T1.R7",
+          "dimension": "seam",
+          "question": "Is the board integrated in its housing?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep the bezel shadow consistent across the display."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change only the following detail. Original requirement — Show 14:20 in the time cell. New requirement — Show 14:32 in the time cell. Preserve everything else frame for frame, including LINZ, P3, platform post and passing windows.",
+      "allowed_changes": [
+        "Show 14:32 in the time cell."
+      ],
+      "protected_invariants": [
+        "LINZ, P3, platform post and passing windows."
+      ],
+      "edit_success_conditions": [
+        "Show 14:32 in the time cell.",
+        "The time cell has the original black level."
+      ],
+      "constraints": [
+        {
+          "id": "T2.K1",
+          "type": "text",
+          "spec": {
+            "target": "Show LINZ in the destination cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K2",
+          "type": "text",
+          "spec": {
+            "target": "Show 14:32 in the time cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K3",
+          "type": "text",
+          "spec": {
+            "target": "Show P3 in the track cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Move six carriage windows past the same post during 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K5",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Show 14:20 in the time cell. New state: Show 14:32 in the time cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K6",
+          "type": "preservation",
+          "spec": {
+            "target": "LINZ, P3, platform post and passing windows.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T2.R1",
+          "dimension": "precision",
+          "question": "Is the destination exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show LINZ in the destination cell."
+          }
+        },
+        {
+          "id": "T2.R2",
+          "dimension": "precision",
+          "question": "Is the time 14:32?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show 14:32 in the time cell."
+          }
+        },
+        {
+          "id": "T2.R3",
+          "dimension": "precision",
+          "question": "Is the track correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show P3 in the track cell."
+          }
+        },
+        {
+          "id": "T2.R4",
+          "dimension": "temporal",
+          "question": "Does the train pass smoothly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Move six carriage windows past the same post during 5 s."
+          }
+        },
+        {
+          "id": "T2.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is window reflection credible?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show blurred passenger silhouettes behind reflective windows."
+          }
+        },
+        {
+          "id": "T2.R6",
+          "dimension": "presentation_graphic",
+          "question": "Is the display aligned?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Align all three cells on one baseline."
+          }
+        },
+        {
+          "id": "T2.R7",
+          "dimension": "seam",
+          "question": "Is the board integrated in its housing?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep the bezel shadow consistent across the display."
+          }
+        },
+        {
+          "id": "T2.R8",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Show 14:20 in the time cell. New state: Show 14:32 in the time cell."
+          }
+        },
+        {
+          "id": "T2.R9",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "LINZ, P3, platform post and passing windows."
+          }
+        },
+        {
+          "id": "T2.R10",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The time cell has the original black level."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Change only the following detail. Original requirement — Show P3 in the track cell. New requirement — Show P5 in the track cell. Preserve everything else frame for frame, including the revised 14:32, LINZ, train motion and bezel.",
+      "allowed_changes": [
+        "Show P5 in the track cell."
+      ],
+      "protected_invariants": [
+        "the revised 14:32, LINZ, train motion and bezel."
+      ],
+      "edit_success_conditions": [
+        "Show P5 in the track cell.",
+        "The track numeral fits the existing cell."
+      ],
+      "constraints": [
+        {
+          "id": "T3.K1",
+          "type": "text",
+          "spec": {
+            "target": "Show LINZ in the destination cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K2",
+          "type": "text",
+          "spec": {
+            "target": "Show 14:32 in the time cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K3",
+          "type": "text",
+          "spec": {
+            "target": "Show P5 in the track cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Move six carriage windows past the same post during 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K5",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Show P3 in the track cell. New state: Show P5 in the track cell.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K6",
+          "type": "preservation",
+          "spec": {
+            "target": "the revised 14:32, LINZ, train motion and bezel.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1,
+              2
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T3.R1",
+          "dimension": "precision",
+          "question": "Is the destination exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show LINZ in the destination cell."
+          }
+        },
+        {
+          "id": "T3.R2",
+          "dimension": "precision",
+          "question": "Is the time 14:32?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show 14:32 in the time cell."
+          }
+        },
+        {
+          "id": "T3.R3",
+          "dimension": "precision",
+          "question": "Is the track P5?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show P5 in the track cell."
+          }
+        },
+        {
+          "id": "T3.R4",
+          "dimension": "temporal",
+          "question": "Does the train pass smoothly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Move six carriage windows past the same post during 5 s."
+          }
+        },
+        {
+          "id": "T3.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is window reflection credible?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show blurred passenger silhouettes behind reflective windows."
+          }
+        },
+        {
+          "id": "T3.R6",
+          "dimension": "presentation_graphic",
+          "question": "Is the display aligned?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Align all three cells on one baseline."
+          }
+        },
+        {
+          "id": "T3.R7",
+          "dimension": "seam",
+          "question": "Is the board integrated in its housing?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep the bezel shadow consistent across the display."
+          }
+        },
+        {
+          "id": "T3.R8",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Show P3 in the track cell. New state: Show P5 in the track cell."
+          }
+        },
+        {
+          "id": "T3.R9",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "the revised 14:32, LINZ, train motion and bezel."
+          }
+        },
+        {
+          "id": "T3.R10",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The track numeral fits the existing cell."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is window reflection credible?",
+    "pure_dit_bottleneck": "Is the destination exact?"
+  }
+}

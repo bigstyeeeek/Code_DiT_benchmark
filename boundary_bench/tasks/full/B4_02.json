@@ -1,0 +1,171 @@
+{
+  "task_id": "B4_02",
+  "family_id": "B4_02",
+  "regime": "D3_dual_demand",
+  "domain": "quantitative_3d_physics",
+  "title": "Brass pendulum",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "content",
+      "physics"
+    ],
+    "realism_axes": [
+      "contact",
+      "surface_response"
+    ],
+    "coupling_nature": "trajectory_to_appearance",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.45,
+      "presentation": 0.3,
+      "temporal": 0.25,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.315,
+      "presentation": 0.11,
+      "temporal": 0.175,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Use a fixed face-on view of a brass bob on a taut thread against a walnut panel. Scale 200 px/m. Set pivot at (424,70) px and thread length to 1.0 m measured to bob center. Release from rest 20 degrees right of vertical at 0 s under g=9.81 m/s^2 with no damping. Swing freely through 5 s without radial stretch. Show a small moving glint on the brass. Let the thread cast a faint shadow on the panel.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "content",
+          "spec": {
+            "target": "Set pivot at (424,70) px and thread length to 1.0 m measured to bob center.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "physics",
+          "spec": {
+            "target": "Release from rest 20 degrees right of vertical at 0 s under g=9.81 m/s^2 with no damping.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "m",
+            "absolute": 0.08
+          },
+          "verifier": "trajectory",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Swing freely through 5 s without radial stretch.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the pivot fixed?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Set pivot at (424,70) px and thread length to 1.0 m measured to bob center."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "physics",
+          "question": "Does angular position follow the pendulum law?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The motion has the expected shape but exceeds the position tolerance.",
+            "2": "Release from rest 20 degrees right of vertical at 0 s under g=9.81 m/s^2 with no damping."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Is the arc continuous?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Swing freely through 5 s without radial stretch."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Does the metal reflect the room?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show a small moving glint on the brass."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Does the shadow pivot naturally?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Let the thread cast a faint shadow on the panel."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Does the metal reflect the room?",
+    "pure_dit_bottleneck": "Is the pivot fixed?"
+  },
+  "physics_ref": {
+    "type": "pendulum",
+    "length_m": 1.0,
+    "amplitude_deg": 20,
+    "g": 9.81
+  }
+}

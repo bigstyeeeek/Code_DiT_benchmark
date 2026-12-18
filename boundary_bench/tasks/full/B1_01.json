@@ -1,0 +1,202 @@
+{
+  "task_id": "B1_01",
+  "family_id": "B1_01",
+  "regime": "D3_dual_demand",
+  "domain": "symbolic_photoreal_coexistence",
+  "title": "Espresso PID telemetry",
+  "evaluation_split": "seed",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "text",
+      "timing"
+    ],
+    "realism_axes": [
+      "scene_appearance",
+      "integration"
+    ],
+    "coupling_nature": "scene_to_readout",
+    "presentation_target": "mixed",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.35,
+      "presentation": 0.3,
+      "temporal": 0.2,
+      "seam": 0.15,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.245,
+      "presentation": 0.21,
+      "temporal": 0.14,
+      "seam": 0.105,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Combine a photorealistic scene with crisp, legible lettering. Film macro espresso extraction into a glass cup with a live PID panel at upper left. Keep TEMP: 93.5 C on line one. Keep PRESS: 9.0 bar on line two. Tick the timer from 00:00 to 00:05 in whole seconds at frames 0, 16, 32, 48, 64, 80. Pour a continuous stream while the crema level rises. Show tiger-striped crema folding into the cup. Keep the timer digits aligned in fixed columns. Keep steam clear of the panel edge without a cut line.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Keep TEMP: 93.5 C on line one.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "text",
+          "spec": {
+            "target": "Keep PRESS: 9.0 bar on line two.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "timing",
+          "spec": {
+            "target": "Tick the timer from 00:00 to 00:05 in whole seconds at frames 0, 16, 32, 48, 64, 80.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 1
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Pour a continuous stream while the crema level rises.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the temperature exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Keep TEMP: 93.5 C on line one."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Is the pressure exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Keep PRESS: 9.0 bar on line two."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "precision",
+          "question": "Does the timer match the sample clock?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Tick the timer from 00:00 to 00:05 in whole seconds at frames 0, 16, 32, 48, 64, 80."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "temporal",
+          "question": "Does the surface rise steadily?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Pour a continuous stream while the crema level rises."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Are caramel streaks carried by the flow?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show tiger-striped crema folding into the cup."
+          }
+        },
+        {
+          "id": "T1.R6",
+          "dimension": "presentation_graphic",
+          "question": "Are all seconds legible?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Keep the timer digits aligned in fixed columns."
+          }
+        },
+        {
+          "id": "T1.R7",
+          "dimension": "seam",
+          "question": "Is the panel boundary clean?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep steam clear of the panel edge without a cut line."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Are caramel streaks carried by the flow?",
+    "pure_dit_bottleneck": "Is the temperature exact?"
+  }
+}

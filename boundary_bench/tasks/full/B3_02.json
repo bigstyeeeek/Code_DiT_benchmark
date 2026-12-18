@@ -1,0 +1,371 @@
+{
+  "task_id": "B3_02",
+  "family_id": "B3_02",
+  "regime": "D3_dual_demand",
+  "domain": "interactive_local_revision",
+  "title": "Deli slicer price correction",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "text",
+      "revision_locality"
+    ],
+    "realism_axes": [
+      "material_appearance",
+      "integration"
+    ],
+    "coupling_nature": "local_change_to_history",
+    "presentation_target": "mixed",
+    "edit_turns": 1,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.35,
+      "presentation": 0.3,
+      "temporal": 0.2,
+      "seam": 0.15,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.245,
+      "presentation": 0.21,
+      "temporal": 0.14,
+      "seam": 0.105,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Combine a photorealistic scene with crisp, legible lettering. Frame a cheese wheel on a deli counter with a price strip below it. Print GOUDA on the left of the strip. Print $8.20/kg on the right. Pass the blade through the wheel once from 1 to 4 s. Let the slice curl under its own weight. Use black print on ivory stock. Keep the strip flush with the counter lip.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Print GOUDA on the left of the strip.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "text",
+          "spec": {
+            "target": "Print $8.20/kg on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Pass the blade through the wheel once from 1 to 4 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the product name exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Print GOUDA on the left of the strip."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Is the price correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Print $8.20/kg on the right."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Is the cut continuous?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Pass the blade through the wheel once from 1 to 4 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Does the slice bend naturally?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Let the slice curl under its own weight."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_graphic",
+          "question": "Is the price easy to read?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use black print on ivory stock."
+          }
+        },
+        {
+          "id": "T1.R6",
+          "dimension": "seam",
+          "question": "Does the strip follow the counter perspective?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep the strip flush with the counter lip."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change only the following detail. Original requirement — Print $8.20/kg on the right. New requirement — Print $8.70/kg on the right. Preserve everything else frame for frame, including GOUDA, blade path, slice curl and ivory backing.",
+      "allowed_changes": [
+        "Print $8.70/kg on the right."
+      ],
+      "protected_invariants": [
+        "GOUDA, blade path, slice curl and ivory backing."
+      ],
+      "edit_success_conditions": [
+        "Print $8.70/kg on the right.",
+        "The revised digit has the original stroke width."
+      ],
+      "constraints": [
+        {
+          "id": "T2.K1",
+          "type": "text",
+          "spec": {
+            "target": "Print GOUDA on the left of the strip.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K2",
+          "type": "text",
+          "spec": {
+            "target": "Print $8.70/kg on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Pass the blade through the wheel once from 1 to 4 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K4",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Print $8.20/kg on the right. New state: Print $8.70/kg on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K5",
+          "type": "preservation",
+          "spec": {
+            "target": "GOUDA, blade path, slice curl and ivory backing.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T2.R1",
+          "dimension": "precision",
+          "question": "Is the product name exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Print GOUDA on the left of the strip."
+          }
+        },
+        {
+          "id": "T2.R2",
+          "dimension": "precision",
+          "question": "Is the price $8.70/kg?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Print $8.70/kg on the right."
+          }
+        },
+        {
+          "id": "T2.R3",
+          "dimension": "temporal",
+          "question": "Is the cut continuous?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Pass the blade through the wheel once from 1 to 4 s."
+          }
+        },
+        {
+          "id": "T2.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Does the slice bend naturally?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Let the slice curl under its own weight."
+          }
+        },
+        {
+          "id": "T2.R5",
+          "dimension": "presentation_graphic",
+          "question": "Is the price easy to read?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use black print on ivory stock."
+          }
+        },
+        {
+          "id": "T2.R6",
+          "dimension": "seam",
+          "question": "Does the strip follow the counter perspective?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep the strip flush with the counter lip."
+          }
+        },
+        {
+          "id": "T2.R7",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Print $8.20/kg on the right. New state: Print $8.70/kg on the right."
+          }
+        },
+        {
+          "id": "T2.R8",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "GOUDA, blade path, slice curl and ivory backing."
+          }
+        },
+        {
+          "id": "T2.R9",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The revised digit has the original stroke width."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Does the slice bend naturally?",
+    "pure_dit_bottleneck": "Is the product name exact?"
+  }
+}

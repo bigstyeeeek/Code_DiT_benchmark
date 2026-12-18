@@ -1,0 +1,165 @@
+{
+  "task_id": "D1_05",
+  "family_id": "D1_05",
+  "regime": "D2_perceptual_organic",
+  "domain": "human_dexterity_acting",
+  "title": "Silent screen test",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "count",
+      "timing"
+    ],
+    "realism_axes": [
+      "articulation",
+      "surface_response"
+    ],
+    "coupling_nature": "anatomy_to_motion",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.2,
+      "presentation": 0.5,
+      "temporal": 0.3,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.14,
+      "presentation": 0.25,
+      "temporal": 0.21,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Frame a performer's face in a dressing-room mirror as relief replaces worry. Include exactly one blink. Begin a closed-mouth smile at 3 s. Relax the jaw gradually through the last two seconds. Show tiny creases gathering at the eye corners. Keep the same reflected facial proportions throughout.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "count",
+          "spec": {
+            "target": "Include exactly one blink.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "timing",
+          "spec": {
+            "target": "Begin a closed-mouth smile at 3 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 12
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Relax the jaw gradually through the last two seconds.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is there a single blink?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Include exactly one blink."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Does relief begin on cue?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Begin a closed-mouth smile at 3 s."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Is the jaw transition continuous?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Relax the jaw gradually through the last two seconds."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Do eyelids move with the smile?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show tiny creases gathering at the eye corners."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is facial identity stable?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Keep the same reflected facial proportions throughout."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Do eyelids move with the smile?",
+    "pure_dit_bottleneck": "Is there a single blink?"
+  }
+}

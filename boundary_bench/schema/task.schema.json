@@ -1,0 +1,739 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Capability Boundary v2 / task",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:C[1-4]_0[1-4]|D1_0[1-6]|D[23]_0[1-5]|B[1-4]_0[1-7])(?![\\s\\S])"
+    },
+    "family_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "regime": {
+      "type": "string",
+      "enum": [
+        "D1_symbolic_precision",
+        "D2_perceptual_organic",
+        "D3_dual_demand"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "stem_derivation",
+        "data_infographic",
+        "ui_state_machine",
+        "precision_kinematics",
+        "human_dexterity_acting",
+        "organic_nature_fluid",
+        "cinematic_optics_vfx",
+        "symbolic_photoreal_coexistence",
+        "boundary_locked_evolution",
+        "interactive_local_revision",
+        "quantitative_3d_physics"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evaluation_split": {
+      "type": "string",
+      "enum": [
+        "seed",
+        "dev_opt",
+        "eval_heldout"
+      ]
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "duration_s": {
+          "const": 5,
+          "description": "Elapsed time from sample 0 to sample 80, inclusive."
+        },
+        "fps": {
+          "const": 16
+        },
+        "frames": {
+          "const": 81
+        },
+        "resolution": {
+          "const": [
+            848,
+            480
+          ]
+        }
+      },
+      "required": [
+        "duration_s",
+        "fps",
+        "frames",
+        "resolution"
+      ],
+      "additionalProperties": false
+    },
+    "capability_demands": {
+      "type": "object",
+      "properties": {
+        "precision_axes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "realism_axes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "coupling_nature": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "presentation_target": {
+          "type": "string",
+          "enum": [
+            "graphic_clarity",
+            "photoreal_organic",
+            "mixed"
+          ]
+        },
+        "edit_turns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "motion_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "precision_axes",
+        "realism_axes",
+        "coupling_nature",
+        "presentation_target",
+        "edit_turns",
+        "motion_required"
+      ],
+      "additionalProperties": false
+    },
+    "axis_weights": {
+      "type": "object",
+      "properties": {
+        "single_turn": {
+          "$ref": "#/definitions/weights"
+        },
+        "edit_turn": {
+          "$ref": "#/definitions/weights"
+        }
+      },
+      "required": [
+        "single_turn",
+        "edit_turn"
+      ],
+      "additionalProperties": false
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/turn"
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "physics_ref": {
+      "$ref": "#/definitions/physics"
+    },
+    "contrast_pair_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contrast_variable": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "hypothesis": {
+      "type": "object",
+      "properties": {
+        "pure_code_bottleneck": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "pure_dit_bottleneck": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "pure_code_bottleneck",
+        "pure_dit_bottleneck"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task_id",
+    "family_id",
+    "regime",
+    "domain",
+    "title",
+    "evaluation_split",
+    "video",
+    "capability_demands",
+    "axis_weights",
+    "turns",
+    "hypothesis"
+  ],
+  "additionalProperties": false,
+  "dependencies": {
+    "contrast_pair_id": [
+      "contrast_variable"
+    ],
+    "contrast_variable": [
+      "contrast_pair_id"
+    ]
+  },
+  "if": {
+    "properties": {
+      "domain": {
+        "const": "quantitative_3d_physics"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "physics_ref"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "physics_ref"
+      ]
+    }
+  },
+  "definitions": {
+    "weights": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "presentation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "temporal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "seam": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "preservation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "precision",
+        "presentation",
+        "temporal",
+        "seam",
+        "preservation"
+      ],
+      "additionalProperties": false
+    },
+    "turn": {
+      "type": "object",
+      "properties": {
+        "turn_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "instruction": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "allowed_changes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "protected_invariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "edit_success_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/constraint"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rubrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/rubric"
+          },
+          "minItems": 5,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "turn_id",
+        "instruction",
+        "allowed_changes",
+        "protected_invariants",
+        "constraints",
+        "rubrics"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "turn_id": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "edit_success_conditions"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "edit_success_conditions"
+        ],
+        "properties": {
+          "protected_invariants": {
+            "minItems": 1
+          },
+          "constraints": {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "preservation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "content",
+            "motion",
+            "geometry",
+            "timing",
+            "text",
+            "count",
+            "physics",
+            "preservation",
+            "edit",
+            "color"
+          ]
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "first_frame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80
+            },
+            "last_frame": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80
+            },
+            "reference_turns": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "points_px": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 847
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "target",
+            "first_frame",
+            "last_frame"
+          ],
+          "additionalProperties": false
+        },
+        "tolerance": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "px",
+                "frames",
+                "exact",
+                "channel",
+                "m"
+              ]
+            },
+            "absolute": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "unit",
+            "absolute"
+          ],
+          "additionalProperties": false
+        },
+        "verifier": {
+          "type": "string",
+          "enum": [
+            "visual_review",
+            "transcription",
+            "track",
+            "clock",
+            "compare",
+            "trajectory"
+          ]
+        },
+        "authority": {
+          "type": "string",
+          "enum": [
+            "hard",
+            "diagnostic"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "spec",
+        "tolerance",
+        "verifier",
+        "authority"
+      ],
+      "additionalProperties": false
+    },
+    "rubric": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "precision",
+            "physics",
+            "presentation_graphic",
+            "presentation_photoreal",
+            "seam",
+            "preservation",
+            "temporal"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "pattern": "^[^?\\n]+[?]$"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "anchors": {
+          "type": "object",
+          "properties": {
+            "0": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "1": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "2": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "0",
+            "1",
+            "2"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "dimension",
+        "question",
+        "mandatory",
+        "anchors"
+      ],
+      "additionalProperties": false
+    },
+    "physics": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "incline"
+            },
+            "theta_deg": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 89
+            },
+            "mu": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "g": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "length_m": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "type",
+            "theta_deg",
+            "mu",
+            "g",
+            "length_m"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "projectile"
+            },
+            "vx_m_s": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 50
+            },
+            "vy_m_s": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 50
+            },
+            "g": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "type",
+            "vx_m_s",
+            "vy_m_s",
+            "g"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pendulum"
+            },
+            "length_m": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 10
+            },
+            "amplitude_deg": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "g": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "type",
+            "length_m",
+            "amplitude_deg",
+            "g"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "collision"
+            },
+            "mass_a_kg": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            },
+            "mass_b_kg": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            },
+            "speed_m_s": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 10
+            },
+            "restitution": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "type",
+            "mass_a_kg",
+            "mass_b_kg",
+            "speed_m_s",
+            "restitution"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "free_fall"
+            },
+            "height_m": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            },
+            "g": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "type",
+            "height_m",
+            "g"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spring"
+            },
+            "mass_kg": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 100
+            },
+            "k_n_m": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 500
+            },
+            "amplitude_m": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "type",
+            "mass_kg",
+            "k_n_m",
+            "amplitude_m"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

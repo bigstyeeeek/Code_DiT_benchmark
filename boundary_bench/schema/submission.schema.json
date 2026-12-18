@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Capability Boundary v2 / submission",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:C[1-4]_0[1-4]|D1_0[1-6]|D[23]_0[1-5]|B[1-4]_0[1-7])(?![\\s\\S])"
+    },
+    "turn_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "system_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "paradigm_tag": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Accounting metadata only. Never disclose to any evaluator."
+    },
+    "video_path": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "compute_ledger": {
+      "type": "object",
+      "properties": {
+        "dit_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dit_pixel_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "frames_reused_from_prev_turn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 81
+        },
+        "code_exec_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimated_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "model_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "dit_calls",
+        "dit_pixel_fraction",
+        "frames_reused_from_prev_turn",
+        "code_exec_count",
+        "retry_count",
+        "estimated_usd",
+        "model_ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task_id",
+    "turn_id",
+    "system_id",
+    "paradigm_tag",
+    "video_path",
+    "compute_ledger"
+  ],
+  "additionalProperties": false
+}

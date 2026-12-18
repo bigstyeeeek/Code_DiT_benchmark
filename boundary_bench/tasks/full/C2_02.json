@@ -1,0 +1,178 @@
+{
+  "task_id": "C2_02",
+  "family_id": "C2_02",
+  "regime": "D1_symbolic_precision",
+  "domain": "data_infographic",
+  "title": "Water allocation waterfall",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "geometry",
+      "text",
+      "timing"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "data_to_geometry",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Explain a reservoir balance in ML on a stepped waterfall chart. Label the steps Opening 80, Rain +25, Use -40, Closing 65. Use 3 px per ML above y=390, with Rain starting at 80 and Use starting at 105. Extend one step per second from 0 to 4 s in reading order. Hold the complete balance from 4 s to 5 s. Color inflows green and withdrawals orange.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Label the steps Opening 80, Rain +25, Use -40, Closing 65.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "geometry",
+          "spec": {
+            "target": "Use 3 px per ML above y=390, with Rain starting at 80 and Use starting at 105.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Extend one step per second from 0 to 4 s in reading order.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "timing",
+          "spec": {
+            "target": "Hold the complete balance from 4 s to 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 0
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Are all four signed captions correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Label the steps Opening 80, Rain +25, Use -40, Closing 65."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Do floating steps start at the previous balance?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Use 3 px per ML above y=390, with Rain starting at 80 and Use starting at 105."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does each step grow from its own origin?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Extend one step per second from 0 to 4 s in reading order."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "precision",
+          "question": "Is the final total stable?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Hold the complete balance from 4 s to 5 s."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_graphic",
+          "question": "Is direction encoded by hue?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Color inflows green and withdrawals orange."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is direction encoded by hue?",
+    "pure_dit_bottleneck": "Are all four signed captions correct?"
+  }
+}

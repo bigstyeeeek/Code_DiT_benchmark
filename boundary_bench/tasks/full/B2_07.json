@@ -1,0 +1,179 @@
+{
+  "task_id": "B2_07",
+  "family_id": "B2_07",
+  "regime": "D3_dual_demand",
+  "domain": "boundary_locked_evolution",
+  "title": "Unfurling fern",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "count",
+      "geometry"
+    ],
+    "realism_axes": [
+      "material_evolution"
+    ],
+    "coupling_nature": "growth_to_landmark",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.35,
+      "presentation": 0.35,
+      "temporal": 0.3,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.245,
+      "presentation": 0.145,
+      "temporal": 0.21,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Frame a single curled fern from the side on a dark greenhouse background. Anchor the stem base at (424,430) px in every frame. Start the tip at (400,300) px and end it at (520,80) px. Unroll the coil progressively from base to tip over 5 s. Reveal six alternating leaflets. Retain fine hairs along the backlit stem.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "geometry",
+          "spec": {
+            "target": "Anchor the stem base at (424,430) px in every frame.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "geometry",
+          "spec": {
+            "target": "Start the tip at (400,300) px and end it at (520,80) px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Unroll the coil progressively from base to tip over 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "count",
+          "spec": {
+            "target": "Reveal six alternating leaflets.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Does the root remain fixed?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Anchor the stem base at (424,430) px in every frame."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Are tip endpoints correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Start the tip at (400,300) px and end it at (520,80) px."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does the coil open in sequence?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Unroll the coil progressively from base to tip over 5 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "precision",
+          "question": "Are there exactly six leaflets?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Reveal six alternating leaflets."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Do the hairs catch natural light?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Retain fine hairs along the backlit stem."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Do the hairs catch natural light?",
+    "pure_dit_bottleneck": "Does the root remain fixed?"
+  }
+}

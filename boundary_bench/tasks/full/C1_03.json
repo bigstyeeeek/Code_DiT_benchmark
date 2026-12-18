@@ -1,0 +1,179 @@
+{
+  "task_id": "C1_03",
+  "family_id": "P01",
+  "regime": "D1_symbolic_precision",
+  "domain": "stem_derivation",
+  "title": "Triangle altitude proof",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "geometry",
+      "text"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "symbol_to_construction",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Demonstrate similar triangles on a navy board. Use image coordinates in pixels. Place A=(160,360), B=(660,360), C=(340,120) and foot D=(340,360). Extend CD linearly from C over 0–2 s. Reveal CD^2 = AD × DB at 3 s beneath the triangle. Use a white outline and a yellow altitude. Keep only the vertex labels A, B, C, D on the figure.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "geometry",
+          "spec": {
+            "target": "Place A=(160,360), B=(660,360), C=(340,120) and foot D=(340,360).",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "motion",
+          "spec": {
+            "target": "Extend CD linearly from C over 0–2 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "text",
+          "spec": {
+            "target": "Reveal CD^2 = AD × DB at 3 s beneath the triangle.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "text",
+          "spec": {
+            "target": "Keep only the vertex labels A, B, C, D on the figure.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Are the vertices on their prescribed coordinates?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Place A=(160,360), B=(660,360), C=(340,120) and foot D=(340,360)."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "temporal",
+          "question": "Does the altitude extend uniformly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Extend CD linearly from C over 0–2 s."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "precision",
+          "question": "Is the altitude identity exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Reveal CD^2 = AD × DB at 3 s beneath the triangle."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_graphic",
+          "question": "Does the altitude stand out?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use a white outline and a yellow altitude."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "precision",
+          "question": "Are only the four vertices labeled?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Keep only the vertex labels A, B, C, D on the figure."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Does the altitude stand out?",
+    "pure_dit_bottleneck": "Are the vertices on their prescribed coordinates?"
+  },
+  "contrast_pair_id": "P01",
+  "contrast_variable": "annotation_density"
+}

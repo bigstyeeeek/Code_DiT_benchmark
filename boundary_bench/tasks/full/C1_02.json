@@ -1,0 +1,178 @@
+{
+  "task_id": "C1_02",
+  "family_id": "C1_02",
+  "regime": "D1_symbolic_precision",
+  "domain": "stem_derivation",
+  "title": "Completing a square with tiles",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "count",
+      "text",
+      "timing"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "symbol_to_construction",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Explain (x+2)^2 with a tiled area proof, using x=4 grid units. Start with one 4 by 4 square, two 4 by 2 strips and one 2 by 2 patch. Seat the strips at 2 s and 3 s, then the corner at 4 s. Slide each tile rigidly into its final position with no overlap. At 4 s reveal (x+2)^2 = x^2 + 4x + 4 below the assembled square. Retain thin dark seams between adjacent tiles.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "count",
+          "spec": {
+            "target": "Start with one 4 by 4 square, two 4 by 2 strips and one 2 by 2 patch.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "timing",
+          "spec": {
+            "target": "Seat the strips at 2 s and 3 s, then the corner at 4 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 0
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Slide each tile rigidly into its final position with no overlap.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "text",
+          "spec": {
+            "target": "At 4 s reveal (x+2)^2 = x^2 + 4x + 4 below the assembled square.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the tile inventory correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Start with one 4 by 4 square, two 4 by 2 strips and one 2 by 2 patch."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Does each piece arrive on cue?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Seat the strips at 2 s and 3 s, then the corner at 4 s."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does every tile keep its shape?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Slide each tile rigidly into its final position with no overlap."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "precision",
+          "question": "Is the identity transcribed correctly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "At 4 s reveal (x+2)^2 = x^2 + 4x + 4 below the assembled square."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_graphic",
+          "question": "Can the four contributions be distinguished?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Retain thin dark seams between adjacent tiles."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Can the four contributions be distinguished?",
+    "pure_dit_bottleneck": "Is the tile inventory correct?"
+  }
+}

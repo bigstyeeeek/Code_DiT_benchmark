@@ -1,0 +1,77 @@
+{
+  "primary_judge": "openai/gpt-6.3-astra",
+  "secondary_judge": "anthropic/claude-opus-5.5",
+  "pooled_clips": 15,
+  "pooled_rubrics": 138,
+  "rubric_exact_agreement": 0.8986,
+  "rubric_within_1_agreement": 0.9928,
+  "pass_agreement": 1.0,
+  "cohen_kappa": 1.0,
+  "axis_agreement": {
+    "precision_score": {
+      "pearson_r": 0.9779,
+      "spearman_rho": 0.956,
+      "mae": 0.0381
+    },
+    "presentation_fitness": {
+      "pearson_r": 0.9567,
+      "spearman_rho": 0.9547,
+      "mae": 0.0833
+    },
+    "photorealism_raw": {
+      "pearson_r": 0.9832,
+      "spearman_rho": 0.9143,
+      "mae": 0.07
+    },
+    "graphic_clarity_raw": {
+      "pearson_r": 0.8347,
+      "spearman_rho": 0.9489,
+      "mae": 0.102
+    },
+    "temporal_coherence": {
+      "pearson_r": 0.9511,
+      "spearman_rho": 0.9633,
+      "mae": 0.0333
+    },
+    "joint_score": {
+      "pearson_r": 1.0,
+      "spearman_rho": 1.0,
+      "mae": 0.0099
+    }
+  },
+  "per_system": {
+    "pure_code": {
+      "n": 6,
+      "rubric_n": 55,
+      "pearson_r": 0.9999906311792655,
+      "spearman_rho": 0.9999999999999999,
+      "mae": 0.015370000000000031,
+      "rubric_exact": 1.0,
+      "rubric_within_1": 1.0,
+      "pass_agreement": 1.0,
+      "cohen_kappa": 1.0
+    },
+    "pure_dit": {
+      "n": 6,
+      "rubric_n": 55,
+      "pearson_r": null,
+      "spearman_rho": null,
+      "mae": 0.0,
+      "rubric_exact": 0.7636363636363637,
+      "rubric_within_1": 0.9818181818181818,
+      "pass_agreement": 1.0,
+      "cohen_kappa": null
+    },
+    "hybrid_ref": {
+      "n": 3,
+      "rubric_n": 28,
+      "pearson_r": 0.9999632749561108,
+      "spearman_rho": 1.0,
+      "mae": 0.019003333333333355,
+      "rubric_exact": 0.9642857142857143,
+      "rubric_within_1": 1.0,
+      "pass_agreement": 1.0,
+      "cohen_kappa": 1.0
+    }
+  }
+}

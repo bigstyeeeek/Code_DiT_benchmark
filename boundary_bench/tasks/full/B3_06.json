@@ -1,0 +1,646 @@
+{
+  "task_id": "B3_06",
+  "family_id": "B3_06",
+  "regime": "D3_dual_demand",
+  "domain": "interactive_local_revision",
+  "title": "Aquarium exhibit correction",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "count",
+      "text",
+      "revision_locality"
+    ],
+    "realism_axes": [
+      "material_appearance",
+      "integration"
+    ],
+    "coupling_nature": "local_change_to_history",
+    "presentation_target": "mixed",
+    "edit_turns": 2,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.35,
+      "presentation": 0.3,
+      "temporal": 0.2,
+      "seam": 0.15,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.245,
+      "presentation": 0.21,
+      "temporal": 0.14,
+      "seam": 0.105,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Combine a photorealistic scene with crisp, legible lettering. Hold a frontal view of an aquarium with an engraved information plaque below the waterline in the foreground. Engrave REEF 04 on the left. Engrave 24 C on the right. Keep three orange fish in view. Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s. Move soft caustics across the sand. Use bright lettering on charcoal metal. Retain the recessed edges of each glyph.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Engrave REEF 04 on the left.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "text",
+          "spec": {
+            "target": "Engrave 24 C on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "count",
+          "spec": {
+            "target": "Keep three orange fish in view.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the habitat identifier exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Engrave REEF 04 on the left."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Is the temperature correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Engrave 24 C on the right."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "precision",
+          "question": "Are there three fish?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Keep three orange fish in view."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "temporal",
+          "question": "Does the fish pass continuously behind coral?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is the underwater light natural?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Move soft caustics across the sand."
+          }
+        },
+        {
+          "id": "T1.R6",
+          "dimension": "presentation_graphic",
+          "question": "Is the engraving clear?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use bright lettering on charcoal metal."
+          }
+        },
+        {
+          "id": "T1.R7",
+          "dimension": "seam",
+          "question": "Does the text appear engraved?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Retain the recessed edges of each glyph."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change only the following detail. Original requirement — Engrave REEF 04 on the left. New requirement — Engrave REEF 09 on the left. Preserve everything else frame for frame, including 24 C, fish paths, coral and caustics.",
+      "allowed_changes": [
+        "Engrave REEF 09 on the left."
+      ],
+      "protected_invariants": [
+        "24 C, fish paths, coral and caustics."
+      ],
+      "edit_success_conditions": [
+        "Engrave REEF 09 on the left.",
+        "The new digit has a recessed edge."
+      ],
+      "constraints": [
+        {
+          "id": "T2.K1",
+          "type": "text",
+          "spec": {
+            "target": "Engrave REEF 09 on the left.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K2",
+          "type": "text",
+          "spec": {
+            "target": "Engrave 24 C on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K3",
+          "type": "count",
+          "spec": {
+            "target": "Keep three orange fish in view.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K5",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Engrave REEF 04 on the left. New state: Engrave REEF 09 on the left.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K6",
+          "type": "preservation",
+          "spec": {
+            "target": "24 C, fish paths, coral and caustics.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T2.R1",
+          "dimension": "precision",
+          "question": "Is the habitat now REEF 09?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Engrave REEF 09 on the left."
+          }
+        },
+        {
+          "id": "T2.R2",
+          "dimension": "precision",
+          "question": "Is the temperature correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Engrave 24 C on the right."
+          }
+        },
+        {
+          "id": "T2.R3",
+          "dimension": "precision",
+          "question": "Are there three fish?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Keep three orange fish in view."
+          }
+        },
+        {
+          "id": "T2.R4",
+          "dimension": "temporal",
+          "question": "Does the fish pass continuously behind coral?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s."
+          }
+        },
+        {
+          "id": "T2.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is the underwater light natural?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Move soft caustics across the sand."
+          }
+        },
+        {
+          "id": "T2.R6",
+          "dimension": "presentation_graphic",
+          "question": "Is the engraving clear?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use bright lettering on charcoal metal."
+          }
+        },
+        {
+          "id": "T2.R7",
+          "dimension": "seam",
+          "question": "Does the text appear engraved?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Retain the recessed edges of each glyph."
+          }
+        },
+        {
+          "id": "T2.R8",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Engrave REEF 04 on the left. New state: Engrave REEF 09 on the left."
+          }
+        },
+        {
+          "id": "T2.R9",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "24 C, fish paths, coral and caustics."
+          }
+        },
+        {
+          "id": "T2.R10",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The new digit has a recessed edge."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Change only the following detail. Original requirement — Engrave 24 C on the right. New requirement — Engrave 26 C on the right. Preserve everything else frame for frame, including REEF 09, plaque alignment, fish identities and sand lighting.",
+      "allowed_changes": [
+        "Engrave 26 C on the right."
+      ],
+      "protected_invariants": [
+        "REEF 09, plaque alignment, fish identities and sand lighting."
+      ],
+      "edit_success_conditions": [
+        "Engrave 26 C on the right.",
+        "The replacement engraving matches the left side."
+      ],
+      "constraints": [
+        {
+          "id": "T3.K1",
+          "type": "text",
+          "spec": {
+            "target": "Engrave REEF 09 on the left.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K2",
+          "type": "text",
+          "spec": {
+            "target": "Engrave 26 C on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K3",
+          "type": "count",
+          "spec": {
+            "target": "Keep three orange fish in view.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K5",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Engrave 24 C on the right. New state: Engrave 26 C on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T3.K6",
+          "type": "preservation",
+          "spec": {
+            "target": "REEF 09, plaque alignment, fish identities and sand lighting.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1,
+              2
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T3.R1",
+          "dimension": "precision",
+          "question": "Is the habitat now REEF 09?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Engrave REEF 09 on the left."
+          }
+        },
+        {
+          "id": "T3.R2",
+          "dimension": "precision",
+          "question": "Does the temperature read 26 C?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Engrave 26 C on the right."
+          }
+        },
+        {
+          "id": "T3.R3",
+          "dimension": "precision",
+          "question": "Are there three fish?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Keep three orange fish in view."
+          }
+        },
+        {
+          "id": "T3.R4",
+          "dimension": "temporal",
+          "question": "Does the fish pass continuously behind coral?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Let the largest fish pass behind a coral branch at 2 s and emerge by 3 s."
+          }
+        },
+        {
+          "id": "T3.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is the underwater light natural?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Move soft caustics across the sand."
+          }
+        },
+        {
+          "id": "T3.R6",
+          "dimension": "presentation_graphic",
+          "question": "Is the engraving clear?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use bright lettering on charcoal metal."
+          }
+        },
+        {
+          "id": "T3.R7",
+          "dimension": "seam",
+          "question": "Does the text appear engraved?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Retain the recessed edges of each glyph."
+          }
+        },
+        {
+          "id": "T3.R8",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Engrave 24 C on the right. New state: Engrave 26 C on the right."
+          }
+        },
+        {
+          "id": "T3.R9",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "REEF 09, plaque alignment, fish identities and sand lighting."
+          }
+        },
+        {
+          "id": "T3.R10",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The replacement engraving matches the left side."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is the underwater light natural?",
+    "pure_dit_bottleneck": "Is the habitat now REEF 09?"
+  }
+}

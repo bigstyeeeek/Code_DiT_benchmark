@@ -1,0 +1,172 @@
+{
+  "task_id": "B4_04",
+  "family_id": "B4_04",
+  "regime": "D3_dual_demand",
+  "domain": "quantitative_3d_physics",
+  "title": "Air track collision",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "geometry",
+      "physics"
+    ],
+    "realism_axes": [
+      "contact",
+      "surface_response"
+    ],
+    "coupling_nature": "trajectory_to_appearance",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.45,
+      "presentation": 0.3,
+      "temporal": 0.25,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.315,
+      "presentation": 0.11,
+      "temporal": 0.175,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Film two 0.2 m long carts in side view on a level frictionless air track at 180 px/m. Start cart centers at x=120 and x=336 px on the same horizontal line. At 0 s send the 1 kg left cart right at 1 m/s toward the stationary 2 kg cart with restitution 1. Show one contact at 1 s followed by smooth separation through 5 s. Resolve scuffs in the anodized rails. Move the cart shadows along the track.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "geometry",
+          "spec": {
+            "target": "Start cart centers at x=120 and x=336 px on the same horizontal line.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "physics",
+          "spec": {
+            "target": "At 0 s send the 1 kg left cart right at 1 m/s toward the stationary 2 kg cart with restitution 1.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "m",
+            "absolute": 0.08
+          },
+          "verifier": "trajectory",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Show one contact at 1 s followed by smooth separation through 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the center spacing correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Start cart centers at x=120 and x=336 px on the same horizontal line."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "physics",
+          "question": "Are velocities consistent with elastic impact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The motion has the expected shape but exceeds the position tolerance.",
+            "2": "At 0 s send the 1 kg left cart right at 1 m/s toward the stationary 2 kg cart with restitution 1."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Do carts separate without overlap?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Show one contact at 1 s followed by smooth separation through 5 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Does the track look machined?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Resolve scuffs in the anodized rails."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Do shadows follow their carts?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Move the cart shadows along the track."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Does the track look machined?",
+    "pure_dit_bottleneck": "Is the center spacing correct?"
+  },
+  "physics_ref": {
+    "type": "collision",
+    "mass_a_kg": 1.0,
+    "mass_b_kg": 2.0,
+    "speed_m_s": 1.0,
+    "restitution": 1.0
+  }
+}

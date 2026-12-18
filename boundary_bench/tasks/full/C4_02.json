@@ -1,0 +1,179 @@
+{
+  "task_id": "C4_02",
+  "family_id": "P04",
+  "regime": "D1_symbolic_precision",
+  "domain": "precision_kinematics",
+  "title": "Twin indexing dials",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "content",
+      "geometry"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "phase_to_position",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Compare two independent rotary gauges with twelve equally spaced ticks each. Center the 110 px radius dials at (220,240) and (628,240) px. Start both needles at twelve o'clock. Drive the left needle clockwise uniformly through two turns in 5 s. Use thin white ticks behind solid red needles. Rotate the right needle clockwise at 5/3 of the left speed.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "geometry",
+          "spec": {
+            "target": "Center the 110 px radius dials at (220,240) and (628,240) px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "content",
+          "spec": {
+            "target": "Start both needles at twelve o'clock.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Drive the left needle clockwise uniformly through two turns in 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "motion",
+          "spec": {
+            "target": "Rotate the right needle clockwise at 5/3 of the left speed.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Are the gauges aligned?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Center the 110 px radius dials at (220,240) and (628,240) px."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Do the needles share an initial phase?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Start both needles at twelve o'clock."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Is the left angular speed constant?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Drive the left needle clockwise uniformly through two turns in 5 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_graphic",
+          "question": "Are the tips readable against the ticks?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use thin white ticks behind solid red needles."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "temporal",
+          "question": "Is the 5:3 speed ratio maintained?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Rotate the right needle clockwise at 5/3 of the left speed."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Are the tips readable against the ticks?",
+    "pure_dit_bottleneck": "Are the gauges aligned?"
+  },
+  "contrast_pair_id": "P04",
+  "contrast_variable": "angular_ratio"
+}

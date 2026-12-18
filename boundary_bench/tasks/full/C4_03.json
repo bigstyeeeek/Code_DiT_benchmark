@@ -1,0 +1,178 @@
+{
+  "task_id": "C4_03",
+  "family_id": "C4_03",
+  "regime": "D1_symbolic_precision",
+  "domain": "precision_kinematics",
+  "title": "Geneva wheel indexing",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "content",
+      "count",
+      "timing"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "phase_to_position",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Diagram a four-slot Geneva mechanism with its driven wheel on the right. Cut four evenly spaced radial slots into the driven wheel. Turn the input clockwise at one revolution every 2 s, starting at engagement. Index the output counterclockwise by 90 degrees over each first 0.5 s of a cycle and dwell for 1.5 s. Keep the pin inside the active slot during engagement. Mark one slot tip with a cyan dot.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "count",
+          "spec": {
+            "target": "Cut four evenly spaced radial slots into the driven wheel.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "motion",
+          "spec": {
+            "target": "Turn the input clockwise at one revolution every 2 s, starting at engagement.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "timing",
+          "spec": {
+            "target": "Index the output counterclockwise by 90 degrees over each first 0.5 s of a cycle and dwell for 1.5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 0
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "content",
+          "spec": {
+            "target": "Keep the pin inside the active slot during engagement.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Are there four slots?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Cut four evenly spaced radial slots into the driven wheel."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "temporal",
+          "question": "Is input rotation uniform?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Turn the input clockwise at one revolution every 2 s, starting at engagement."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "precision",
+          "question": "Is each dwell correctly timed?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Index the output counterclockwise by 90 degrees over each first 0.5 s of a cycle and dwell for 1.5 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "precision",
+          "question": "Does the pin remain captured while driving?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Keep the pin inside the active slot during engagement."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_graphic",
+          "question": "Is the indexed slot easy to follow?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Mark one slot tip with a cyan dot."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is the indexed slot easy to follow?",
+    "pure_dit_bottleneck": "Are there four slots?"
+  }
+}

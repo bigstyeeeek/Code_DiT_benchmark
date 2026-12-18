@@ -1,0 +1,301 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Capability Boundary v2 / eval_report",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^(?:C[1-4]_0[1-4]|D1_0[1-6]|D[23]_0[1-5]|B[1-4]_0[1-7])(?![\\s\\S])"
+    },
+    "turn_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "precision_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "presentation_fitness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "photorealism_raw": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "graphic_clarity_raw": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "temporal_coherence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "seam_score": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "preservation_score": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "constraint_violations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "joint_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "joint_pass": {
+      "type": "boolean"
+    },
+    "track1_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "passed",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "vlm_judge": {
+      "type": "object",
+      "properties": {
+        "judge_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "ratings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "rating": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "evidence": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id",
+              "rating",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 5,
+          "uniqueItems": true
+        },
+        "injection_suspected": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "judge_id",
+        "ratings",
+        "injection_suspected"
+      ],
+      "additionalProperties": false
+    },
+    "rsi_feedback": {
+      "type": "object",
+      "properties": {
+        "bottleneck_axis": {
+          "type": "string",
+          "enum": [
+            "precision",
+            "presentation",
+            "temporal",
+            "seam",
+            "preservation"
+          ]
+        },
+        "score_sensitivity": {
+          "type": "object",
+          "properties": {
+            "precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "presentation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "temporal": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "seam": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "preservation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "precision",
+            "presentation",
+            "temporal",
+            "seam",
+            "preservation"
+          ],
+          "additionalProperties": false
+        },
+        "axis_gaps": {
+          "type": "object",
+          "properties": {
+            "precision": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "presentation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "temporal": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "seam": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "preservation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "precision",
+            "presentation",
+            "temporal",
+            "seam",
+            "preservation"
+          ],
+          "additionalProperties": false
+        },
+        "failed_rubrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "failed_track1_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "visual_style_detected": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "actionable_diagnosis": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "bottleneck_axis",
+        "score_sensitivity",
+        "axis_gaps",
+        "failed_rubrics",
+        "failed_track1_checks",
+        "visual_style_detected",
+        "actionable_diagnosis"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "task_id",
+    "turn_id",
+    "precision_score",
+    "presentation_fitness",
+    "photorealism_raw",
+    "graphic_clarity_raw",
+    "temporal_coherence",
+    "seam_score",
+    "preservation_score",
+    "constraint_violations",
+    "joint_score",
+    "joint_pass",
+    "track1_results",
+    "vlm_judge",
+    "rsi_feedback"
+  ],
+  "additionalProperties": false
+}

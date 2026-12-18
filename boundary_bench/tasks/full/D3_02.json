@@ -1,0 +1,164 @@
+{
+  "task_id": "D3_02",
+  "family_id": "D3_02",
+  "regime": "D2_perceptual_organic",
+  "domain": "cinematic_optics_vfx",
+  "title": "Prism on velvet",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "count",
+      "timing"
+    ],
+    "realism_axes": [
+      "optical_consistency"
+    ],
+    "coupling_nature": "light_to_motion",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.2,
+      "presentation": 0.5,
+      "temporal": 0.3,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.14,
+      "presentation": 0.25,
+      "temporal": 0.21,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Show a narrow shaft of white sunlight crossing a triangular crystal onto black velvet. Show one incoming shaft and one spectral band. Begin rotating the crystal at 1 s and stop at 4 s. Sweep the spectrum continuously to the right over the cloth. Keep red and violet at opposite edges of the band. Resolve velvet fibers through the projected colors.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "count",
+          "spec": {
+            "target": "Show one incoming shaft and one spectral band.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "timing",
+          "spec": {
+            "target": "Begin rotating the crystal at 1 s and stop at 4 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 12
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Sweep the spectrum continuously to the right over the cloth.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is there a single spectrum?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Show one incoming shaft and one spectral band."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Is rotation confined to the interval?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Begin rotating the crystal at 1 s and stop at 4 s."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does dispersion move with the crystal?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Sweep the spectrum continuously to the right over the cloth."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Is spectral order credible?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Keep red and violet at opposite edges of the band."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Is cloth texture retained in the light?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Resolve velvet fibers through the projected colors."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is spectral order credible?",
+    "pure_dit_bottleneck": "Is there a single spectrum?"
+  }
+}

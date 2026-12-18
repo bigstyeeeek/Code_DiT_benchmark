@@ -1,0 +1,29 @@
+"""Local OCR only. Do not let optional engines fetch model weights."""
+from functools import lru_cache
+
+
+@lru_cache(None)
+def _engine():
+    try:
+        from rapidocr_onnxruntime import RapidOCR
+        ocr = RapidOCR()
+        return lambda frame: ocr(frame[:, :, ::-1])[0] or []
+    except (ImportError, OSError, RuntimeError):
+        pass
+    try:
+        from easyocr import Reader
+        return Reader(["en"], gpu=False, download_enabled=False).readtext
+    except (ImportError, OSError, RuntimeError):
+        return None
+
+
+def eval_ocr(frames_u8, indices=None):
+    engine = _engine()
+    if engine is None:
+        return dict(status="unsupported", passed=None,
+                    evidence="No local OCR engine installed; deferring to high-res VLM transcription")
+    frames = range(len(frames_u8)) if indices is None else indices
+    rows = [{"frame": i, "text": text, "confidence": float(conf)}
+            for i in frames for _, text, conf in engine(frames_u8[i])]
+    return dict(status="observed" if rows else "unobservable", passed=None,
+                evidence="Local transcription for review", transcriptions=rows)

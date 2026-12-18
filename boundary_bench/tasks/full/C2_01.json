@@ -1,0 +1,639 @@
+{
+  "task_id": "C2_01",
+  "family_id": "C2_01",
+  "regime": "D1_symbolic_precision",
+  "domain": "data_infographic",
+  "title": "Regional sales comparison",
+  "evaluation_split": "seed",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "color",
+      "content",
+      "geometry",
+      "text",
+      "revision_locality"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "data_to_geometry",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 1,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Show four vertical bars in left-to-right order on a white sales chart. Keep the category labels North, West, East, South under their bars. Set baseline y=400 and scale 3 px per unit with ticks 0 to 100 every 20. Set North 50 to a final height of 150 px. Set West 90 to a final height of 270 px. Set South 35 to a final height of 105 px. Show 50, 90 and 35 above North, West and South respectively. Keep North, West and South blue #2463ad. Show East 65 in blue #2463ad with 65 above it. Grow all heights synchronously from zero to full at a linear rate over 0–3 s, then hold. Keep value labels clear of grid lines.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Keep the category labels North, West, East, South under their bars.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "geometry",
+          "spec": {
+            "target": "Set baseline y=400 and scale 3 px per unit with ticks 0 to 100 every 20.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "geometry",
+          "spec": {
+            "target": "Set North 50 to a final height of 150 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "geometry",
+          "spec": {
+            "target": "Set West 90 to a final height of 270 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K5",
+          "type": "geometry",
+          "spec": {
+            "target": "Set South 35 to a final height of 105 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K6",
+          "type": "text",
+          "spec": {
+            "target": "Show 50, 90 and 35 above North, West and South respectively.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K7",
+          "type": "color",
+          "spec": {
+            "target": "Keep North, West and South blue #2463ad.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K8",
+          "type": "content",
+          "spec": {
+            "target": "Show East 65 in blue #2463ad with 65 above it.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K9",
+          "type": "motion",
+          "spec": {
+            "target": "Grow all heights synchronously from zero to full at a linear rate over 0–3 s, then hold.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the regional order exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Keep the category labels North, West, East, South under their bars."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Is the vertical scale linear at 3 px per unit?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set baseline y=400 and scale 3 px per unit with ticks 0 to 100 every 20."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "precision",
+          "question": "Is North 150 px tall at rest?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set North 50 to a final height of 150 px."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "precision",
+          "question": "Is West 270 px tall at rest?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set West 90 to a final height of 270 px."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "precision",
+          "question": "Is South 105 px tall at rest?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set South 35 to a final height of 105 px."
+          }
+        },
+        {
+          "id": "T1.R6",
+          "dimension": "precision",
+          "question": "Are the three fixed value labels correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show 50, 90 and 35 above North, West and South respectively."
+          }
+        },
+        {
+          "id": "T1.R7",
+          "dimension": "precision",
+          "question": "Are the three fixed bars blue?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The color family is correct but measured channels exceed tolerance.",
+            "2": "Keep North, West and South blue #2463ad."
+          }
+        },
+        {
+          "id": "T1.R8",
+          "dimension": "precision",
+          "question": "Is East encoded as 65?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Show East 65 in blue #2463ad with 65 above it."
+          }
+        },
+        {
+          "id": "T1.R9",
+          "dimension": "temporal",
+          "question": "Is growth synchronized in normalized time?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Grow all heights synchronously from zero to full at a linear rate over 0–3 s, then hold."
+          }
+        },
+        {
+          "id": "T1.R10",
+          "dimension": "presentation_graphic",
+          "question": "Are all four numbers unobstructed?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Keep value labels clear of grid lines."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change only the following detail. Original requirement — Show East 65 in blue #2463ad with 65 above it. New requirement — Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it. Preserve everything else frame for frame, including North 50, West 90, South 35, all axes, category labels and growth timing.",
+      "allowed_changes": [
+        "Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it."
+      ],
+      "protected_invariants": [
+        "North 50, West 90, South 35, all axes, category labels and growth timing."
+      ],
+      "edit_success_conditions": [
+        "Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it.",
+        "The amber perimeter has no blue fringe."
+      ],
+      "constraints": [
+        {
+          "id": "T2.K1",
+          "type": "text",
+          "spec": {
+            "target": "Keep the category labels North, West, East, South under their bars.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K2",
+          "type": "geometry",
+          "spec": {
+            "target": "Set baseline y=400 and scale 3 px per unit with ticks 0 to 100 every 20.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K3",
+          "type": "geometry",
+          "spec": {
+            "target": "Set North 50 to a final height of 150 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K4",
+          "type": "geometry",
+          "spec": {
+            "target": "Set West 90 to a final height of 270 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K5",
+          "type": "geometry",
+          "spec": {
+            "target": "Set South 35 to a final height of 105 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K6",
+          "type": "text",
+          "spec": {
+            "target": "Show 50, 90 and 35 above North, West and South respectively.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K7",
+          "type": "color",
+          "spec": {
+            "target": "Keep North, West and South blue #2463ad.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K8",
+          "type": "content",
+          "spec": {
+            "target": "Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K9",
+          "type": "motion",
+          "spec": {
+            "target": "Grow all heights synchronously from zero to full at a linear rate over 0–3 s, then hold.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K10",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Show East 65 in blue #2463ad with 65 above it. New state: Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K11",
+          "type": "preservation",
+          "spec": {
+            "target": "North 50, West 90, South 35, all axes, category labels and growth timing.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T2.R1",
+          "dimension": "precision",
+          "question": "Is the regional order exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Keep the category labels North, West, East, South under their bars."
+          }
+        },
+        {
+          "id": "T2.R2",
+          "dimension": "precision",
+          "question": "Is the vertical scale linear at 3 px per unit?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set baseline y=400 and scale 3 px per unit with ticks 0 to 100 every 20."
+          }
+        },
+        {
+          "id": "T2.R3",
+          "dimension": "precision",
+          "question": "Is North 150 px tall at rest?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set North 50 to a final height of 150 px."
+          }
+        },
+        {
+          "id": "T2.R4",
+          "dimension": "precision",
+          "question": "Is West 270 px tall at rest?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set West 90 to a final height of 270 px."
+          }
+        },
+        {
+          "id": "T2.R5",
+          "dimension": "precision",
+          "question": "Is South 105 px tall at rest?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Set South 35 to a final height of 105 px."
+          }
+        },
+        {
+          "id": "T2.R6",
+          "dimension": "precision",
+          "question": "Are the three fixed value labels correct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Show 50, 90 and 35 above North, West and South respectively."
+          }
+        },
+        {
+          "id": "T2.R7",
+          "dimension": "precision",
+          "question": "Are the three fixed bars blue?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The color family is correct but measured channels exceed tolerance.",
+            "2": "Keep North, West and South blue #2463ad."
+          }
+        },
+        {
+          "id": "T2.R8",
+          "dimension": "precision",
+          "question": "Does the amber East bar encode 85?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it."
+          }
+        },
+        {
+          "id": "T2.R9",
+          "dimension": "temporal",
+          "question": "Is growth synchronized in normalized time?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Grow all heights synchronously from zero to full at a linear rate over 0–3 s, then hold."
+          }
+        },
+        {
+          "id": "T2.R10",
+          "dimension": "presentation_graphic",
+          "question": "Are all four numbers unobstructed?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Keep value labels clear of grid lines."
+          }
+        },
+        {
+          "id": "T2.R11",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Show East 65 in blue #2463ad with 65 above it. New state: Change East from 65 to 85, final height 255 px, in warm amber #ffae52 with 85 above it."
+          }
+        },
+        {
+          "id": "T2.R12",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "North 50, West 90, South 35, all axes, category labels and growth timing."
+          }
+        },
+        {
+          "id": "T2.R13",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The amber perimeter has no blue fringe."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Are all four numbers unobstructed?",
+    "pure_dit_bottleneck": "Is the regional order exact?"
+  }
+}

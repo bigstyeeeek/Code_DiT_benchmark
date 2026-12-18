@@ -1,0 +1,349 @@
+{
+  "task_id": "D3_01",
+  "family_id": "D3_01",
+  "regime": "D2_perceptual_organic",
+  "domain": "cinematic_optics_vfx",
+  "title": "Night tram through rain",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "color",
+      "content",
+      "revision_locality"
+    ],
+    "realism_axes": [
+      "optical_consistency"
+    ],
+    "coupling_nature": "light_to_motion",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 1,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.2,
+      "presentation": 0.5,
+      "temporal": 0.3,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.14,
+      "presentation": 0.25,
+      "temporal": 0.21,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Watch a silver tram pass behind rain on a window in a single locked night shot. Keep one circular signal light in the upper right corner. Move the tram left to right from 0 to 5 s at a steady pace. Let two foreground droplets merge at 2 s. Keep soft reflections stretched along wet rails. Give the circular light a red #ed3838 core.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "content",
+          "spec": {
+            "target": "Keep one circular signal light in the upper right corner.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "motion",
+          "spec": {
+            "target": "Move the tram left to right from 0 to 5 s at a steady pace.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "color",
+          "spec": {
+            "target": "Give the circular light a red #ed3838 core.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "track",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the signal stationary?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Keep one circular signal light in the upper right corner."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "temporal",
+          "question": "Does the tram traverse without jumps?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Move the tram left to right from 0 to 5 s at a steady pace."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "presentation_photoreal",
+          "question": "Does the merged drop retain surface tension?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Let two foreground droplets merge at 2 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Do the rails carry believable reflections?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Keep soft reflections stretched along wet rails."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "precision",
+          "question": "Is the light core red?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The color family is correct but measured channels exceed tolerance.",
+            "2": "Give the circular light a red #ed3838 core."
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change only the following detail. Original requirement — Give the circular light a red #ed3838 core. New requirement — Give only the signal core and its immediate glow a cyan #30d9ed hue. Preserve everything else frame for frame, including droplet paths, the silver tram, rail reflections and signal position.",
+      "allowed_changes": [
+        "Give only the signal core and its immediate glow a cyan #30d9ed hue."
+      ],
+      "protected_invariants": [
+        "droplet paths, the silver tram, rail reflections and signal position."
+      ],
+      "edit_success_conditions": [
+        "Give only the signal core and its immediate glow a cyan #30d9ed hue.",
+        "The signal fades smoothly into the original night sky."
+      ],
+      "constraints": [
+        {
+          "id": "T2.K1",
+          "type": "content",
+          "spec": {
+            "target": "Keep one circular signal light in the upper right corner.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K2",
+          "type": "motion",
+          "spec": {
+            "target": "Move the tram left to right from 0 to 5 s at a steady pace.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K3",
+          "type": "color",
+          "spec": {
+            "target": "Give only the signal core and its immediate glow a cyan #30d9ed hue.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K4",
+          "type": "edit",
+          "spec": {
+            "target": "Replace this state: Give the circular light a red #ed3838 core. New state: Give only the signal core and its immediate glow a cyan #30d9ed hue.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T2.K5",
+          "type": "preservation",
+          "spec": {
+            "target": "droplet paths, the silver tram, rail reflections and signal position.",
+            "first_frame": 0,
+            "last_frame": 80,
+            "reference_turns": [
+              1
+            ]
+          },
+          "tolerance": {
+            "unit": "channel",
+            "absolute": 6
+          },
+          "verifier": "compare",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T2.R1",
+          "dimension": "precision",
+          "question": "Is the signal stationary?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Keep one circular signal light in the upper right corner."
+          }
+        },
+        {
+          "id": "T2.R2",
+          "dimension": "temporal",
+          "question": "Does the tram traverse without jumps?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Move the tram left to right from 0 to 5 s at a steady pace."
+          }
+        },
+        {
+          "id": "T2.R3",
+          "dimension": "presentation_photoreal",
+          "question": "Does the merged drop retain surface tension?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Let two foreground droplets merge at 2 s."
+          }
+        },
+        {
+          "id": "T2.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Do the rails carry believable reflections?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Keep soft reflections stretched along wet rails."
+          }
+        },
+        {
+          "id": "T2.R5",
+          "dimension": "precision",
+          "question": "Is the core cyan?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The color family is correct but measured channels exceed tolerance.",
+            "2": "Give only the signal core and its immediate glow a cyan #30d9ed hue."
+          }
+        },
+        {
+          "id": "T2.R6",
+          "dimension": "precision",
+          "question": "Is the former state gone from the designated area?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The replacement appears but traces of the prior state remain.",
+            "2": "Replace this state: Give the circular light a red #ed3838 core. New state: Give only the signal core and its immediate glow a cyan #30d9ed hue."
+          }
+        },
+        {
+          "id": "T2.R7",
+          "dimension": "preservation",
+          "question": "Does the protected content match the approved history at corresponding frames?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The subject survives but a protected detail drifts.",
+            "2": "droplet paths, the silver tram, rail reflections and signal position."
+          }
+        },
+        {
+          "id": "T2.R8",
+          "dimension": "seam",
+          "question": "Is the changed boundary free of a visible repair line?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "The signal fades smoothly into the original night sky."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Does the merged drop retain surface tension?",
+    "pure_dit_bottleneck": "Is the signal stationary?"
+  }
+}

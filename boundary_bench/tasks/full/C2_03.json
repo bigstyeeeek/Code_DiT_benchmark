@@ -1,0 +1,180 @@
+{
+  "task_id": "C2_03",
+  "family_id": "P02",
+  "regime": "D1_symbolic_precision",
+  "domain": "data_infographic",
+  "title": "Harbor cargo shares",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "content",
+      "geometry",
+      "text"
+    ],
+    "realism_axes": [],
+    "coupling_nature": "data_to_geometry",
+    "presentation_target": "graphic_clarity",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.55,
+      "presentation": 0.25,
+      "temporal": 0.2,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.385,
+      "presentation": 0.075,
+      "temporal": 0.14,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Use crisp, high-contrast graphics. Draw a clockwise cargo ring from twelve o'clock with a legend to the right. Center the ring at (260,240) px with outer radius 160 px and inner radius 95 px. Allocate Grain 180 degrees, Ore 108 degrees and Timber 72 degrees in that order. Sweep the circumference at 90 degrees per second for 4 s, then hold. Match each legend swatch to its own sector. List Grain, Ore, Timber without numbers.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "geometry",
+          "spec": {
+            "target": "Center the ring at (260,240) px with outer radius 160 px and inner radius 95 px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "content",
+          "spec": {
+            "target": "Allocate Grain 180 degrees, Ore 108 degrees and Timber 72 degrees in that order.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Sweep the circumference at 90 degrees per second for 4 s, then hold.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K4",
+          "type": "text",
+          "spec": {
+            "target": "List Grain, Ore, Timber without numbers.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the ring sized correctly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Center the ring at (260,240) px with outer radius 160 px and inner radius 95 px."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Are segment angles proportional?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "Partly visible but incomplete or intermittent.",
+            "2": "Allocate Grain 180 degrees, Ore 108 degrees and Timber 72 degrees in that order."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does the reveal maintain angular speed?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Sweep the circumference at 90 degrees per second for 4 s, then hold."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_graphic",
+          "question": "Is the color key reliable?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Match each legend swatch to its own sector."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "precision",
+          "question": "Is the legend names-only?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "List Grain, Ore, Timber without numbers."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is the color key reliable?",
+    "pure_dit_bottleneck": "Is the ring sized correctly?"
+  },
+  "contrast_pair_id": "P02",
+  "contrast_variable": "numeric_transcription"
+}

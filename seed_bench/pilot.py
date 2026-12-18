@@ -9,7 +9,13 @@ from statistics import mean
 import numpy as np
 from PIL import Image, ImageDraw
 
-from dit_api import DiTConfig, FalDiTClient
+from dit_api import (
+    DiTConfig,
+    FalDiTClient,
+    MiniMaxH3Client,
+    MiniMaxH3Config,
+    resolve_dit_backend,
+)
 from .render import OUT, SIZE, N, code, inputs, frame, task, decode, encode
 from .render import task_id, ROOT, inputs_for_task, control_paths
 from .metrics import measure, edit
@@ -392,17 +398,24 @@ def run_judge(suite="seed"):
     return judged == len(jobs)
 
 
-def run(live=False, w6_only=False, suite="seed", tasks=None, versions=None):
+def run(live=False, w6_only=False, suite="seed", tasks=None, versions=None, backend=None):
     deliveries = matrix(suite,tasks,versions)
     out = FULL_OUT if suite=="full" else OUT
     out.mkdir(parents=True,exist_ok=True)
-    cfg=DiTConfig.from_env(".env") if live else DiTConfig(dry_run=True)
-    for field in MODELS:
-        setattr(cfg,field,getattr(DiTConfig,field))
-    live=live and not cfg.dry_run
-    cfg.enable_cache=True
-    cfg.usd_budget=min(cfg.usd_budget,.25 if w6_only else 5.)
-    client=FalDiTClient(cfg)
+    selected_backend = resolve_dit_backend(backend, ".env")
+    if selected_backend == "minimax_h3":
+        cfg = MiniMaxH3Config.from_env(".env") if live else MiniMaxH3Config(dry_run=True)
+        live = live and not cfg.dry_run
+        cfg.enable_cache = True
+        client = MiniMaxH3Client(cfg)
+    else:
+        cfg=DiTConfig.from_env(".env") if live else DiTConfig(dry_run=True)
+        for field in MODELS:
+            setattr(cfg,field,getattr(DiTConfig,field))
+        live=live and not cfg.dry_run
+        cfg.enable_cache=True
+        cfg.usd_budget=min(cfg.usd_budget,.25 if w6_only else 5.)
+        client=FalDiTClient(cfg)
     if live:
         client.probe(sorted({getattr(cfg,k) for k in MODELS}))
     if suite=="seed":
@@ -437,7 +450,7 @@ def run(live=False, w6_only=False, suite="seed", tasks=None, versions=None):
     accounting = costs(rows,client)
     cold = sum((p["cold_create_usd"] or 0)+(p["marginal_edit_usd"] or 0)+(p["marginal_v2_usd"] or 0)
                for p in accounting["costs"]) if all(r["status"]=="ok" for r in rows) else None
-    data=dict(suite=suite,runs=rows,**accounting,
+    data=dict(suite=suite,backend=selected_backend,runs=rows,**accounting,
               model_settings={k:getattr(cfg,k) for k in MODELS},seed=73,
               output=dict(width=848,height=480,fps=16,frames=81),
               mode=("live-w6" if w6_only else "live") if live else "offline",cold_estimate_usd=cold,
@@ -465,6 +478,8 @@ if __name__=="__main__":
     parser.add_argument("--suite",choices=["seed","full"],default="seed")
     parser.add_argument("--tasks",help="comma-separated T-Wn-nn identifiers")
     parser.add_argument("--versions",choices=["pilot","all"])
+    parser.add_argument("--backend",choices=["fal","minimax_h3","h3"],default=None,
+                        help="DiT backend override (default: DIT_BACKEND in .env or fal)")
     args=parser.parse_args()
     if (args.evaluate or args.judge) and (args.tasks or args.versions):
         parser.error("Evaluation and judging use the selected suite's entire saved manifest")
@@ -475,4 +490,4 @@ if __name__=="__main__":
         evaluate(data["runs"])
         save(data)
     else:
-        run(args.live or args.live_w6,args.live_w6,args.suite,args.tasks,args.versions)
+        run(args.live or args.live_w6,args.live_w6,args.suite,args.tasks,args.versions,args.backend)

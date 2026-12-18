@@ -1,0 +1,166 @@
+{
+  "task_id": "D3_05",
+  "family_id": "P07",
+  "regime": "D2_perceptual_organic",
+  "domain": "cinematic_optics_vfx",
+  "title": "Station platform portrait",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "count",
+      "timing"
+    ],
+    "realism_axes": [
+      "optical_consistency"
+    ],
+    "coupling_nature": "light_to_motion",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.2,
+      "presentation": 0.5,
+      "temporal": 0.3,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.14,
+      "presentation": 0.25,
+      "temporal": 0.21,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Lock a night close-up of a commuter 1 m away against a round station clock 6 m away. Begin focused on the eyes. Show one face on the left and one clock on the right. Advance the second hand through five equal ticks, one per second. Preserve a soft rim light around individual hairs. Keep distant platform bulbs as round defocused discs. Shift focus smoothly to the clock from 2 to 3 s and hold there.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "count",
+          "spec": {
+            "target": "Show one face on the left and one clock on the right.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "motion",
+          "spec": {
+            "target": "Advance the second hand through five equal ticks, one per second.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "timing",
+          "spec": {
+            "target": "Shift focus smoothly to the clock from 2 to 3 s and hold there.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 12
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the arrangement maintained?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The correct inventory appears only briefly or includes a transient duplicate.",
+            "2": "Show one face on the left and one clock on the right."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "temporal",
+          "question": "Is the clock ticking evenly?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Advance the second hand through five equal ticks, one per second."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "presentation_photoreal",
+          "question": "Do hairs catch plausible edge light?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Preserve a soft rim light around individual hairs."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Is the background blur optically consistent?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Keep distant platform bulbs as round defocused discs."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "precision",
+          "question": "Does sharpness transfer within the stated second?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Shift focus smoothly to the clock from 2 to 3 s and hold there."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Do hairs catch plausible edge light?",
+    "pure_dit_bottleneck": "Is the arrangement maintained?"
+  },
+  "contrast_pair_id": "P07",
+  "contrast_variable": "focus_transfer"
+}

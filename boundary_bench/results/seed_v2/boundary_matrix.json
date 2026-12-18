@@ -1,0 +1,480 @@
+{
+  "regime": {
+    "pure_code": {
+      "D3_dual_demand": {
+        "n": 4,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.0425,
+        "photorealism_raw": 0.0425,
+        "graphic_clarity_raw": 0.9662499999999999,
+        "temporal_coherence": 0.875,
+        "preservation_score": 0.9983136282227242,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "D2_perceptual_organic": {
+        "n": 2,
+        "passed": 0,
+        "precision_score": 0.5,
+        "presentation_fitness": 0.025,
+        "photorealism_raw": 0.025,
+        "graphic_clarity_raw": 0.91,
+        "temporal_coherence": 0.5,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "D1_symbolic_precision": {
+        "n": 2,
+        "passed": 2,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.98,
+        "photorealism_raw": 0.01,
+        "graphic_clarity_raw": 0.98,
+        "temporal_coherence": 1.0,
+        "preservation_score": 1.0,
+        "joint_score": 0.975125,
+        "joint_pass": 1
+      }
+    },
+    "pure_dit": {
+      "D3_dual_demand": {
+        "n": 4,
+        "passed": 0,
+        "precision_score": 0.19270833333333331,
+        "presentation_fitness": 0.6637500000000001,
+        "photorealism_raw": 0.84875,
+        "graphic_clarity_raw": 0.50125,
+        "temporal_coherence": 0.5,
+        "preservation_score": 0.0,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "D2_perceptual_organic": {
+        "n": 2,
+        "passed": 0,
+        "precision_score": 0.75,
+        "presentation_fitness": 0.875,
+        "photorealism_raw": 0.875,
+        "graphic_clarity_raw": 0.92,
+        "temporal_coherence": 0.25,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "D1_symbolic_precision": {
+        "n": 2,
+        "passed": 0,
+        "precision_score": 0.08506944444444445,
+        "presentation_fitness": 0.5325,
+        "photorealism_raw": 0.045,
+        "graphic_clarity_raw": 0.5325,
+        "temporal_coherence": 0.125,
+        "preservation_score": 0.0,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      }
+    },
+    "hybrid_ref": {
+      "D3_dual_demand": {
+        "n": 2,
+        "passed": 1,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.6625,
+        "photorealism_raw": 0.6625,
+        "graphic_clarity_raw": 0.975,
+        "temporal_coherence": 0.75,
+        "preservation_score": 0.9983136282227242,
+        "joint_score": 0.430315,
+        "joint_pass": 0.5
+      }
+    }
+  },
+  "domain": {
+    "pure_code": {
+      "interactive_local_revision": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.03,
+        "photorealism_raw": 0.03,
+        "graphic_clarity_raw": 0.975,
+        "temporal_coherence": 1.0,
+        "preservation_score": 0.9983136282227242,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "quantitative_3d_physics": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.04,
+        "photorealism_raw": 0.04,
+        "graphic_clarity_raw": 0.97,
+        "temporal_coherence": 1.0,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "organic_nature_fluid": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.5,
+        "presentation_fitness": 0.03,
+        "photorealism_raw": 0.03,
+        "graphic_clarity_raw": 0.91,
+        "temporal_coherence": 0.5,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "stem_derivation": {
+        "n": 1,
+        "passed": 1,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.97,
+        "photorealism_raw": 0.02,
+        "graphic_clarity_raw": 0.97,
+        "temporal_coherence": 1.0,
+        "preservation_score": null,
+        "joint_score": 0.962725,
+        "joint_pass": 1
+      },
+      "boundary_locked_evolution": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.07,
+        "photorealism_raw": 0.07,
+        "graphic_clarity_raw": 0.95,
+        "temporal_coherence": 0.5,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "symbolic_photoreal_coexistence": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.03,
+        "photorealism_raw": 0.03,
+        "graphic_clarity_raw": 0.97,
+        "temporal_coherence": 1.0,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "human_dexterity_acting": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.5,
+        "presentation_fitness": 0.02,
+        "photorealism_raw": 0.02,
+        "graphic_clarity_raw": 0.91,
+        "temporal_coherence": 0.5,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "data_infographic": {
+        "n": 1,
+        "passed": 1,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.99,
+        "photorealism_raw": 0.0,
+        "graphic_clarity_raw": 0.99,
+        "temporal_coherence": 1.0,
+        "preservation_score": 1.0,
+        "joint_score": 0.9875250000000001,
+        "joint_pass": 1
+      }
+    },
+    "pure_dit": {
+      "interactive_local_revision": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.4375,
+        "presentation_fitness": 0.7050000000000001,
+        "photorealism_raw": 0.885,
+        "graphic_clarity_raw": 0.7050000000000001,
+        "temporal_coherence": 0.5,
+        "preservation_score": 0.0,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "quantitative_3d_physics": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.0,
+        "presentation_fitness": 0.78,
+        "photorealism_raw": 0.78,
+        "graphic_clarity_raw": 0.12,
+        "temporal_coherence": 0.0,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "organic_nature_fluid": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.86,
+        "photorealism_raw": 0.86,
+        "graphic_clarity_raw": 0.91,
+        "temporal_coherence": 0.0,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "stem_derivation": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.0,
+        "presentation_fitness": 0.51,
+        "photorealism_raw": 0.08,
+        "graphic_clarity_raw": 0.51,
+        "temporal_coherence": 0.0,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "boundary_locked_evolution": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.3333333333333333,
+        "presentation_fitness": 0.85,
+        "photorealism_raw": 0.85,
+        "graphic_clarity_raw": 0.86,
+        "temporal_coherence": 0.5,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "symbolic_photoreal_coexistence": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.0,
+        "presentation_fitness": 0.32,
+        "photorealism_raw": 0.88,
+        "graphic_clarity_raw": 0.32,
+        "temporal_coherence": 1.0,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "human_dexterity_acting": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.5,
+        "presentation_fitness": 0.89,
+        "photorealism_raw": 0.89,
+        "graphic_clarity_raw": 0.93,
+        "temporal_coherence": 0.5,
+        "preservation_score": null,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "data_infographic": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 0.1701388888888889,
+        "presentation_fitness": 0.555,
+        "photorealism_raw": 0.01,
+        "graphic_clarity_raw": 0.555,
+        "temporal_coherence": 0.25,
+        "preservation_score": 0.0,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      }
+    },
+    "hybrid_ref": {
+      "interactive_local_revision": {
+        "n": 1,
+        "passed": 0,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.435,
+        "photorealism_raw": 0.435,
+        "graphic_clarity_raw": 0.97,
+        "temporal_coherence": 0.5,
+        "preservation_score": 0.9983136282227242,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      },
+      "symbolic_photoreal_coexistence": {
+        "n": 1,
+        "passed": 1,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.89,
+        "photorealism_raw": 0.89,
+        "graphic_clarity_raw": 0.98,
+        "temporal_coherence": 1.0,
+        "preservation_score": null,
+        "joint_score": 0.86063,
+        "joint_pass": 1
+      }
+    }
+  },
+  "evaluation_split": {
+    "pure_code": {
+      "seed": {
+        "n": 8,
+        "passed": 2,
+        "precision_score": 0.875,
+        "presentation_fitness": 0.2725,
+        "photorealism_raw": 0.03,
+        "graphic_clarity_raw": 0.955625,
+        "temporal_coherence": 0.8125,
+        "preservation_score": 0.999156814111362,
+        "joint_score": 0.24378125,
+        "joint_pass": 0.25
+      }
+    },
+    "pure_dit": {
+      "seed": {
+        "n": 8,
+        "passed": 0,
+        "precision_score": 0.3051215277777778,
+        "presentation_fitness": 0.68375,
+        "photorealism_raw": 0.654375,
+        "graphic_clarity_raw": 0.61375,
+        "temporal_coherence": 0.34375,
+        "preservation_score": 0.0,
+        "joint_score": 0.0,
+        "joint_pass": 0
+      }
+    },
+    "hybrid_ref": {
+      "seed": {
+        "n": 2,
+        "passed": 1,
+        "precision_score": 1.0,
+        "presentation_fitness": 0.6625,
+        "photorealism_raw": 0.6625,
+        "graphic_clarity_raw": 0.975,
+        "temporal_coherence": 0.75,
+        "preservation_score": 0.9983136282227242,
+        "joint_score": 0.430315,
+        "joint_pass": 0.5
+      }
+    }
+  },
+  "contrast_pairs": [],
+  "flip_counts": {
+    "pure_code": {
+      "pass_to_fail": 0,
+      "fail_to_pass": 0
+    },
+    "pure_dit": {
+      "pass_to_fail": 0,
+      "fail_to_pass": 0
+    },
+    "hybrid_ref": {
+      "pass_to_fail": 0,
+      "fail_to_pass": 0
+    }
+  },
+  "contrast_system_deltas": [],
+  "paired_deltas": [
+    {
+      "a": "pure_code",
+      "b": "pure_dit",
+      "regime": "D1_symbolic_precision",
+      "delta": 0.975125,
+      "families": 2,
+      "ci95": [
+        0.962725,
+        0.9875250000000001
+      ]
+    },
+    {
+      "a": "pure_code",
+      "b": "pure_dit",
+      "regime": "D2_perceptual_organic",
+      "delta": 0.0,
+      "families": 2,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "pure_code",
+      "b": "pure_dit",
+      "regime": "D3_dual_demand",
+      "delta": 0.0,
+      "families": 4,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "a": "pure_code",
+      "b": "hybrid_ref",
+      "regime": "D3_dual_demand",
+      "delta": -0.430315,
+      "families": 2,
+      "ci95": [
+        -0.86063,
+        0.0
+      ]
+    },
+    {
+      "a": "pure_dit",
+      "b": "hybrid_ref",
+      "regime": "D3_dual_demand",
+      "delta": -0.430315,
+      "families": 2,
+      "ci95": [
+        -0.86063,
+        0.0
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "code": "pure_code",
+      "dit": "pure_dit",
+      "hybrid": "hybrid_ref",
+      "Delta_D1": 0.975125,
+      "Delta_D2": 0.0,
+      "Delta_D3": 0.430315
+    }
+  ],
+  "ledger": {
+    "pure_code": {
+      "turns": 10,
+      "cap": 0.1,
+      "comparable": false,
+      "estimated_usd": 0.0,
+      "dit_calls": 0,
+      "code_exec_count": 10,
+      "retry_count": 0,
+      "frames_reused_from_prev_turn": 0,
+      "mean_dit_fraction": 0.0
+    },
+    "pure_dit": {
+      "turns": 10,
+      "cap": 0.1,
+      "comparable": false,
+      "estimated_usd": 0.5,
+      "dit_calls": 10,
+      "code_exec_count": 0,
+      "retry_count": 0,
+      "frames_reused_from_prev_turn": 0,
+      "mean_dit_fraction": 1.0
+    },
+    "hybrid_ref": {
+      "turns": 3,
+      "cap": 0.1,
+      "comparable": false,
+      "estimated_usd": 0.05,
+      "dit_calls": 3,
+      "code_exec_count": 3,
+      "retry_count": 0,
+      "frames_reused_from_prev_turn": 0,
+      "mean_dit_fraction": 0.5379979035639413
+    }
+  }
+}

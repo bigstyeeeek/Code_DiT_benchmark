@@ -1,0 +1,176 @@
+{
+  "task_id": "B1_03",
+  "family_id": "B1_03",
+  "regime": "D3_dual_demand",
+  "domain": "symbolic_photoreal_coexistence",
+  "title": "Diving descent log",
+  "evaluation_split": "dev_opt",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "text",
+      "timing"
+    ],
+    "realism_axes": [
+      "scene_appearance",
+      "integration"
+    ],
+    "coupling_nature": "scene_to_readout",
+    "presentation_target": "mixed",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.35,
+      "presentation": 0.3,
+      "temporal": 0.2,
+      "seam": 0.15,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.245,
+      "presentation": 0.21,
+      "temporal": 0.14,
+      "seam": 0.105,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Combine a photorealistic scene with crisp, legible lettering. Show a diver descending along a rope past a submerged camera with a fixed depth display. Keep DIVE 02 above the depth. Show 10 m at frame 0 and increment by 1 m every 16 frames to 15 m. Pass one rope knot per second in descent. Let bubbles expand as they rise. Use a clear space between numerals and m. Keep passing bubbles from clipping at the display margin.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "text",
+          "spec": {
+            "target": "Keep DIVE 02 above the depth.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "transcription",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "timing",
+          "spec": {
+            "target": "Show 10 m at frame 0 and increment by 1 m every 16 frames to 15 m.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "frames",
+            "absolute": 0
+          },
+          "verifier": "clock",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Pass one rope knot per second in descent.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the dive identifier exact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The carrier is legible but a character or unit differs.",
+            "2": "Keep DIVE 02 above the depth."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "precision",
+          "question": "Are all six values on cue?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The event occurs in order but misses the specified time.",
+            "2": "Show 10 m at frame 0 and increment by 1 m every 16 frames to 15 m."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does rope motion match the count?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Pass one rope knot per second in descent."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Do bubbles behave naturally?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Let bubbles expand as they rise."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_graphic",
+          "question": "Is the unit distinct?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The intended distinction is visible but difficult to read.",
+            "2": "Use a clear space between numerals and m."
+          }
+        },
+        {
+          "id": "T1.R6",
+          "dimension": "seam",
+          "question": "Are bubble contours intact?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The transition is credible except for an intermittent edge artifact.",
+            "2": "Keep passing bubbles from clipping at the display margin."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Do bubbles behave naturally?",
+    "pure_dit_bottleneck": "Is the dive identifier exact?"
+  }
+}

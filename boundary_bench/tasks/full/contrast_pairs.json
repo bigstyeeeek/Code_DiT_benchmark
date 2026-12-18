@@ -1,0 +1,72 @@
+[
+  {
+    "pair_id": "P01",
+    "task_a": "C1_03",
+    "task_b": "C1_04",
+    "contrast_axis": "annotation_density",
+    "delta_description": "Keep only the vertex labels A, B, C, D on the figure. → Keep A, B, C, D and dimension labels AD=180, DB=320, CD=240 on the figure."
+  },
+  {
+    "pair_id": "P02",
+    "task_a": "C2_03",
+    "task_b": "C2_04",
+    "contrast_axis": "numeric_transcription",
+    "delta_description": "List Grain, Ore, Timber without numbers. → List Grain 50%, Ore 30%, Timber 20%."
+  },
+  {
+    "pair_id": "P03",
+    "task_a": "C3_01",
+    "task_b": "C3_02",
+    "contrast_axis": "state_latency",
+    "delta_description": "Turn 7C green exactly at the tap and hold. → Turn 7C green exactly 6 frames after the tap and hold."
+  },
+  {
+    "pair_id": "P04",
+    "task_a": "C4_01",
+    "task_b": "C4_02",
+    "contrast_axis": "angular_ratio",
+    "delta_description": "Rotate the right needle clockwise at the left speed. → Rotate the right needle clockwise at 5/3 of the left speed."
+  },
+  {
+    "pair_id": "P05",
+    "task_a": "D1_02",
+    "task_b": "D1_03",
+    "contrast_axis": "finger_occlusion",
+    "delta_description": "Keep the index finger in clear view throughout. → Let the middle finger hide the index from 2 to 3 s only."
+  },
+  {
+    "pair_id": "P06",
+    "task_a": "D2_04",
+    "task_b": "D2_05",
+    "contrast_axis": "optical_transmission",
+    "delta_description": "Use opaque blue liquid that hides the tiles. → Use transparent blue liquid that refracts the tiles."
+  },
+  {
+    "pair_id": "P07",
+    "task_a": "D3_04",
+    "task_b": "D3_05",
+    "contrast_axis": "focus_transfer",
+    "delta_description": "Hold focus on the eyes through 5 s. → Shift focus smoothly to the clock from 2 to 3 s and hold there."
+  },
+  {
+    "pair_id": "P08",
+    "task_a": "B1_06",
+    "task_b": "B1_07",
+    "contrast_axis": "readout_update_rate",
+    "delta_description": "Display 8.0 m/s throughout. → Alternate 8.0 m/s and 8.1 m/s every 8 frames starting with 8.0 m/s."
+  },
+  {
+    "pair_id": "P09",
+    "task_a": "B2_03",
+    "task_b": "B2_04",
+    "contrast_axis": "endpoint_localization",
+    "delta_description": "End with the rightmost dye tip anywhere in the right half. → End with the rightmost dye tip at (690,240) px."
+  },
+  {
+    "pair_id": "P10",
+    "task_a": "B4_06",
+    "task_b": "B4_07",
+    "contrast_axis": "surface_reflectance",
+    "delta_description": "Give the carriage a matte silver finish with diffuse shading. → Give the carriage a mirror silver finish reflecting window stripes."
+  }
+]

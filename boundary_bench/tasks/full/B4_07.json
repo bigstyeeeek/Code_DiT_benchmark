@@ -1,0 +1,173 @@
+{
+  "task_id": "B4_07",
+  "family_id": "P10",
+  "regime": "D3_dual_demand",
+  "domain": "quantitative_3d_physics",
+  "title": "Horizontal spring oscillator",
+  "evaluation_split": "eval_heldout",
+  "video": {
+    "duration_s": 5,
+    "fps": 16,
+    "frames": 81,
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "capability_demands": {
+    "precision_axes": [
+      "geometry",
+      "physics"
+    ],
+    "realism_axes": [
+      "contact",
+      "surface_response"
+    ],
+    "coupling_nature": "trajectory_to_appearance",
+    "presentation_target": "photoreal_organic",
+    "edit_turns": 0,
+    "motion_required": true
+  },
+  "axis_weights": {
+    "single_turn": {
+      "precision": 0.45,
+      "presentation": 0.3,
+      "temporal": 0.25,
+      "seam": 0,
+      "preservation": 0
+    },
+    "edit_turn": {
+      "precision": 0.315,
+      "presentation": 0.11,
+      "temporal": 0.175,
+      "seam": 0.1,
+      "preservation": 0.3
+    }
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Make the scene photorealistic. Use a fixed side view of a silver carriage on a horizontal laboratory rail in striped window light at 500 px/m. Place equilibrium at (424,240) px. Connect a 1 kg carriage to a spring of stiffness 16 N/m and release from rest 0.30 m right of equilibrium at 0 s without damping. Compress and extend the attached coil continuously for 5 s. Show a moving shadow below the carriage. Give the carriage a mirror silver finish reflecting window stripes.",
+      "allowed_changes": [
+        "Create the full shot."
+      ],
+      "protected_invariants": [],
+      "constraints": [
+        {
+          "id": "T1.K1",
+          "type": "geometry",
+          "spec": {
+            "target": "Place equilibrium at (424,240) px.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "px",
+            "absolute": 3
+          },
+          "verifier": "track",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K2",
+          "type": "physics",
+          "spec": {
+            "target": "Connect a 1 kg carriage to a spring of stiffness 16 N/m and release from rest 0.30 m right of equilibrium at 0 s without damping.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "m",
+            "absolute": 0.08
+          },
+          "verifier": "trajectory",
+          "authority": "hard"
+        },
+        {
+          "id": "T1.K3",
+          "type": "motion",
+          "spec": {
+            "target": "Compress and extend the attached coil continuously for 5 s.",
+            "first_frame": 0,
+            "last_frame": 80
+          },
+          "tolerance": {
+            "unit": "exact",
+            "absolute": 0
+          },
+          "verifier": "visual_review",
+          "authority": "hard"
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "T1.R1",
+          "dimension": "precision",
+          "question": "Is the oscillation centered?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The layout is recognizable but a measured point exceeds tolerance.",
+            "2": "Place equilibrium at (424,240) px."
+          }
+        },
+        {
+          "id": "T1.R2",
+          "dimension": "physics",
+          "question": "Does the carriage follow harmonic motion?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The motion has the expected shape but exceeds the position tolerance.",
+            "2": "Connect a 1 kg carriage to a spring of stiffness 16 N/m and release from rest 0.30 m right of equilibrium at 0 s without damping."
+          }
+        },
+        {
+          "id": "T1.R3",
+          "dimension": "temporal",
+          "question": "Does coil length track position?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The action is identifiable but stutters or changes speed incorrectly.",
+            "2": "Compress and extend the attached coil continuously for 5 s."
+          }
+        },
+        {
+          "id": "T1.R4",
+          "dimension": "presentation_photoreal",
+          "question": "Is the shadow grounded?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Show a moving shadow below the carriage."
+          }
+        },
+        {
+          "id": "T1.R5",
+          "dimension": "presentation_photoreal",
+          "question": "Are moving stripe reflections physically convincing?",
+          "mandatory": true,
+          "anchors": {
+            "0": "Absent, contradicted or unverifiable.",
+            "1": "The visual cue is recognizable but looks artificial in part of the shot.",
+            "2": "Give the carriage a mirror silver finish reflecting window stripes."
+          }
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "pure_code_bottleneck": "Is the shadow grounded?",
+    "pure_dit_bottleneck": "Is the oscillation centered?"
+  },
+  "physics_ref": {
+    "type": "spring",
+    "mass_kg": 1.0,
+    "k_n_m": 16.0,
+    "amplitude_m": 0.3
+  },
+  "contrast_pair_id": "P10",
+  "contrast_variable": "surface_reflectance"
+}
