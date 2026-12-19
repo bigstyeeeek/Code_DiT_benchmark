@@ -1,0 +1,127 @@
+{
+  "task_id": "R1_12",
+  "regime": "R1_pure_code",
+  "subtask": "R1d_cad_kinematics",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics",
+      "count_order",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Six-slot Geneva drive intermittent indexing mechanism",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Top-down 2D CAD vector view on white drafting paper: a rotating brass drive crank turns smoothly at a constant 1 revolution every 2 seconds, engaging a 6-slot steel Maltese wheel. Over 12 seconds the wheel indexes exactly 6 discrete 60-degree jumps separated by crisp stationary dwell intervals, while a top-right counter steps 'INDEX: 1/6' through 'INDEX: 6/6'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "INDEX: 1/6",
+              "INDEX: 6/6"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "slots",
+            "value": 6
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c3",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "6 symmetric slots on driven wheel",
+              "wheel locks completely stationary during dwell phase",
+              "crank pin cleanly enters and exits slots"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the driven Geneva wheel have 6 evenly spaced radial slots and crescent locking arcs?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the driven wheel pause completely motionless during the non-contact dwell arcs?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the wheel rotate 60 degrees per pin pass across 6 steps?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Does the counter step cleanly from 'INDEX: 1/6' to 'INDEX: 6/6'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is CAD linework sharp with zero interpenetration?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "kinematic_error",
+      "ocr_cer"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Parametric trigonometric kinematics directly describe Geneva pin-slot engagement.",
+    "why_pure_dit_fails": "Pure DiT fails zero-velocity dwell intervals and smears radial slot count across turns.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Intermittent locking kinematics + synchronized step counter."
+  }
+}

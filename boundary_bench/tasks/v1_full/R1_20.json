@@ -1,0 +1,117 @@
+{
+  "task_id": "R1_20",
+  "regime": "R1_pure_code",
+  "subtask": "R1c_ui_motion_graphics",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Multi-channel audio mixer UI with crisp dB meters and mute-solo state transitions",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dark studio DAW mixer interface showing 4 vertical channel strips ('VOX', 'BASS', 'DRUMS', 'SYNTH') with crisp calibrated dB scale marks ('+6', '0', '-12', '-48'). At 3s, the orange 'SOLO' button lights up on 'DRUMS' while channel 'BASS' fader slides cleanly down to '-12.0 dB' and header badge displays 'ACTIVE: DRUMS SOLO'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "VOX",
+              "BASS",
+              "DRUMS",
+              "SYNTH",
+              "-12.0 dB",
+              "ACTIVE: DRUMS SOLO"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "channel_strips",
+            "value": 4
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are all 4 channel strip labels ('VOX', 'BASS', 'DRUMS', 'SYNTH') sharp and aligned?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'BASS' fader knob glide smoothly to '-12.0 dB' mark?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the 'SOLO' pill illuminate cleanly on 'DRUMS' with 'ACTIVE: DRUMS SOLO' readout?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do vertical peak LED meters animate smoothly in crisp segmented bars?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are dB scale tick labels legible and stationary?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "count_acc"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Programmatic UI sliders + meter bars render deterministically.",
+    "why_pure_dit_fails": "Pure DiT smears dense dB scales and decouples fader position from readout numbers.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired in CP_10 against smoky jazz club R2_08 -> studio DAW UI."
+  }
+}

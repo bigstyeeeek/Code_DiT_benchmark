@@ -1,0 +1,102 @@
+{
+  "task_id": "R3b_13",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Sand-pendulum drawing exact symmetric Lissajous ellipse before erasing via wind gust",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Overhead dark studio box filled with fine pale quartz sand: a brass conical funnel starts aligned at the left corner crosshair, tracing one unbroken symmetric figure-8 Lissajous sand ridge across the frame before a gentle horizontal breeze sweeps fine sand ripples smoothly away back into a flat unmarked slate bed by frame end.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "symmetric closed figure-8 sand ridge mid-clip",
+              "granular sand grains and raking side-light shadow",
+              "natural wind ripple erasure returning to smooth sand"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the sand stream trace an unbroken symmetric figure-8 Lissajous pattern?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do fine sand grains and raking side shadows look crisp and photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does a natural breeze erode ridges into fine ripples cleanly at end?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the dark frame box border stay stationary?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Funnel motion matches ridge deposit location continuously?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "shape_symmetry",
+      "keyframe_lock_psnr"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Granular wind ripple erosion after figure-8 sand piling overwhelms Pure Code.",
+    "why_pure_dit_fails": "Pure DiT breaks figure-8 symmetry and leaves garbled blobs.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Harmonic sand pattern locked to flat start/end sand bed."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "task_id": "R2_24",
+  "regime": "R2_pure_dit",
+  "subtask": "R2c_cinematic_vfx",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "material_refraction",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Glassblower rotating molten orange glass gather inside fiery glory-hole furnace",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Rich dark workshop shot looking into a glowing ceramic glass furnace: a master glassblower steadily spins a steel blowpipe holding a radiant taffy-like orb of white-hot molten glass, pulling glowing amber tendrils while heat shimmer warps the air above fiery kiln bricks.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "incandescent molten glass sagging smoothly on spin",
+              "convincing optical heat shimmer distortion",
+              "warm orange reflections on tools and apron"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does incandescent molten glass shift smoothly from blinding white-yellow to glowing amber?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does rotating steel blowpipe support sagging viscoelastic glass naturally?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are furnace brick cracks and thermal air shimmer believable?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do warm orange reflections wash coherently across gloved hands and steel marver?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Blowpipe remains rigid and straight?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Blackbody incandescent emission + viscoelastic sagging + air refraction shimmer break Pure Code.",
+    "why_pure_dit_fails": "High-temperature optical VFX strength for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Blackbody radiative glow + molten glass viscosity."
+  }
+}

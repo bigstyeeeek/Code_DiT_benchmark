@@ -1,0 +1,248 @@
+{
+  "task_id": "R3c_20",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: surgeon monitor vitals edit while hands suture delicately under OR lamp",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed medium operating-room view: a gloved surgeon's steady hands tie a fine blue suture on a silicone surgical training pad beneath cool shadowless OR illumination while a crisp corner vitals screen reads 'HR 72 BPM | SPO2 99%'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HR 72 BPM",
+              "SPO2 99%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the corner medical monitor clearly read 'HR 72 BPM' and 'SPO2 99%'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are surgical latex gloves, forceps grip, and clean suture motion anatomically realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Is bright clinical OR lighting steady without harsh flicker?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Monitor housing steady?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change the overhead lamp color temperature on the silicone training pad and gloved fingertips to slightly warmer golden halogen spot while keeping the hand suture trajectory, monitor housing, and crisp vitals 'HR 72 BPM | SPO2 99%' completely identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HR 72 BPM",
+              "SPO2 99%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_or_spot_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does overhead lighting on surgical gloves and silicone pad turn visibly warmer gold?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do hand anatomy and suture tying motion stay coherent without finger artifacts?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does the corner monitor 'HR 72 BPM | SPO2 99%' stay crystal sharp?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are warm specular highlights on blue latex natural?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Background OR wall unchanged?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "HR 72 BPM monitor",
+        "SPO2 99%",
+        "suture trajectory"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the corner monitor vitals text to 'HR 68 BPM | SPO2 100%', preserving the Turn-2 warm surgical lighting, gloved hands, and silicone pad identically.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HR 68 BPM",
+              "SPO2 100%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_monitor_screen_mask",
+            "psnr_min": 31.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the monitor cleanly display 'HR 68 BPM' and 'SPO2 100%'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do gloved hands and Turn-2 warm lighting stay completely preserved?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Is background wall pixel-consistent with Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "New LCD font blends seamlessly with monitor glare?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Zero digit shimmer?",
+          "dimension": "controllability"
+        }
+      ],
+      "preserve": [
+        "Turn-2 warm lighting",
+        "gloved surgeon hands",
+        "OR cabinet"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Gloved fine surgical hand dexterity breaks Pure Code.",
+    "why_pure_dit_fails": "Pure DiT hallucinates extra fingers under lighting edit and smears monitor vitals.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn gloved human dexterity + localized relighting + zero-DiT monitor update."
+  }
+}

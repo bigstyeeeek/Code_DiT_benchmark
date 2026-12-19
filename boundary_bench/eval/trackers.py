@@ -1,7 +1,6 @@
 """Conservative image-space measurements. No generator state is accepted."""
 import numpy as np
 from scipy import ndimage as ndi
-from scipy.optimize import linear_sum_assignment
 
 from . import physics_gt as gt
 
@@ -12,7 +11,9 @@ def result(name, passed, evidence, status=None, **metrics):
                 evidence=evidence, metrics=metrics)
 
 
-def eval_temporal_signals(frames_u8, motion_required=True):
+def eval_temporal_signals(frames_u8, fps=24, motion_required=True):
+    if not len(frames_u8) or fps <= 0:
+        raise ValueError("Missing frames or fps")
     blank, diffs, changes, corr, colors = [], [], [], [], []
     prev = None
     run = longest = 0
@@ -37,7 +38,7 @@ def eval_temporal_signals(frames_u8, motion_required=True):
     return dict(blank_frame_ratio=len(blank)/len(frames_u8), blank_frames=blank,
                 frozen_frame_ratio=frozen, max_static_run=longest,
                 temporal_flicker_l1=flicker, motion_smoothness=float(1/(1+flicker/(.001+d.mean()))),
-                max_jump_ratio=jump, worst_transition=int(d.argmax()+1),
+                max_jump_ratio=jump, worst_transition=int(d.argmax()+1), worst_time_s=float((d.argmax()+1)/fps),
                 dynamic_pixel_fraction=float(np.mean(changes or [0.])),
                 spatial_autocorr=float(np.mean(corr)), chroma_richness=float(np.mean(colors)),
                 is_blank_or_corrupt=bool(blank),
@@ -58,153 +59,161 @@ def _components(mask, minimum=24):
     return sorted(parts, reverse=True)
 
 
-def _red(frame):
+def color_mask(frame, color):
     r, g, b = np.moveaxis(frame.astype(np.int16), 2, 0)
-    return (r > 88) & (r-g > 48) & (r-b > 26) & (r > g*1.5)
+    if color == "red":
+        return (r > 88) & (r-g > 48) & (r-b > 30) & (g < .38*r)
+    if color == "blue":
+        return (b > 85) & (b-g > 28) & (b-r > 40) & (r < .55*b)
+    if color == "green":
+        return (g > 70) & (g-r > 30) & (g-b > 22)
+    if color == "yellow":
+        return (r > 110) & (g >= .78*r) & (g-b > 45) & (r-b > 45)
+    if color == "orange":
+        return (r > 125) & (g >= .38*r) & (g < .78*r) & (g-b > 30)
+    if color == "purple":
+        return (r > 70) & (b > 85) & (r >= .55*b) & (r-g > 28) & (b-g > 28)
+    if color == "white":
+        return frame.min(2) > 205
+    if color == "dark_on_light":
+        return (r+g+b) < 315
+    raise ValueError(color)
 
 
-def track_color_blob(frames_u8, color="red", min_area=30, tolerance=48, count=1):
-    """Track largest isolated blobs. Return NaN on missing observations."""
+def track_color_blob(frames_u8, color="red", min_area=8, count=1):
     points = np.full((len(frames_u8), count, 2), np.nan)
-    if color is None:
-        bg = np.median(frames_u8[::8], axis=0).astype(np.int16)
     for i, frame in enumerate(frames_u8):
-        if color is None:
-            # Static holds can dominate a temporal median. Include isolated
-            # foreground against a uniform surround, even during these holds.
-            a = frame.astype(np.int16)
-            edge = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
-            if np.mean(edge.std(axis=0)) < 10:
-                mask = np.max(abs(a-np.median(edge, axis=0).astype(np.int16)), axis=2) > 32
-            else:
-                mask = np.max(abs(a-bg), axis=2) > 32
-        elif isinstance(color, str) and color == "red":
-            mask = _red(frame)
-        else:
-            mask = np.max(np.abs(frame.astype(np.int16)-np.asarray(color)), axis=2) <= tolerance
-        parts = _components(mask, min_area)
-        if count == 2 and len(parts) == 1:
-            # Two adjacent equal-length carts may share a component at contact.
-            _, (cx, cy), (left, _, right, _) = parts[0]
-            if abs(right-left-72) <= 4:
-                points[i] = [(cx-18, cy), (cx+18, cy)]
-                continue
+        parts = _components(color_mask(frame, color), min_area)
         if len(parts) >= count:
             points[i] = sorted(p[1] for p in parts[:count])
     return points[:, 0] if count == 1 else points
 
 
-def eval_anchor_points(frames_u8, frame_idx, points_px, tol_px):
-    parts = _components(ndi.binary_closing(_red(frames_u8[frame_idx]), iterations=2))
-    name = f"anchors.{frame_idx}"
-    if not parts:
-        return result(name, None, f"Frame {frame_idx}: no isolated red centers")
-    pts = [p[1] for p in parts if p[0] >= max(24, parts[0][0]*.06)]
-    if len(pts) != len(points_px):
-        return result(name, False, f"Frame {frame_idx}: found {len(pts)} centers, expected {len(points_px)}")
-    distances = np.linalg.norm(np.array(pts)[:, None]-points_px, axis=2)
-    err = float(distances[linear_sum_assignment(distances)].max())
-    return result(name, err <= tol_px, f"Frame {frame_idx}: max error {err:.2f} px, limit {tol_px} px",
-                  centers=pts, max_error_px=err)
+def _fit(name, observed, expected, tolerance, **metrics):
+    # One uniform spatial scale and a translation. Time may not be rescaled.
+    if len(observed) < 4 or not np.isfinite(observed).all():
+        return result(name, None, "Incomplete subject track")
+    x, y = expected-expected.mean(0), observed-observed.mean(0)
+    if np.sum(x*x) < 1e-10 or np.ptp(y, axis=0).max() < 3:
+        return result(name, False, "No measurable motion")
+    scale = np.sum(x*y)/np.sum(x*x)
+    error = float(np.sqrt(np.sum((y-scale*x)**2)/np.sum(y*y)))
+    return result(name, scale > 0 and error <= tolerance, f"Relative path error {error:.4f}",
+                  rmse_norm=error, pixels_per_m=float(scale), **metrics)
 
 
-def _trajectory(kind, frames, ref, tol_m):
-    ref = ref or dict(type=kind)
-    t = np.arange(len(frames))/16
-    pos = gt.solve(ref, t-{"projectile": 1, "free_fall": 2}.get(kind, 0))
-    count = 2 if kind == "collision" else 1
-    if kind == "incline":
-        points = track_color_blob(frames)
-    else:
-        points = track_color_blob(frames, None, count=count)
-        if not np.isfinite(points).all():
-            red = track_color_blob(frames, count=count)
-            if np.isfinite(red).all():
-                points = red
-    missing = np.where(~np.isfinite(points.reshape(len(points), -1)).all(axis=1))[0]
-    if len(missing):
-        return result(kind, None, f"Lost subject at frame {missing[0]}", missing_frames=missing.tolist())
-    metrics = {}
-    if kind == "incline":
-        scale = 600/ref.get("length_m", 2.)
-        theta = np.deg2rad(ref.get("theta_deg", 30))
-        direction = np.array([np.cos(theta), np.sin(theta)])
-        expected = points[0]+pos[:, None]*scale*direction
-        moving = pos < ref.get("length_m", 2.)
-        if moving.sum() >= 3:
-            metrics["acceleration"] = gt.fit_acceleration(t[moving], (points[moving]-points[0])@direction/scale)
-    elif kind == "pendulum":
-        scale = 200
-        expected = [424, 70]+scale*ref.get("length_m", 1.)*np.stack([np.sin(pos), np.cos(pos)], 1)
-    elif kind == "projectile":
-        scale = 150
-        expected = [100, 380]+pos*[scale, -scale]
-    elif kind == "collision":
-        scale = 180
-        expected = np.stack([120+scale*pos, np.full_like(pos, points[0, :, 1].mean())], 2)
-    elif kind == "free_fall":
-        scale = 200
-        expected = np.stack([np.full_like(pos, 424), 90+scale*pos], 1)
-    else:
-        scale = 500
-        expected = np.stack([424+scale*pos, np.full_like(pos, 240)], 1)
-    errors = np.linalg.norm(expected-points, axis=-1).reshape(len(t), -1).max(axis=1)/scale
-    worst = int(errors.argmax())
-    return result(kind, errors.max() <= tol_m,
-                  f"Frame {worst}: max error {errors.max():.4f} m, limit {tol_m} m",
-                  worst_frame=worst, max_error_m=float(errors.max()), **metrics)
+def _params(ref):
+    return ref.get("params", ref) if ref else {}
 
 
-def eval_incline(frames_u8, physics_ref=None, tol_m=.08):
-    return _trajectory("incline", frames_u8, physics_ref, tol_m)
+def eval_incline(frames, physics_ref=None, fps=24, color="red", tol=.2):
+    params = _params(physics_ref)
+    t = np.arange(len(frames))/fps
+    ref = gt.incline(**params, t=t)
+    stop = min(len(t), int(np.ceil(ref["t_end"]*fps))+1)
+    points = track_color_blob(frames[:stop], color)
+    angle = np.deg2rad(params.get("theta_deg", 30))
+    sign = -1 if len(points) and points[-1, 0] < points[0, 0] else 1
+    expected = ref["s"][:stop, None]*[sign*np.cos(angle), np.sin(angle)]
+    row = _fit("incline", points, expected, tol)
+    if row["passed"] is not None and stop >= 5:
+        distance = np.linalg.norm(points-points[0], axis=1)
+        a = np.polyfit(t[:stop-1], distance[:-1], 2)[0]*2*ref["s"][stop-1]/max(distance[-1], 1)
+        row["metrics"]["acceleration"] = float(a)
+        if abs(a-ref["a"]) > tol*ref["a"]:
+            return result("incline", False, f"Estimated acceleration {a:.3f} m/s^2", **row["metrics"])
+    return row
 
 
-def eval_pendulum(frames_u8, physics_ref=None, tol_m=.08):
-    return _trajectory("pendulum", frames_u8, physics_ref, tol_m)
+def eval_projectile(frames, physics_ref=None, fps=24, color="red", tol=.08):
+    t = np.arange(len(frames))/fps
+    ref = gt.projectile(**_params(physics_ref), t=t)
+    n = min(len(t), int(ref["t_end"]*fps)+1)
+    points = track_color_blob(frames[:n], color)
+    sign = -1 if n and points[-1, 0] < points[0, 0] else 1
+    return _fit("projectile", points, np.column_stack((sign*ref["x"][:n], -ref["y"][:n])), tol)
 
 
-def eval_projectile(frames_u8, physics_ref=None, tol_m=.08):
-    return _trajectory("projectile", frames_u8, physics_ref, tol_m)
+def eval_pendulum(frames, physics_ref=None, fps=24, color="dark_on_light", tol=.12):
+    from scipy.signal import find_peaks
+    period = gt.pendulum(**_params(physics_ref), t=[0])["period"]
+    x = track_color_blob(frames, color)[:, 0]
+    if not np.isfinite(x).all():
+        return result("pendulum", None, "Lost bob")
+    peaks = [find_peaks(sign*x, prominence=.25*np.ptp(x))[0] for sign in (1, -1)]
+    intervals = np.concatenate([np.diff(p) for p in peaks])/fps
+    if not len(intervals):
+        return result("pendulum", False, "No complete oscillation detected")
+    actual = float(np.mean(intervals))
+    return result("pendulum", abs(actual-period) <= tol*period, f"Period {actual:.3f} s", period=actual)
 
 
-def eval_collision(frames_u8, physics_ref=None, tol_m=.08):
-    return _trajectory("collision", frames_u8, physics_ref, tol_m)
+def eval_collision_1d(frames, physics_ref=None, fps=24, colors=("red", "blue"), tol=.2):
+    params = _params(physics_ref)
+    t = np.arange(len(frames))/fps
+    ref = gt.elastic_collision_1d(**params, t=t)
+    contact = ref["t_collision"]
+    x = np.column_stack([track_color_blob(frames, c)[:, 0] for c in colors])
+    visible = np.isfinite(x).all(1)
+    pre = visible & (t < contact-.5/fps)
+    post = visible & (t > contact+.5/fps) & (t <= contact+max(.3, contact))
+    if min(pre.sum(), post.sum()) < 3:
+        return result("elastic_collision_1d", None, "Insufficient contact observations")
+    speed = np.polyfit(t[pre], x[pre, 0], 1)[0]
+    if abs(speed) < 1:
+        return result("elastic_collision_1d", False, "No approach")
+    ratios = np.polyfit(t[post], x[post], 1)[0]/speed
+    target = np.array([ref["v1_after"], ref["v2_after"]])/params.get("v1", 2.)
+    # Both bodies share one coordinate system, including their initial separation.
+    use = pre | post
+    expected = np.column_stack((ref["x1"], ref["x2"]))[use]
+    row = _fit("elastic_collision_1d", x[use].reshape(-1, 1)*np.sign(speed),
+               expected.reshape(-1, 1), tol, ratios=ratios.tolist(), expected_ratios=target.tolist())
+    if np.max(abs(ratios-target)) > tol:
+        return result(row["id"], False, f"Velocity ratios {ratios} vs {target}", **row["metrics"])
+    return row
 
 
-def eval_free_fall(frames_u8, physics_ref=None, tol_m=.08):
-    return _trajectory("free_fall", frames_u8, physics_ref, tol_m)
+def eval_bounce(frames, physics_ref=None, fps=24, color="green", tol=.15):
+    t = np.arange(len(frames))/fps
+    ref = gt.bounce(**_params(physics_ref), t=t)
+    n = min(len(t), int(ref["first_drop_time"]*fps*2)+2)
+    y = track_color_blob(frames[:n], color)[:, 1]
+    if not n or not np.isfinite(y).all():
+        return result("bounce", None, "Lost ball")
+    impact = int(y.argmax())
+    height = y[impact]-y[0]
+    ratio = float((y[impact]-y[impact:].min())/max(height, 1))
+    ok = (height > 3 and abs(t[impact]-ref["first_drop_time"]) <= max(1/fps, tol*ref["first_drop_time"])
+          and abs(ratio-ref["rebound_ratio"]) <= tol*ref["rebound_ratio"])
+    return result("bounce", ok, f"First rebound ratio {ratio:.3f}", rebound_ratio=ratio)
 
 
-def eval_spring(frames_u8, physics_ref=None, tol_m=.08):
-    return _trajectory("spring", frames_u8, physics_ref, tol_m)
+def eval_count_order_timing(frames, spec, fps=24):
+    """Explicit color events, in order of first appearance."""
+    colors = spec.get("colors", [])
+    if not colors:
+        return result("events", None, "Missing color cues")
+    times = []
+    for color in colors:
+        found = [i for i, frame in enumerate(frames) if _components(color_mask(frame, color), 8)]
+        if not found:
+            return result("events", False, f"Missing {color}")
+        times.append(found[0]/fps)
+    ok = len(times) == spec.get("count", len(colors)) and all(b > a for a, b in zip(times, times[1:]))
+    if "times_s" in spec:
+        ok = ok and len(times) == len(spec["times_s"]) and np.allclose(
+            times, spec["times_s"], atol=spec.get("tolerance_s", 1/fps))
+    return result("events", ok, f"Observed onset seconds {times}", times_s=times)
 
 
-def bars(frame):
-    a = frame.astype(np.int16)
-    mask = (np.ptp(a, axis=2)>85) & (a.max(axis=2)>125)
-    return sorted(box for area, _, box in _components(mask, 400)
-                  if box[2]-box[0] >= 10 and box[3]-box[1] >= 25
-                  and area > .92*(box[2]-box[0])*(box[3]-box[1]))
-
-
-def eval_bar_chart_sanity(frames_u8, task, turn):
-    name = "bar_chart"
-    boxes = bars(frames_u8[-1])
-    if (task["task_id"] != "C2_01" or len(boxes)<3 or
-            np.ptp([box[3] for box in boxes])>4 or
-            np.ptp([x2-x for x, _, x2, _ in boxes])>6):
-        return result(name, None, "No unambiguous common-baseline colored bars")
-    heights = np.array([bottom-top for _, top, _, bottom in boxes])
-    tid = turn["turn_id"] if isinstance(turn, dict) else turn
-    expected = np.array([50, 90, 65 if tid == 1 else 85, 35])
-    ok = len(boxes)==4 and np.allclose(heights/heights.max(), expected/90, atol=.035)
-    if ok:
-        previous = np.zeros(4)
-        for i in range(4, min(49, len(frames_u8)), 4):
-            earlier = bars(frames_u8[i])
-            if len(earlier)==4:
-                h = np.array([bottom-top for _, top, _, bottom in earlier])
-                if np.any(h > heights+4) or np.any(h < previous-4):
-                    return result(name, False, f"Frame {i}: nonmonotonic bar growth")
-                previous = h
-    return result(name, ok, f"Final bar heights {heights.tolist()} px vs ratio {expected.tolist()}")
+def eval_waypoint_path(frames, spec, fps=24):
+    """Waypoints are (seconds, normalized x, normalized y)."""
+    if not spec.get("waypoints"):
+        return result("waypoints", None, "Missing waypoints")
+    xy = track_color_blob(frames, spec.get("color", "red"))/np.array(frames.shape[1:3][::-1])
+    for t, x, y in spec["waypoints"]:
+        i = round(t*fps)
+        if not 0 <= i < len(xy) or not np.linalg.norm(xy[i]-[x, y]) <= spec.get("tolerance", .05):
+            return result("waypoints", False, f"Miss at {t}s")
+    return result("waypoints", True, "All sampled waypoints matched")

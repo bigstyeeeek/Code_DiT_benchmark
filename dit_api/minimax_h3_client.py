@@ -12,6 +12,8 @@ from pathlib import Path
 from typing import Any, Optional, Sequence
 
 import requests
+from ipaddress import ip_address, ip_network
+from urllib.parse import urlsplit
 from dotenv import load_dotenv
 
 from .fal_client_wrapper import DiTCallResult, DiTConfig, FalDiTClient, digest, media_area
@@ -140,6 +142,22 @@ def _clean_extra_args(extra_args: Optional[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+_DIRECT_NETWORKS = tuple(map(ip_network, (
+    "127.0.0.0/8", "::1/128", "10.0.0.0/8", "192.168.0.0/16", "172.16.0.0/12", "100.64.0.0/10",
+)))
+
+
+def _should_bypass_proxy(base_url: str) -> bool:
+    host = (urlsplit(base_url).hostname or "").rstrip(".")
+    if host == "localhost":
+        return True
+    try:
+        address = ip_address(host)
+    except ValueError:
+        return False
+    return any(address in network for network in _DIRECT_NETWORKS)
+
+
 class MiniMaxH3Client:
     """HTTP client for the lab MiniMax-H3 unified gateway (server39 GPU 1, port 18090).
 
@@ -150,6 +168,8 @@ class MiniMaxH3Client:
 
     def __init__(self, config: Optional[MiniMaxH3Config] = None):
         self.config = config or MiniMaxH3Config.from_env()
+        self._session = requests.Session()
+        self._session.trust_env = not _should_bypass_proxy(self.config.base_url)
         self.spent = 0.0
         self.prices: dict[str, Any] = {}
         self.status: dict[str, list[Any]] = {}
@@ -163,14 +183,14 @@ class MiniMaxH3Client:
 
     def health(self, timeout: float = 10.0) -> dict[str, Any]:
         url = f"{self.config.base_url}/health"
-        r = requests.get(url, headers=self._headers(), timeout=timeout)
+        r = self._session.get(url, headers=self._headers(), timeout=timeout)
         r.raise_for_status()
         return r.json()
 
     def probe(self, endpoints: Sequence[str] = ()) -> dict[str, Any]:
         codes = self.status["health"] = []
         try:
-            r = requests.get(
+            r = self._session.get(
                 f"{self.config.base_url}/health",
                 headers=self._headers(),
                 timeout=10,
@@ -196,7 +216,7 @@ class MiniMaxH3Client:
             rel = output_path_or_url if output_path_or_url.startswith("/") else f"/{output_path_or_url}"
             url = f"{self.config.base_url}{rel}"
         headers = {"Authorization": f"Bearer {self.config.api_key}"} if self.config.api_key else {}
-        r = requests.get(url, headers=headers, timeout=timeout)
+        r = self._session.get(url, headers=headers, timeout=timeout)
         r.raise_for_status()
         return r.content
 
@@ -276,7 +296,7 @@ class MiniMaxH3Client:
         for k, paths in file_list_fields.items():
             body[k] = [_encode_b64_file(p) for p in paths]
 
-        resp = requests.post(
+        resp = self._session.post(
             f"{c.base_url}{route}",
             json=body,
             headers=self._headers(),

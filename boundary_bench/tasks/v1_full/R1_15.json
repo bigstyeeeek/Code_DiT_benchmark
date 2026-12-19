@@ -1,0 +1,120 @@
+{
+  "task_id": "R1_15",
+  "regime": "R1_pure_code",
+  "subtask": "R1a_stem_derivation",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Snell's law optical dispersion vector derivation with exact angle readouts",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Against a crisp navy engineering background matching the optical prism diagram, sweep a white incident laser beam onto the left face of a 60-degree glass prism ('n = 1.52') as dashed surface normals appear and separated red, green, and violet exit rays plot exact refraction angles 'theta_1 = 42.0 deg' and 'delta_min = 38.9 deg'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "n = 1.52",
+              "theta_1 = 42.0 deg",
+              "delta_min = 38.9 deg"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "clean equilateral triangle geometry",
+              "dashed normal lines perpendicular to prism face",
+              "red ray bends less than violet"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the 60-degree equilateral prism razor-sharp with dashed perpendicular surface normals?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does violet bend more steeply than red upon exiting the right prism face?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Are 'n = 1.52', 'theta_1 = 42.0 deg', and 'delta_min = 38.9 deg' completely crisp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do ray intersection vertices stay anchored exactly on the prism boundary?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is color contrast crisp on navy background?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "angle_accuracy"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Deterministic trigonometry renders Snell refraction diagrams accurately.",
+    "why_pure_dit_fails": "Pure DiT garbles angle symbols and sends rays inconsistently through faces.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired in CP_09 against photoreal misty prism R3d_08."
+  },
+  "asset_ids": [
+    "A_svg_snell_prism"
+  ]
+}

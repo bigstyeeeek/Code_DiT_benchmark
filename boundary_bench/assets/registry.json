@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "assets": [
+    {
+      "asset_id": "A_svg_planetary_gear",
+      "type": "svg",
+      "path": "assets/svg/planetary_gear_3to1.svg",
+      "license": "procedural",
+      "sha256": "a43d0a0eb24bfdb5eb45bd91fcfc66b8a17b655fffa927ffcf3f0db429187760",
+      "description": "Procedural 3:1 planetary gear vector schematic (Sun Z=16, Planet Z=16, Ring Z=48)."
+    },
+    {
+      "asset_id": "A_svg_brand_emblem",
+      "type": "svg",
+      "path": "assets/svg/aether_labs_emblem.svg",
+      "license": "procedural",
+      "sha256": "4c58735f1640de6dc22c6206ee7a949b8d3fcbb7697688acfed495eb8e54bfdf",
+      "description": "High-contrast geometric hexagonal emblem with orbital ring for brand identity and motion-graphics tasks."
+    },
+    {
+      "asset_id": "A_svg_hud_reticle",
+      "type": "svg",
+      "path": "assets/svg/aerospace_hud_reticle.svg",
+      "license": "procedural",
+      "sha256": "dd53d48e278e7abd884ed5df7d7f8029576d25c80513e0cfc4a6739bc477d584",
+      "description": "1280x720 transparent aerospace HUD reticle overlay with telemetry brackets and calibrated ticks."
+    },
+    {
+      "asset_id": "A_svg_snell_prism",
+      "type": "svg",
+      "path": "assets/svg/snell_prism_n152.svg",
+      "license": "procedural",
+      "sha256": "d2dfb8808ef317409a822ec2a21192cecb3e742b05d0aec12438c7bbe4d5c814",
+      "description": "Equilateral 60-deg optical prism refraction diagram (n=1.52) with separated RGB dispersion rays."
+    },
+    {
+      "asset_id": "A_img_start_blueprint",
+      "type": "image",
+      "path": "assets/images/isometric_blueprint_start.png",
+      "license": "procedural",
+      "sha256": "262c26e30f5e761b6b57b1a81a5a904e8b5cc14f1f0b18dade4abd64cc1c4f87",
+      "description": "1280x720 isometric architectural blueprint start keyframe for R3b wireframe-to-photoreal morphing."
+    },
+    {
+      "asset_id": "A_img_end_logo_lock",
+      "type": "image",
+      "path": "assets/images/geometric_crest_end.png",
+      "license": "procedural",
+      "sha256": "e587063ac9ae43aac1f722ea0911dd570001c9199ab6c70c0d55548a440a1670",
+      "description": "1280x720 geometric emblem end-frame lock reference with crisp typography for R3b."
+    },
+    {
+      "asset_id": "A_img_graduated_dial",
+      "type": "image",
+      "path": "assets/images/precision_rotary_dial.png",
+      "license": "procedural",
+      "sha256": "d504acd998b2c9bba65ff01bc20b08ec5b9520d995b29583b1fd32649162ab99",
+      "description": "1024x1024 CNC graduated pressure dial with red indicator and digital 24.50 kPa window for R3c local edit tasks."
+    },
+    {
+      "asset_id": "A_img_courtyard_scale",
+      "type": "image",
+      "path": "assets/images/calibration_pole_grid.png",
+      "license": "procedural",
+      "sha256": "ea56a7fb138cc011c6c4227f974d7941443d8fe1873142eceecd2098f92ce5cb",
+      "description": "1280x720 metric spatial calibration background with 1.00m vertical pole and 0-4m baseline markers."
+    },
+    {
+      "asset_id": "A_mesh_incline_30deg",
+      "type": "mesh",
+      "path": "assets/meshes/incline_30deg_rig.obj",
+      "license": "procedural",
+      "sha256": "26b4240a31ec9617b0eccc9bba72585b51a5e3baf9f5750b987b10e7938d5da4",
+      "description": "Procedural 30-degree inclined plane (4.0m length) with upper sliding block OBJ rig."
+    },
+    {
+      "asset_id": "A_mesh_gear_3to1",
+      "type": "mesh",
+      "path": "assets/meshes/spur_gear_pair_3to1.obj",
+      "license": "procedural",
+      "sha256": "682ec3b4e6d50774192642d293ef88c53c79bf4013b42aff598ed7b262fb3bfc",
+      "description": "Watertight procedural 3:1 spur gear pair OBJ mesh (Z1=12, Z2=36, center distance 1.20m)."
+    },
+    {
+      "asset_id": "A_mesh_pendulum_rig",
+      "type": "mesh",
+      "path": "assets/meshes/pendulum_1m_rig.obj",
+      "license": "procedural",
+      "sha256": "fe921a7bcd77cad2a8b09c57132c21c5345524c988fda9c2bede7de1ec5d75ca",
+      "description": "Procedural 1.00m laboratory pendulum gantry and bob OBJ mesh for R3c/R3d."
+    },
+    {
+      "asset_id": "A_mesh_optical_prism",
+      "type": "mesh",
+      "path": "assets/meshes/equilateral_prism_60deg.obj",
+      "license": "procedural",
+      "sha256": "6a4af6eda09bfda0525f090025a04145895f1fef6fef7c69dc020f6e6547bca7",
+      "description": "Equilateral 60-degree optical glass prism and pedestal 3D OBJ mesh for R3d refraction task."
+    }
+  ]
+}

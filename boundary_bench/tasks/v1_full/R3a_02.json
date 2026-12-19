@@ -1,0 +1,126 @@
+{
+  "task_id": "R3a_02",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "camera_trajectory"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Alpine FPV ridge fly-through with synchronized crisp flight HUD",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Sweeping photorealistic aerial FPV drone flight skimming over sunlit snow-dusted alpine peaks and pine ridges, overlaid with a crisp cockpit HUD featuring a rotating top compass tape sweeping smoothly from '085' to '130', plus sharp numeric readouts 'ALT 1,420 m' and 'SPD 68 km/h'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "ALT 1,420 m",
+              "SPD 68 km/h",
+              "085",
+              "130"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "photoreal alpine ridge flyover",
+              "crisp non-warping HUD lines",
+              "compass heading shifts right"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the alpine terrain, snow ridges, and pine shadows look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are 'ALT 1,420 m' and 'SPD 68 km/h' completely legible across all frames?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the top compass tape translate smoothly from heading 085 toward 130?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do HUD hairlines stay perfectly straight despite dramatic camera banking?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Does the HUD integrate cleanly without obscuring horizon clarity?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles to produce photorealistic snowy alpine forests and volumetric haze.",
+    "why_pure_dit_fails": "Pure DiT warps cockpit HUD lines during banking and hallucinates unreadable altitude/heading numbers.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Aerial realism + crisp moving compass tape requires layered synthesis."
+  },
+  "asset_ids": [
+    "A_svg_hud_reticle"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "task_id": "R3b_09",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Architectural blueprint wireframe solidifying into sunlit travertine courtyard",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Strictly starting from the isometric wireframe blueprint ('PHASE 01 // ARCHITECTURAL WIREFRAME'), illuminated blueprint edges blossom into warm carved travertine arches, trickling marble basins, and swaying olive trees over 6 seconds before smoothly simplifying back into crisp white architectural elevation lines locked centered at frame end.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PHASE 01 // ARCHITECTURAL WIREFRAME"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "frame 1 aligns with blueprint wireframe",
+              "photoreal travertine and olive courtyard mid-clip",
+              "end frame cleanly restores wireframe alignment"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does opening frame match the dark blueprint schematic and corner title cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do carved stone arches, flowing water, and olive foliage appear photorealistic at midpoint?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does geometry stay perspective-aligned back to clean elevation lines at end?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are intermediate material dissolve transitions smooth without tearing?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Opening badge text readable?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal travertine stone + olive canopy mid-phase overwhelm Pure Code.",
+    "why_pure_dit_fails": "Pure DiT cannot lock exact perspective blueprint lines at start and end.",
+    "expected_best_workflows": [
+      "H2",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Round-trip blueprint -> photoreal courtyard -> blueprint keyframe lock."
+  },
+  "asset_ids": [
+    "A_img_start_blueprint"
+  ]
+}

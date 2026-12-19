@@ -1,0 +1,103 @@
+{
+  "task_id": "R2_02",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Violinist performing vibrato passage under warm stage spotlight",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Cinematic medium shot of a concert violinist in a dark silk blouse playing an expressive passage under a warm overhead spotlight. Capture subtle left-hand finger vibrato on the fingerboard, smooth right-hand bow strokes across the strings, swaying hair strands, and gentle dust motes drifting in the light beam.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "violin and bow geometry intact",
+              "plausible left-hand fingering",
+              "expressive facial emotion",
+              "natural hair and fabric motion"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the violinist's facial expression and eye focus convey natural human performance?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do left-hand fingers articulate convincingly along the violin neck without melting?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does the bow remain straight and move smoothly across the strings?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do silk blouse folds and loose hair strands respond organically to body sway?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Are warm spotlight falloff and floating dust motes photorealistic?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Fine finger micro-motion, hair strands, silk physics, and emotive face cannot be synthesized realistically via code alone.",
+    "why_pure_dit_fails": "Pure DiT excels at expressive musical performance.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D",
+      "H4"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Fine human dexterity + silk/hair dynamics favor Pure DiT."
+  }
+}

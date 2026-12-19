@@ -47,6 +47,16 @@ class MiniMaxH3ClientTests(unittest.TestCase):
         self.cfg = MiniMaxH3Config(base_url="http://127.0.0.1:18090")
         self.client = MiniMaxH3Client(self.cfg)
 
+    def test_proxy_boundaries(self):
+        for host in ("localhost", "127.4.3.2", "[::1]", "10.1.2.3", "192.168.0.9",
+                     "172.16.0.1", "172.31.255.255", "100.64.0.0", "100.127.255.255"):
+            client = MiniMaxH3Client(MiniMaxH3Config(base_url=f"http://{host}:18090"))
+            self.assertFalse(client._session.trust_env, host)
+        for host in ("example.org", "localhost.example.org", "100.63.255.255", "100.128.0.0",
+                     "172.15.1.1", "172.32.1.1", "127.0.0.1.example.org"):
+            client = MiniMaxH3Client(MiniMaxH3Config(base_url=f"https://{host}"))
+            self.assertTrue(client._session.trust_env, host)
+
     def test_alignment_helpers(self):
         self.assertEqual(align_h3_dim(848), 864)
         self.assertEqual(align_h3_dim(480), 480)
@@ -79,7 +89,7 @@ class MiniMaxH3ClientTests(unittest.TestCase):
         self.assertEqual(res.price_source, "dry")
         self.assertEqual(res.usd_cost, 0.0)
 
-        with patch("requests.get") as get:
+        with patch("requests.Session.get") as get:
             ok = Mock(status_code=200)
             ok.json.return_value = {"status": "ok", "gpu_id": 1, "phase2_ready": True}
             get.return_value = ok
@@ -120,7 +130,7 @@ class MiniMaxH3ClientTests(unittest.TestCase):
             resp = Mock(status_code=200, content=mp4_bytes)
             return resp
 
-        with patch("requests.post", side_effect=fake_post), patch("requests.get", side_effect=fake_get):
+        with patch("requests.Session.post", side_effect=fake_post), patch("requests.Session.get", side_effect=fake_get):
             # 1) T2V (W2) + cache hit on repeat
             r_t2v = self.client.t2v("ocean waves", extra_args={"seed": 7, "enable_prompt_expansion": False})
             self.assertFalse(r_t2v.cache_hit)

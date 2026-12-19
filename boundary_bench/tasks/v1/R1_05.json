@@ -1,0 +1,132 @@
+{
+  "task_id": "R1_05",
+  "regime": "R1_pure_code",
+  "subtask": "R1d_cad_kinematics",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Planetary gear train with exact 3:1 transmission ratio",
+  "video": {
+    "duration_s": 9,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Orthographic front view of a precision 2D CAD planetary gear mechanism on a blueprint background: a central sun gear with 20 teeth drives three evenly spaced 10-tooth planet gears inside a stationary 40-tooth outer ring gear. While the sun gear completes exactly 3 clockwise rotations over 9 seconds, the planet carrier completes exactly 1 clockwise rotation, with a live label 'RATIO 3:1'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "RATIO 3:1"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.02
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "sun_to_carrier_ratio",
+            "value": 3.0
+          },
+          "verifier": "program",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.05
+          }
+        },
+        {
+          "id": "c3",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "gear teeth mesh cleanly without clipping",
+              "three planet gears spaced 120 degrees apart"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the mechanism contain a central sun gear, three planet gears, and an outer ring gear?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are the three planet gears spaced symmetrically at 120 degrees around the carrier?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do gear teeth interlock cleanly without morphing, melting, or disappearing during rotation?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Does the sun gear visibly rotate three times faster than the planet carrier?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r5",
+          "question": "Is the label 'RATIO 3:1' sharp and readable throughout?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "gear_ratio_err",
+      "ocr_cer"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Involute tooth geometry requires accurate angular phase offset formulas.",
+    "why_pure_dit_fails": "Pure DiT melts gear teeth on every rotation and cannot enforce an exact 3:1 angular velocity ratio.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C",
+      "H4"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Exact tooth count meshing and 3:1 kinematic ratio break pure DiT."
+  },
+  "asset_ids": [
+    "A_svg_planetary_gear",
+    "A_mesh_gear_3to1"
+  ]
+}

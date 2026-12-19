@@ -1,0 +1,129 @@
+{
+  "task_id": "R3d_05",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Photoreal marble courtyard green ball drop with restitution bounce ratio 0.5625",
+  "video": {
+    "duration_s": 4,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed perpendicular side view aligned with the courtyard metric calibration background: a glossy emerald green rubber ball is released from rest at 1.80 meters height onto a wet marble courtyard slab. It falls cleanly under gravity (first bounce at 0.61 s) and rebounds to 0.5625 of its prior drop height on successive bounces (coefficient of restitution e = 0.75), scattering subtle specular contact reflections and puddle ripples.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "rebound_height_ratio",
+            "value": 0.5625,
+            "color": "green"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.15
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "ball clearly accelerates downward",
+              "first rebound reaches roughly half previous peak (~1.01 m)",
+              "wet marble contact reflection and ripple match bounce timing"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the green rubber ball bounce cleanly at least twice off the marble slab?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does each rebound visibly decay to roughly 56% of the previous height (not infinite float)?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Are wet marble reflections and droplet ripples synchronized to contact frames?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are calibration scale markers crisp and unwarped?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are ball highlights and courtyard stone shading photorealistic?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "rebound_ratio_rel_err"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Wet marble reflections + courtyard ripples lack natural realism in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT commonly violates energy conservation (ball rebounds higher or floats slowly).",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Quantitative restitution ratio bounce (e^2=0.5625) in photoreal wet stone courtyard."
+  },
+  "asset_ids": [
+    "A_img_courtyard_scale"
+  ],
+  "physics_ref": {
+    "model": "bounce",
+    "params": {
+      "h0_m": 1.8,
+      "e": 0.75,
+      "g": 9.81
+    }
+  }
+}

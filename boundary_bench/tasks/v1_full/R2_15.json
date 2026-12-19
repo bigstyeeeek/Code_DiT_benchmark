@@ -1,0 +1,99 @@
+{
+  "task_id": "R2_15",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Watchmaker gently setting balance wheel with brass tweezers under loupe",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Extreme close-up under crisp daylight bench lamp: a Swiss horologist wearing an eye loupe uses fine pointed brass tweezers to delicately seat a tiny oscillating gold balance wheel inside a miniature open mechanical caliber, capturing steady breathing restraint, fingernail realism, and intricate jeweled bridge sheen.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "realistic hand steadiness and tweezer grip",
+              "eyepiece loupe worn naturally",
+              "authentic brushed steel and ruby jewel reflections"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do hand skin folds, fingernails, and brass tweezer contact look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Is watchmaker facial profile and loupe geometry natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do metallic gears, screws, and jewel bearings sparkle naturally under bench light?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is motion slow, controlled, and free of melting metal parts?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Shallow macro depth of field renders smoothly?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Macro skin pores + precision tool contact + horology micro-reflections break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT excels at shallow-DOF craft close-ups.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Paired in CP_12 against layered HUD callout macro R3a_10."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "task_id": "R1_16",
+  "regime": "R1_pure_code",
+  "subtask": "R1b_data_infographic",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Sankey energy-flow ribbon diagram balancing 100.0 TW global input to end-uses",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean light-slate infographic canvas drawing a left-to-right Sankey diagram splitting 'SOLAR 42.0%', 'WIND 31.5%', and 'HYDRO 26.5%' smoothly across curving proportional ribbons into four consumer sectors ('INDUSTRY 38.0%', 'BUILDINGS 29.0%', 'TRANSPORT 22.0%', 'LOSSES 11.0%'), with a crisp bottom check badge 'SUM = 100.0%'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SOLAR 42.0%",
+              "WIND 31.5%",
+              "HYDRO 26.5%",
+              "SUM = 100.0%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "smooth proportional curved flow bands",
+              "3 source blocks and 4 sink blocks",
+              "zero ribbon overlap glitches"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are all percentage labels on left sources and 'SUM = 100.0%' crisp and readable?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do Sankey band thicknesses match numeric shares visually (42% > 31.5% > 26.5%)?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are there cleanly 3 input blocks feeding 4 output sector blocks?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do curved ribbons align flush with source/sink block heights?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r5",
+          "question": "Is typography crisp without overlap?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "flow_conservation"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Bezier ribbon thickness formulas enforce exact flow conservation.",
+    "why_pure_dit_fails": "Pure DiT fails percentage sum conservation and muddles dense ribbon text.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Conservation-constrained Sankey infographic."
+  }
+}

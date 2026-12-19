@@ -1,0 +1,126 @@
+{
+  "task_id": "R3a_09",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Latte art pour macro with crisp geometric brand badge and brew specs",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Photorealistic 45-degree café macro shot of steamed milk pouring smoothly from a copper pitcher into rich espresso crema to form a rosetta leaf. Simultaneously display the crisp reference hexagonal emblem in the lower-left glass badge next to sharp text 'AETHER LABS | 93.5 C | 9.0 BAR' without any steam warping the vector letters.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "AETHER LABS",
+              "93.5 C",
+              "9.0 BAR"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "realistic espresso crema swirl",
+              "crisp hexagonal vector badge matching SVG",
+              "badge typography razor-sharp"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does steamed milk fluidly paint a natural rosetta pattern inside golden crema?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the corner badge match the reference hexagonal emblem and orbital ring cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are 'AETHER LABS', '93.5 C', and '9.0 BAR' sharp and free of fluid distortion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does the glass badge harmonize visually with warm cafe lighting?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Are pitcher and ceramic cup surfaces steady?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "shape_symmetry"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "ui_compositing"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Steamed milk pouring into crema is complex CFD + subsurface shading for Pure Code.",
+    "why_pure_dit_fails": "Pure DiT distorts fine hexagonal logo geometry and decimal text.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Paired with R1_05/R1_09 in CP_01: adding organic latte fluid seam breaks Pure Code."
+  },
+  "asset_ids": [
+    "A_svg_brand_emblem"
+  ]
+}

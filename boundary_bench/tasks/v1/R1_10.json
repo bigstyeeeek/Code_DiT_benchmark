@@ -1,0 +1,117 @@
+{
+  "task_id": "R1_10",
+  "regime": "R1_pure_code",
+  "subtask": "R1c_ui_motion_graphics",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Interactive SQL query plan stepper across SCAN, HASH JOIN, and LIMIT stages",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean split-pane database debugger UI over 12 seconds: left panel highlights a 4-line SQL query line by line while the right operator tree lights up sequentially: 0-4s 'SEQ SCAN orders (1,200 rows)', 4-8s 'HASH JOIN users (340 rows)', 8-12s 'TOP-K SORT -> 42 ROWS OUT', keeping row badge counters razor-sharp.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SEQ SCAN orders",
+              "HASH JOIN users",
+              "42 ROWS OUT"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "3 sequential active node highlights",
+              "table preview rows update cleanly per operator",
+              "zero UI flicker"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do all three operator labels ('SEQ SCAN orders', 'HASH JOIN users', '42 ROWS OUT') render crisply?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do active highlights transition sequentially across the three stages over 12 seconds?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are both left SQL pane and right node tree cleanly aligned without overflow?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do numeric counts (1,200 -> 340 -> 42) stay readable without digit corruption?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Does the UI look modern, steady, and flicker-free?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "timing_acc"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Code-driven UI timelines render exact DOM states deterministically.",
+    "why_pure_dit_fails": "Pure DiT hallucinates unreadable small SQL text and violates state sequencing.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "State-machine UI walkthrough with exact numeric row badges."
+  }
+}

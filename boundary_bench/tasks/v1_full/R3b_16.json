@@ -1,0 +1,118 @@
+{
+  "task_id": "R3b_16",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Time-lapse blooming sakura branches framing crisp centered stone gate 'GATE 08'",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Centered fixed shot looking straight down a quiet Kyoto stone path: the opening frame shows bare dark winter cherry branches framing an empty grey stone lantern plaque reading 'GATE 08'. Spring arrives in organic time-lapse—buds swell into lush falling pink sakura blossoms lit by golden sunlight while the central 'GATE 08' carving remains locked crisp and readable.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "GATE 08"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "bare winter branches transitioning to dense pink blossoms",
+              "gentle drifting petals mid-to-end",
+              "rock-steady centered stone gate and 'GATE 08'"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the tree blossom convincingly from bare dark branches to full sakura petals?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'GATE 08' remain crisp, stationary, and readable from start to finish?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do windblown petals drift naturally across sunlit depth?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do stone lantern and gravel path keep identical framing across seasonal light shift?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Color and bloom transitions feel seamless?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Thousands of unfurling sakura petals + organic bark textures break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT mutates centered stone plaque letters and drifts camera during timelapse.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Botanical seasonal bloom anchored to static engraved landmark."
+  }
+}

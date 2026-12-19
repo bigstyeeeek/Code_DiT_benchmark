@@ -1,0 +1,120 @@
+{
+  "task_id": "R3b_04",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Vector sailboat blueprint morphing into photoreal vessel in identical pose",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Opening frame: a crisp black-and-white vector architectural blueprint of a sailing yacht seen in side profile on drafting paper, bearing the exact dimension label 'LOA 12.0 m'. Over 8 seconds, swirling ocean mist sweeps across the paper and organically transforms the blueprint in place into a photorealistic wooden-hulled sailboat cutting through real turquoise ocean waves at the exact same hull silhouette and scale.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "LOA 12.0 m"
+            ],
+            "at_start": true,
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "crisp vector blueprint at start",
+              "matching sailboat silhouette at end",
+              "photoreal ocean waves and mist"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the opening frame show a crisp architectural blueprint with legible 'LOA 12.0 m'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the final frame show a photorealistic sailboat in matching side-profile pose?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the transition use realistic mist and waves rather than a naive cross-fade?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do ocean splashes, sail cloth tension, and sunlight look photorealistic at the end?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the sailboat preserve clean geometry (single mast, intact hull) throughout?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_fidelity",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code cannot organically transition a CAD blueprint into photoreal ocean waves.",
+    "why_pure_dit_fails": "Pure DiT fails crisp technical blueprint dimensions ('LOA 12.0 m') and exact pose matching.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Code blueprint keyframe -> DiT photoreal transformation."
+  }
+}

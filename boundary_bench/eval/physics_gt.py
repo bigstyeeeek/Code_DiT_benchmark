@@ -1,78 +1,96 @@
-"""SI ground truth. Time is relative to release. Positive y is up for projectiles."""
-from math import sin, radians
+"""SI reference motion from release at t=0. Positive vertical coordinates point up."""
+from math import cos, radians, sin, sqrt
+
 import numpy as np
-from scipy.signal import find_peaks
 
 
-def incline(t, theta_deg=30, mu=0., g=9.81, length_m=2.):
-    a = g*(np.sin(np.deg2rad(theta_deg))-mu*np.cos(np.deg2rad(theta_deg)))
-    return np.minimum(length_m, .5*a*np.maximum(t, 0)**2)
+def _times(t, duration, fps):
+    return np.arange(round(duration*fps)+1)/fps if t is None else np.maximum(0., np.asarray(t, float))
 
 
-def pendulum(t, length_m=1., amplitude_deg=20, g=9.81, dt=1/1024):
-    """Return angles in radians. Integrate residual fractional steps independently."""
+def incline(theta_deg=30, mu=0., g=9.81, length_m=2., *, t=None, fps=240):
+    angle = radians(theta_deg)
+    a = g*(sin(angle)-mu*cos(angle))
+    end = sqrt(2*length_m/a) if a > 0 else float("inf")
+    t = _times(t, end if a > 0 else 1, fps)
+    return dict(t=t, a=a, acceleration=a, t_end=end, s=np.minimum(length_m, .5*max(0., a)*t**2))
+
+
+def projectile(v0=6., angle_deg=45., g=9.81, h0=0., *, t=None, fps=240):
+    vx, vy = v0*cos(radians(angle_deg)), v0*sin(radians(angle_deg))
+    end = (vy+sqrt(vy**2+2*g*h0))/g
+    t = _times(t, end, fps)
+    u = np.minimum(t, end)
+    return dict(t=t, vx=vx, vy=vy, t_end=end, apex=h0+max(vy, 0)**2/(2*g),
+                range=vx*end, x=vx*u, y=np.maximum(0., h0+vy*u-.5*g*u**2))
+
+
+def pendulum(length_m=1., theta0_deg=10., g=9.81, *, t=None, duration_s=10., fps=240, dt=.001):
+    if dt <= 0 or not 0 < abs(theta0_deg) < 180:
+        raise ValueError("Need positive step and oscillating pendulum")
+
+    def accel(q):
+        return -g/length_m*sin(q)
+
     def step(x, v, h):
-        def accel(q):
-            return -g/length_m*sin(q)
         a = accel(x)
         v2, a2 = v+h*a/2, accel(x+h*v/2)
         v3, a3 = v+h*a2/2, accel(x+h*v2/2)
         v4, a4 = v+h*a3, accel(x+h*v3)
         return x+h*(v+2*v2+2*v3+v4)/6, v+h*(a+2*a2+2*a3+a4)/6
 
-    times = np.maximum(t, 0.)
-    x, v, j = radians(amplitude_deg), 0., 0
-    out = np.empty_like(times)
-    for k in np.argsort(times, axis=None):
-        while (j+1)*dt <= times.flat[k]:
+    times = _times(t, duration_s, fps)
+    theta = np.empty_like(times)
+    x, v, j = radians(theta0_deg), 0., 0
+    crossings = []
+    for k in [*np.argsort(times, axis=None), None]:
+        while (len(crossings) < 2 if k is None else (j+1)*dt <= times.flat[k]):
+            old = x
             x, v = step(x, v, dt)
+            if old < 0 <= x:
+                crossings.append((j-old/(x-old))*dt)
             j += 1
-        out.flat[k] = step(x, v, times.flat[k]-j*dt)[0]
-    return out
+        if k is not None:
+            theta.flat[k] = step(x, v, times.flat[k]-j*dt)[0]
+    return dict(t=times, theta=theta, period=crossings[1]-crossings[0])
 
 
-def projectile(t, vx_m_s=4., vy_m_s=4.905, g=9.81):
-    u = np.clip(t, 0, 2*vy_m_s/g)
-    return np.stack([vx_m_s*u, vy_m_s*u-.5*g*u**2], axis=-1)
-
-
-def collision(t, mass_a_kg=1., mass_b_kg=2., speed_m_s=1., restitution=1.,
-              spacing=1.2, cart_length=.2):
-    """Centers relative to initial A, including initial separation."""
-    contact = (spacing-cart_length)/speed_m_s
-    t = np.maximum(t, 0.)
+def elastic_collision_1d(m1=1., m2=1., v1=2., v2=0., x1=.2, x2=1.4, radius=.03,
+                         *, t=None, duration_s=3., fps=240):
+    contact = (x2-x1-2*radius)/(v1-v2)
+    if contact < 0 or v1 <= v2:
+        raise ValueError("Expected approaching bodies")
+    t = _times(t, duration_s, fps)
+    va = ((m1-m2)*v1+2*m2*v2)/(m1+m2)
+    vb = ((m2-m1)*v2+2*m1*v1)/(m1+m2)
     after = np.maximum(t-contact, 0.)
-    vb = (1+restitution)*speed_m_s*mass_a_kg/(mass_a_kg+mass_b_kg)
-    va = vb-restitution*speed_m_s
-    return np.stack([speed_m_s*np.minimum(t, contact)+va*after, spacing+vb*after], axis=-1)
+    return dict(t=t, t_collision=contact, v1_after=va, v2_after=vb,
+                x1=x1+v1*t+(va-v1)*after, x2=x2+v2*t+(vb-v2)*after)
 
 
-def free_fall(t, height_m=1.5, g=9.81):
-    return np.minimum(height_m, .5*g*np.maximum(t, 0.)**2)
+def bounce(h0_m=1.8, e=.75, g=9.81, *, t=None, duration_s=5., fps=240):
+    if not 0 <= e <= 1 or h0_m <= 0:
+        raise ValueError("Invalid bounce")
+    t = _times(t, duration_s, fps)
+    drop = sqrt(2*h0_m/g)
+    y = np.maximum(0., h0_m-.5*g*t**2)
+    start, rise = drop, e*drop
+    while start < t.max() and rise > 1e-8:
+        u = np.clip(t-start, 0., 2*rise)
+        y += g*u*(rise-.5*u)
+        start += 2*rise
+        rise *= e
+    return dict(t=t, y=y, first_drop_time=drop, rebound_ratio=e**2)
 
 
-def spring(t, mass_kg=1., k_n_m=16., amplitude_m=.30):
-    return amplitude_m*np.cos(np.sqrt(k_n_m/mass_kg)*np.maximum(t, 0.))
+def spring_mass(m=1., k=16., amplitude=.3, *, t=None, duration_s=5., fps=240):
+    t = _times(t, duration_s, fps)
+    omega = sqrt(k/m)
+    return dict(t=t, x=amplitude*np.cos(omega*t), period=2*np.pi/omega)
 
 
-SOLVERS = {f.__name__: f for f in (incline, pendulum, projectile, collision, free_fall, spring)}
+SOLVERS = {f.__name__: f for f in (incline, projectile, pendulum, elastic_collision_1d, bounce, spring_mass)}
 
 
 def solve(ref, t):
-    return SOLVERS[ref["type"]](t, **{k: v for k, v in ref.items() if k != "type"})
-
-
-def fit_acceleration(t, positions):
-    return float(2*np.polyfit(t, positions, 2)[0])
-
-
-def estimate_period(values, fps=16):
-    a = np.asarray(values)
-    peaks = find_peaks(a, prominence=.1*np.ptp(a))[0]
-    if len(peaks) < 2:
-        peaks = find_peaks(-a, prominence=.1*np.ptp(a))[0]
-    return float(np.mean(np.diff(peaks))/fps) if len(peaks) >= 2 else None
-
-
-def rel_error(actual, expected):
-    return abs(actual-expected)/max(abs(expected), 1e-12)
+    return SOLVERS[ref["model"]](**ref["params"], t=t)

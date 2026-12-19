@@ -1,0 +1,123 @@
+{
+  "task_id": "R3a_04",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Dusk pedestrian scramble timelapse with anchored infographic callouts",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Elevated realistic timelapse view of a busy city scramble crosswalk at blue hour with glowing headlights and flowing crowds. Overlaid cleanly in the lower-left is a sharp modern broadcast banner reading 'SHIBUYA CROSSING' and 'FLOW: 2,400 / CYCLE', accompanied by a clean animated vector counter ticking smoothly from '0' up to '2,400'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SHIBUYA CROSSING",
+              "FLOW: 2,400 / CYCLE",
+              "2,400"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "dense realistic pedestrian crowd",
+              "animated numeric counter rises monotonically",
+              "crisp lower-third graphic"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the twilight crosswalk, vehicle headlights, and crowd flow look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are 'SHIBUYA CROSSING' and 'FLOW: 2,400 / CYCLE' crisp and accurately spelled?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the animated numeric counter rise smoothly from 0 up to 2,400?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are typography edges free from motion blur or diffusion warping?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Does the broadcast banner sit harmoniously over the dark street corner?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "monotonic_counter"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code cannot render hundreds of photoreal walking pedestrians and twilight car reflections.",
+    "why_pure_dit_fails": "Pure DiT cannot render a monotonically ticking '0 -> 2,400' counter alongside crisp multi-word banners.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Photoreal crowd timelapse + exact monotonic vector counter."
+  }
+}

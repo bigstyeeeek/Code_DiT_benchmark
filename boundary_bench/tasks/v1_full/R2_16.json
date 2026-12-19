@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_16",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Street violinist playing passionately on wet cobblestones at twilight",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Handheld medium shot on a misty European cobblestone square at dusk: a street violinist in a wool overcoat draws a horsehair bow briskly across strings, leaning expressively into warm shopfront amber glow while distant pedestrians stroll softly out of focus behind flickering café lanterns.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "coordinated bowing arm and left-hand fingering",
+              "expressive facial emotion matching tempo",
+              "authentic warm shopfront twilight bokeh"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do bowing right arm and left fingerboard hand synchronize naturally without merging with strings?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do wool overcoat folds, scarf motion, and facial passion feel authentic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are twilight amber lantern reflections on damp cobblestones photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do background passersby move naturally out of focus?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Violin scroll and chinrest stay consistent?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Expressive street performance + wool coat + wet evening ambiance break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT native domain.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Outdoor twilight human musical performance."
+  }
+}

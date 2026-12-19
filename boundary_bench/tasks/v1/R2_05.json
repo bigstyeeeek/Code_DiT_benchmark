@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_05",
+  "regime": "R2_pure_dit",
+  "subtask": "R2c_cinematic_vfx",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "material_refraction"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Rain-slicked Tokyo back alley at night with neon puddle ripples",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Slow-motion cinematic shot in a narrow rain-soaked alley at night: raindrops impact dark asphalt puddles creating overlapping concentric ripples that fracture glowing magenta and cyan neon reflections, while rain streams off a clear vinyl umbrella carried past steaming street vents.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "raindrop ripples distort neon reflections",
+              "wet specular asphalt",
+              "translucent umbrella water runoff",
+              "shallow cinema bokeh"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do raindrops visibly produce concentric ripples across wet asphalt puddles?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Do magenta and cyan neon reflections distort plausibly across the water ripples?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does the clear vinyl umbrella refract background lights while shedding water droplets?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are rising vent steam and shallow depth-of-field bokeh rendered cinematically?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is temporal flicker minimal across dark wet shadows?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "visual_coherence"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Coupled rain droplets, wet micro-surface BRDFs, umbrella refraction, and city clutter are infeasible for standalone code.",
+    "why_pure_dit_fails": "Pure DiT excels at wet night cinematography without strict alphanumeric text constraints.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Photoreal night rain, refraction, and bokeh are classic Pure DiT strengths."
+  }
+}

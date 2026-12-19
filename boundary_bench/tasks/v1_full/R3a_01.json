@@ -1,0 +1,141 @@
+{
+  "task_id": "R3a_01",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Photoreal espresso extraction with live synced PID telemetry HUD",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Macro photorealistic shot of rich tiger-striped espresso pouring from a naked portafilter into a warmed glass cup as thick golden crema swirls upward. Cleanly overlaid in the top-right corner is a crisp minimalist translucent HUD displaying exact live extraction telemetry: 'TEMP: 93.5 C', 'PRESS: 9.0 bar', and a timer ticking smoothly second-by-second from '00:00' to '00:08'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "TEMP: 93.5 C",
+              "PRESS: 9.0 bar",
+              "00:00",
+              "00:04",
+              "00:08"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "order",
+          "spec": {
+            "events": [
+              "00:00",
+              "00:02",
+              "00:04",
+              "00:06",
+              "00:08"
+            ]
+          },
+          "verifier": "ocr",
+          "weight": 1
+        },
+        {
+          "id": "c3",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "photoreal espresso crema flow",
+              "crisp HUD without distorting liquid",
+              "exact telemetry digits"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are the espresso stream, tiger striping, and swirling crema photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do 'TEMP: 93.5 C' and 'PRESS: 9.0 bar' stay razor-sharp without character drift?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the timer count sequentially every second from 00:00 to 00:08?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is the HUD cleanly layered with subtle backdrop blur and zero edge ringing?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Does the pouring coffee motion stay unaffected by HUD updates?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "order_acc"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration",
+      "anti_sticker"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code cannot synthesize photoreal espresso crema and brass portafilter reflections.",
+    "why_pure_dit_fails": "Pure DiT garbles decimal readouts ('93.5 C', '9.0 bar') and fails sequential 1-second timer counting.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Weak-coupling W3 showcase: photoreal macro fluid + exact sequential telemetry HUD."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "task_id": "R1_03",
+  "regime": "R1_pure_code",
+  "subtask": "R1b_data_infographic",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Dual-panel synchronized training loss and accuracy dashboard",
+  "video": {
+    "duration_s": 10,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "On a clean light dashboard, render two side-by-side synchronized animated line charts from Epoch 0 to Epoch 50: left panel 'Validation Loss' dropping smoothly from '2.30' to '0.184', right panel 'Top-1 Accuracy' rising to '94.2%'. A vertical cursor sweeps across both charts simultaneously while a live top-right pill displays the synchronized epoch readout.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "Validation Loss",
+              "Top-1 Accuracy",
+              "0.184",
+              "94.2%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "synchronized vertical cursor across both panels",
+              "loss curve decreases",
+              "accuracy curve increases"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are both panel titles ('Validation Loss', 'Top-1 Accuracy') spelled accurately?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the loss curve descend monotonically toward '0.184' while accuracy ascends toward '94.2%'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do the cursors in both charts stay horizontally synchronized at the exact same epoch?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does the live epoch readout pill update smoothly without garbled digits?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are axis ticks, gridlines, and callout badges razor-sharp?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "sync_error"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Minimal failure risk for frontier coding agents.",
+    "why_pure_dit_fails": "Pure DiT fails multi-panel cursor synchronization and exact numeric milestone callouts.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Synchronized multi-panel quantitative telemetry is pure-Code territory."
+  }
+}

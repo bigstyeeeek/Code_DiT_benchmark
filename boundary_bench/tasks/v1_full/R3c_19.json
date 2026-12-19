@@ -1,0 +1,178 @@
+{
+  "task_id": "R3c_19",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: change submarine porthole abyssal exterior around crisp depth badge '400 M'",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed interior shot inside a riveted brass submarine cabin looking through a round thick glass porthole into calm turquoise shallow reef water, with a crisp stenciled bulkhead plate above the porthole reading 'HULL A-4 // DEPTH 400 M'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HULL A-4",
+              "DEPTH 400 M"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the riveted bulkhead stencil 'HULL A-4' and 'DEPTH 400 M' razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are turquoise underwater light beams through porthole glass realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are painted steel rivets and brass porthole bolts photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Porthole ring completely circular?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera stationary?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Transform only the exterior ocean visible through the round glass porthole into pitch-black abyssal water lit by drifting bioluminescent blue plankton motes while updating cabin bounce subtly around the brass rim, keeping the interior steel bulkhead and 'HULL A-4 // DEPTH 400 M' completely identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HULL A-4",
+              "DEPTH 400 M"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_porthole_glass_mask",
+            "psnr_min": 29.0,
+            "ucr_max": 0.07
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the circular glass window reveal dark deep sea with drifting blue plankton?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are 'HULL A-4' and 'DEPTH 400 M' crisp and unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does beveled brass porthole edge naturally pick up faint cool blue rim glow?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Do steel wall rivets match Turn 1 pixel-faithfully?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Zero interior color shift?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "steel bulkhead",
+        "HULL A-4 stencil",
+        "DEPTH 400 M text"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Weathered submarine metal interior + underwater porthole optics strain Pure Code.",
+    "why_pure_dit_fails": "Pure DiT alters bulkhead rivets and garbles stenciled depth characters.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Circular porthole environment swap + riveted cabin lock."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_13",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting",
+      "organic_motion"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Grandmother threading fine sewing needle by warm sunlit lace curtain",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Tender shallow-focus portrait beside a sunlit cottage window: an elderly woman in reading glasses squints gently in quiet concentration as her weathered fingers steady a silver sewing needle and guide a thin crimson cotton thread through its eye, soft dust motes floating through lace curtain glow.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "expressive wrinkles and focused eye squinting",
+              "coherent elderly hands holding tiny needle",
+              "soft backlit window lace atmosphere"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the woman's eyes, glasses reflection, and expression look genuinely human and natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do fingers maintain realistic skin texture and plausible five-finger geometry?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do needle and thin red thread align believably without erratic teleportation?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are backlit lace curtains and floating dust motes soft and cinematic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is identity consistent over 8 seconds?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Subtle elderly skin pores, micro-squinting, and tactile needle threading break Pure Code.",
+    "why_pure_dit_fails": "Photoreal human micro-acting benchmark for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Intimate fine-motor human expression."
+  }
+}

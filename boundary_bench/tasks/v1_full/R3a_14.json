@@ -1,0 +1,122 @@
+{
+  "task_id": "R3a_14",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Concert violinist bow-pressure live sensor waveform over stage performance",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Warm concert hall medium shot of a violinist performing rapid spiccato strokes under golden spotlights, overlaid at the bottom with a translucent obsidian bar plotting a sharp live synchronized dual-channel trace labeled 'BOW FORCE: 1.85 N' and 'TEMPO: 132 BPM' with crisp grid ticks.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "BOW FORCE: 1.85 N",
+              "TEMPO: 132 BPM"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "realistic hand bow grip and concert violin",
+              "clean live waveform peaks synced with strokes",
+              "unblurred bottom HUD digits"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are human hands, violin varnish, and warm stage spotlight reflections realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do 'BOW FORCE: 1.85 N' and 'TEMPO: 132 BPM' stay completely crisp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the bottom waveform peak rhythmically in sync with bow strokes?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Is there zero text shimmer across the lower third?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Violinist identity stays steady?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "ui_compositing"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Expressive concert performance breaks Pure Code.",
+    "why_pure_dit_fails": "Pure DiT cannot maintain crisp synced sensor waveform axes and decimals.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Musical performance + synchronized waveform overlay."
+  }
+}

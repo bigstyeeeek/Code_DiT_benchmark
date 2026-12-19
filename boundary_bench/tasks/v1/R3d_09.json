@@ -1,0 +1,134 @@
+{
+  "task_id": "R3d_09",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Photoreal air-track 2:1 asymmetric mass elastic collision (v1'=0.8, v2'=3.2 m/s)",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed side view of a polished brushed-aluminum air-track bench inside a sunlit university physics lab: a heavier crimson glider (mass 0.30 kg) glides right at 2.4 m/s and collides elastically head-on with a lighter cobalt glider (mass 0.15 kg, stationary). After impact, BOTH gliders move rightward with the crimson glider slowing to 0.80 m/s while the lighter cobalt glider shoots ahead at 3.20 m/s, casting crisp reflections onto the brushed rail.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "trajectory",
+          "spec": {
+            "model": "elastic_collision_1d",
+            "colors": [
+              "red",
+              "blue"
+            ]
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rmse_norm": 0.12
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "post_collision_v",
+            "v1_after": 0.8,
+            "v2_after": 3.2
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.25
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the heavier crimson glider continue forward slower (0.8 m/s) rather than bouncing backward or stopping?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the lighter cobalt glider accelerate forward faster (3.2 m/s) than the incoming crimson glider?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Do the two gliders stay strictly solid without merging or tunneling?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Are brushed-aluminum rail reflections and sunlit lab depth realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the camera stay static side-on?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "momentum_error",
+      "trajectory_rmse"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Specular aluminum track + sunlit bokeh university lab require heavy asset work in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT predicts symmetric bounce-back or equal speeds regardless of 2:1 mass ratio.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "2:1 asymmetric momentum & kinetic-energy conservation in a photoreal physics lab."
+  },
+  "physics_ref": {
+    "model": "elastic_collision_1d",
+    "params": {
+      "m1": 0.3,
+      "m2": 0.15,
+      "v1": 2.4,
+      "v2": 0.0,
+      "x1": 0.25,
+      "x2": 1.2,
+      "radius": 0.03
+    }
+  }
+}

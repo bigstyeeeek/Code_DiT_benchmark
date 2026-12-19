@@ -1,0 +1,178 @@
+{
+  "task_id": "R3c_14",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: change molten solder spark shower beside PCB silkscreen 'REV 4.2'",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed overhead macro workbench shot of a dark green circuit board with gold copper pads and crisp white silkscreen printing reading 'REV 4.2 // 5V_BUS', while a hot soldering tip touches one pad releasing pale grey flux smoke.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "REV 4.2",
+              "5V_BUS"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are white PCB silkscreen labels 'REV 4.2' and '5V_BUS' razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do pale flux smoke wisps curl naturally upward from the hot pad?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are gold pads and solder mask sheen photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Soldering iron tip holds steady contact?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera locked?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change the pale grey flux smoke plume into bright cyan-blue ionized plasma arcs crackling around the iron tip while illuminating nearby gold pads in cool cyan, keeping PCB copper traces and crisp silkscreen 'REV 4.2 // 5V_BUS' identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "REV 4.2",
+              "5V_BUS"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_arc_plume_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do dynamic cyan electrical arcs crackle cleanly at the soldering tip?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do 'REV 4.2' and '5V_BUS' remain razor-sharp and unaltered?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does cyan arc light reflect convincingly on nearby gold pads?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Do distant PCB pads stay unchanged from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Is plasma arc motion organic?",
+          "dimension": "realism"
+        }
+      ],
+      "preserve": [
+        "REV 4.2 silkscreen",
+        "5V_BUS label",
+        "PCB traces"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Electrical plasma light bleed on metallic PCB traces is costly in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT smears white PCB silkscreen lettering near glowing plasma.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Micro-electronics silkscreen lock + plasma glow swap."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "task_id": "R3a_11",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Photoreal wind-tunnel car aerodynamics smoke test with live drag coefficient overlay",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dark wind-tunnel studio footage showing sleek white laminar smoke filaments curving tightly over the glossy crimson hood and roofline of a carbon-fiber sports car inside crisp overhead spotlights, overlaid with an anchored glass corner card showing live telemetry 'WIND 120 km/h', 'Cd = 0.274', and 'DOWNFORCE 1,850 N'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "WIND 120 km/h",
+              "Cd = 0.274",
+              "DOWNFORCE 1,850 N"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "coherent curving white aerodynamic smoke streamlines",
+              "glossy sports car paint reflections",
+              "crisp screen-locked drag panel"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do smooth white laminar smoke ribbons hug the car silhouette and swirl cleanly off the rear spoiler?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are 'WIND 120 km/h', 'Cd = 0.274', and 'DOWNFORCE 1,850 N' sharp and readable?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are sports car reflections and dark tunnel spots photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the corner glass telemetry card integrate seamlessly without flickering?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Car body geometry stays rock-steady?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "ui_compositing"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Laminar-to-turbulent wake streamlines over a curved chassis break lightweight Pure Code.",
+    "why_pure_dit_fails": "Pure DiT scrambles 'Cd = 0.274' and dense numeric units.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Wind-tunnel CFD aesthetics + exact vector telemetry."
+  }
+}

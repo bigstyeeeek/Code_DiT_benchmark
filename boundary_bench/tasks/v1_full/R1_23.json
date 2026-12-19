@@ -1,0 +1,116 @@
+{
+  "task_id": "R1_23",
+  "regime": "R1_pure_code",
+  "subtask": "R1d_cad_kinematics",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics",
+      "numeric_physics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Eccentric elliptical cam and spring-loaded roller follower lift-curve plotter",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean technical CAD side view on slate background: an elliptical cam profile turns smoothly 2 full revolutions over 8 seconds, pushing a vertical spring-loaded roller follower upward twice per turn while plotting a crisp bottom lift-curve chart reading 'MAX LIFT: 24.0 mm | 2 CYCLES/REV'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "MAX LIFT: 24.0 mm",
+              "2 CYCLES/REV"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "roller maintains continuous tangent contact on cam rim",
+              "coil spring compresses coherently as follower rises",
+              "4 total lift peaks across 2 revolutions"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the circular roller maintain tangent rolling contact on the elliptical cam surface?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the helical spring compress and extend smoothly without losing coil count?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the bottom lift plot show 2 lift cycles per revolution cleanly?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Is 'MAX LIFT: 24.0 mm | 2 CYCLES/REV' legible and crisp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is line weight clean and uniform?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "kinematic_error",
+      "ocr_cer"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Parametric cam contact profile and spring helix formulas are exact in code.",
+    "why_pure_dit_fails": "Pure DiT lets follower float above or penetrate cam surface and mutates spring coils.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Tangent cam-follower kinematics + helical spring deformation."
+  }
+}

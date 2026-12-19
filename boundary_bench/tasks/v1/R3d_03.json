@@ -1,0 +1,150 @@
+{
+  "task_id": "R3d_03",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Photoreal billiard table head-on equal-mass elastic collision",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Top-down overhead shot of a sunlit emerald-baize billiard table with realistic felt grain and brass pocket rails. A glossy red billiard ball travels horizontally right at 2.0 m/s and strikes an identical stationary glossy blue billiard ball head-on: on elastic contact the red ball stops dead while the blue ball rolls smoothly right at 2.0 m/s.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "trajectory",
+          "spec": {
+            "model": "elastic_collision_1d",
+            "colors": [
+              "red",
+              "blue"
+            ]
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rmse_norm": 0.08
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "momentum_exchange",
+            "v1_after": 0.0,
+            "v2_after": 2.0
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        },
+        {
+          "id": "c3",
+          "type": "order",
+          "spec": {
+            "events": [
+              "red_approaches",
+              "contact",
+              "red_stops_blue_moves"
+            ]
+          },
+          "verifier": "tracker",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do exactly two glossy balls (one red, one blue) remain intact throughout the clip?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Is the blue ball strictly stationary before impact?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the red ball stop cleanly right at impact while the blue ball inherits the velocity?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Do emerald felt nap, wood rails, and soft shadows look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Are glossy specular highlights consistent across both spheres?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "trajectory_rmse",
+      "conservation_error",
+      "order_acc"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal billiard felt fibers and glossy environment reflections are hard for Pure Code.",
+    "why_pure_dit_fails": "Pure DiT frequently fails exact momentum exchange (both balls move or pass through each other).",
+    "expected_best_workflows": [
+      "H5",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5",
+      "H4"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Equal-mass momentum conservation in a photoreal billiard setting."
+  },
+  "physics_ref": {
+    "model": "elastic_collision_1d",
+    "params": {
+      "m1": 0.17,
+      "m2": 0.17,
+      "v1": 2.0,
+      "v2": 0.0,
+      "x1": 0.2,
+      "x2": 1.4,
+      "radius": 0.03
+    }
+  }
+}

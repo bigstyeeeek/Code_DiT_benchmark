@@ -1,0 +1,258 @@
+{
+  "task_id": "R3c_13",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "material_refraction",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: museum glass case reflection edit then laser security grid & plaque swap",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed museum gallery shot: an ancient ceramic amphora sits inside a spotless glass display pedestal with a crisp brushed-brass front placard reading 'ITEM #014 // 480 BCE' under soft gallery spotlights.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "ITEM #014",
+              "480 BCE"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the brass placard 'ITEM #014 // 480 BCE' sharp and readable?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are ceramic pottery cracks, glass corners, and marble floor lighting photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do glass highlights show realistic reflections?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Pedestal geometry stays rigid?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Activate four crisscrossing translucent red security laser beams softly glowing inside the upper glass cube around the amphora while keeping the amphora, marble floor, glass pedestal edges, and brass placard 'ITEM #014 // 480 BCE' identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "ITEM #014",
+              "480 BCE"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "count",
+          "spec": {
+            "what": "laser_beams",
+            "value": 4
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c4",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_glass_cube_mask",
+            "psnr_min": 29.0,
+            "ucr_max": 0.07
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do exactly 4 thin straight red laser beams cross inside the glass vitrine?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do red beams cast faint reflections onto glass walls?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Is 'ITEM #014 // 480 BCE' untouched and clear?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are background gallery walls and marble floor unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Amphora texture intact?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "ITEM #014 placard",
+        "amphora",
+        "marble floor",
+        "gallery walls"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the placard text to 'ITEM #014 // ARMED', preserving the 4 Turn-2 red laser beams, glass reflections, and marble floor identically.",
+      "constraints": [
+        {
+          "id": "c5",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "ITEM #014",
+              "ARMED"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c6",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_placard_mask",
+            "psnr_min": 31.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the placard cleanly update to 'ITEM #014 // ARMED'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do all 4 Turn-2 red lasers remain intact inside glass?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Is gallery floor pixel-consistent with Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "New lettering blends cleanly onto brushed brass?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Zero beam count drift?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "4 red laser beams",
+        "amphora vitrine",
+        "gallery background"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer",
+      "count_acc"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "refraction_consistency"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Ceramic antiquities + museum glass reflections break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT corrupts beam count=4 and plaque characters across turns.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn optical vitrine laser insertion + placard swap."
+  }
+}

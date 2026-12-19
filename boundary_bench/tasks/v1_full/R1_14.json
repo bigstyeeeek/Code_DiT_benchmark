@@ -1,0 +1,114 @@
+{
+  "task_id": "R1_14",
+  "regime": "R1_pure_code",
+  "subtask": "R1a_stem_derivation",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Binary search tree AVL rotation rebalancing with balance-factor badges",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean dark-mode computer science diagram showing five integer nodes (30, 20, 10, 25, 40) connected by straight edges. When node '5' inserts under '10', a bright amber highlight marks the imbalance 'BF = +2' on root '30', executing an animated right rotation that restores 'BF = 0' cleanly beneath top title 'AVL RIGHT ROTATION'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "AVL RIGHT ROTATION",
+              "BF = +2",
+              "BF = 0"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "tree_nodes",
+            "value": 6
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do all six integer node circles maintain crisp readable digits during motion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'BF = +2' visibly trigger before rotating right to 'BF = 0'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do parent-child connector edges remain attached to node centers throughout rotation?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Does 'AVL RIGHT ROTATION' stay crisp at top?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is node spacing symmetric and overlap-free?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "graph_topology"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Symbolic tree pointer updates are elementary in programmatic SVG/canvas stacks.",
+    "why_pure_dit_fails": "Pure DiT loses edge connectivity and mutates node integers during tree rotation.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Discrete data-structure pointer animation with balance factors."
+  }
+}

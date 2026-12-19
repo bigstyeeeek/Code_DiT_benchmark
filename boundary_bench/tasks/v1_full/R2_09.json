@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_09",
+  "regime": "R2_pure_dit",
+  "subtask": "R2b_organic_fluid_nature",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Wild red fox springing into deep sunlit alpine powder snow",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Telephoto tracking shot across an untouched snow-covered alpine clearing at morning golden hour: a thick-coated wild red fox crouches briefly, springs cleanly forward in a graceful arc, and plunges nose-first into deep loose powder snow, kicking up glistening sunlit snow crystals while its bushy white-tipped tail flicks upward.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "natural quadruped crouch and leap biomechanics",
+              "dense windswept fur texture",
+              "airborne sunlit powder snow plume"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are the fox's proportions, bushy tail, and leaping posture biologically natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do individual fur hairs and ear tufts look sharp rather than plastic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does the snow burst upward as fine backlit powder particles upon impact?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are morning shadows across drifted snow soft and realistic blue-gold?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the tracking camera follow smoothly without abrupt background jumps?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "motion_smoothness"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_motion_quality"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Articulated mammal fur grooming + particle snow dynamics in Pure Code look synthetic.",
+    "why_pure_dit_fails": "Core natural fauna strength for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Organic mammal biomechanics + backlit snow powder burst."
+  }
+}

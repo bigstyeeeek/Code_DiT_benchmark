@@ -1,0 +1,125 @@
+{
+  "task_id": "R3b_05",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Isometric architectural blueprint rising into concrete pavilion ending on crest lock",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "The opening frame is locked exactly to the dark isometric blueprint schematic ('PHASE 01 // ARCHITECTURAL WIREFRAME'). Glowing cyan structural lines smoothly extrude upward into cast-in-place sunlit brutalist concrete, timber louvers, and indoor courtyard foliage before transitioning smoothly into the exact centered geometric emblem frame reading 'QUANTUM OPTICS LAB // 2026'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PHASE 01 // ARCHITECTURAL WIREFRAME",
+              "QUANTUM OPTICS LAB // 2026"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "start frame matches blueprint wireframe",
+              "photoreal concrete and sunlight intermediate build",
+              "end frame matches octagonal crest"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does frame 1 align cleanly with the blueprint schematic and 'PHASE 01 // ARCHITECTURAL WIREFRAME'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do concrete walls, timber louvers, and warm daylight materialize organically mid-clip?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does the final frame lock crisply onto the octagonal crest and 'QUANTUM OPTICS LAB // 2026'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is there a coherent visual flow connecting blueprint geometry to built structure?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Are final text characters ungarbled?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal concrete texture, natural courtyard plants, and sunlit transitions break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT drifts off exact blueprint line coordinates and warps endpoint branding.",
+    "expected_best_workflows": [
+      "H2",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Paired with R1_09 in CP_03: photoreal architectural build between locked start/end frames."
+  },
+  "asset_ids": [
+    "A_img_start_blueprint",
+    "A_img_end_logo_lock"
+  ]
+}

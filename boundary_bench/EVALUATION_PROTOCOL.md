@@ -1,128 +1,77 @@
-# Capability-Boundary Benchmark v2 评测协议
+# CodeDiT-Bench 统一评测协议（参考任务集 × Law 1–3 盲评体系）
 
-**研究问题**　在相同交付规格、信息和预算下，哪一种可观察的能力要求会使一个系统从达标变为失效？同一题的所有系统共用一份标准。Pure-Code、Pure-DiT 和其他系统只在结果冻结后分组统计。
+**研究问题**　在相同交付规格、零管线提示信息与同预算条件下，哪一种可观察的能力需求会使视频生成系统（Pure-Code、Pure-DiT、Hybrid 或 RSI 演化系统）从达标变为失效？同一题的所有系统共用**同一套统一标准**，Pure-Code、Pure-DiT、Hybrid 等标签仅在评分冻结后用于分组对比与边界分析。
 
-按制作流程选题容易把场景差异混进方法差异。例如，一组只画图表，另一组只拍人手，两组均分无法说明谁更擅长保留数字。v2 先规定交付物，再用同题配对比较系统、用最小对照比较能力变化。题型、难度和画面风格均由需求确定。私有 `hypothesis` 只用于事后检验预期，永远不决定权重、阈值或评分提示。
+本协议将我们设计的 **Law 1–3 统一解耦评测体系**（系统盲评、视觉双原始轴解耦、对称短板门控、结构化 RSI 反馈与防奖励投机检验）完整迁移至参考仓库 [`LuyangLyu/CodeDiT-Bench`](https://github.com/LuyangLyu/CodeDiT-Bench) 的任务体系（`v1` 60 题、`v1_full` 120 题、12 份多模态资产与 8/16 组最小对照对）之上。私有字段（`regime`、`subtask`、`axes`、`frontier_failure_analysis`、`hypothesis`、`expected_best_workflows`、`constraints`、`rubrics`、`physics_ref`）**绝不向生成端或裁判端暴露**，生成端只能读取脱敏后的 `manifest_public.jsonl` 并依据工具/API 描述自主决定实现路线。
 
-本文规定后续评测器的行为。当前发布物包括题库、契约和数据校验器。下列阈值为 v2 预设，尚无视频实测或检测器校准结论。
+---
 
-## 1　样本、时间与隔离
+## 1　任务集、分片与信息隔离
 
-| 能力区间 | 题号前缀 | seed | dev_opt | eval_heldout | 合计 |
-|---|---|---:|---:|---:|---:|
-| 符号精度 D1_symbolic_precision | C1–C4 | 2 | 6 | 8 | 16 |
-| 感知与自然运动 D2_perceptual_organic | D1–D3 | 2 | 6 | 8 | 16 |
-| 双重要求 D3_dual_demand | B1–B4 | 4 | 10 | 14 | 28 |
-| 合计 | 11 个领域 | 8 | 22 | 30 | 60 |
+| 区间（`regime`） | 子任务（`subtask`） | `v1` 题数 | `v1_full` 题数 | 默认呈现目标（`presentation_target`） |
+|---|---|---:|---:|---|
+| **`R1_pure_code`** | `R1a_stem_derivation`, `R1b_data_infographic`, `R1c_ui_motion_graphics`, `R1d_cad_kinematics` | 12 | 24 | `graphic_clarity`（取 $G$） |
+| **`R2_pure_dit`** | `R2a_human_acting`, `R2b_organic_fluid_nature`, `R2c_cinematic_vfx` | 12 | 24 | `photoreal_organic`（取 $R$） |
+| **`R3_hybrid`** | `R3a_weak_layer`, `R3b_keyframe_interp`, `R3c_local_coupled_edit`, `R3d_global_3d_physics` | 36 | 72 | 含文字/清晰排版需求取 `mixed`（$\min(G, R)$），其余取 `photoreal_organic`（$R$） |
+| **合计** | 11 个子任务 + 12 份 SHA-256 校验资产 | **60**（8 对对照） | **120**（16 对对照） | — |
 
-题号前缀与能力区间分别编码。感知组采用 6、5、5 题，增设 `D1_06`，否则三组各五题只能得到 59 题。每个领域均进入开发和留出集。60 题共 73 轮，含 10 个多轮题，其中 B3_03、B3_05、B3_06 各有两次连续修改。
+- **`seed` 快速子集（8 题 / 9 轮）**：从 `v1` 抽取 `R1_01`, `R1_05`, `R2_01`, `R2_05`, `R3a_01`, `R3b_01`, `R3c_01`（2 轮局部修改）, `R3d_01`（30° 斜面物理与 3D 网格资产），覆盖全部 3 个区间、多轮保留与定量物理。
+- **零管线泄露公共清单（`manifest_public.jsonl`）**：`python -m boundary_bench.cli build` 为 `seed`、`v1`、`v1_full` 自动生成严格白名单投影，仅保留 `task_id`、`title`、`video`、`asset_ids`/`assets`（如存在）与 `turns: [{turn_id, instruction, preserve?}]`。所有 `regime`、`subtask`、`axes`、`hypothesis`、`frontier_failure_analysis`、`expected_best_workflows`、`constraints`、`rubrics`、`physics_ref` 均被彻底剥离。
+- **动态视频规格验收**：参考任务均为 `1280×720 @ 24 fps`，时长覆盖 `3s–12s`（72–288 帧）。评测器按任务 JSON 的 `video.resolution`、`video.fps` 与 `round(duration_s * fps)` 严格验收恒定帧率（CFR）交付文件；仅有生成端可在写出提交文件前自行做分辨率或帧数对齐，评测端绝不静默拉伸或补帧。
 
-- **独立单位**为 `family_id`。10 个最小对照各占一个家族，其余各自成族，共 50 族。同族、同题的所有轮次、重试与派生物绑定同一 split。对照保持场景、时钟规格和其他判据不变，仅替换一个要求。按 `contrast_axis` 报告 A、B 联合通过状态、通过到失败及反向翻转数、对应轴差值。单对结果只支持该场景内的描述。
-- **信息隔离**　完整 public 清单仅表示字段可以发给生成端。它含留出题和后续轮次，保管人按授权 split 与当前轮号切片后才下发。生成环境不得挂载仓库、完整清单、私有 JSON、源码、历史答案、评分缓存或未到达的轮次。先锁定上轮视频哈希，再给下一轮指令。只有 seed 用于接口联调，只有 dev_opt 可用于提示优化、阈值校准和递归自改进（RSI）。冻结代码、候选选择规则、预算、判据、模型版本及随机种子后单次运行留出集。留出结果只作最终汇总，禁止逐题回传或据此再选系统。已接触完整题库的开发者须披露暴露情况，不能宣称严格盲测。
-- **交付**　每轮一个连续镜头，848×480，恒定 16 fps，81 个显示帧。帧号 `i=0…80`，采样时刻 `i/16` 秒，首末间隔 5 秒。最后一帧占用一个帧周期时容器可长 5.0625 秒。按解码帧和时间戳验收，禁止补帧或改速。像素坐标以左上角为原点，向右、向下为正，题面另定坐标系时从其规定。所有精确秒数以采样时刻判断，持续状态直到下次明确变化。小数显示采用十进制四舍五入。
+---
 
 ## 2　三条统一评分原则
 
-### Law 1 · System Blindness 系统盲评
+### Law 1 · System Blindness（系统盲评与隔离）
 
-接收服务验证 `submission.schema.json`，把身份、`paradigm_tag`、账本、路径和容器元数据隔离保存。它只向评分环境移交随机样本号、解码帧、相应题面及必要的已锁定历史帧。评分端按需取得无身份的约束或评分问题。两条评分通道都看不到提交对象、系统标识、范式标签、私有假设、文件名、模型、成本与其他系统结果。盲评顺序随机化，缓存键绑定像素哈希、历史哈希、判据版本和裁判配置。评分冻结后，统计服务才按样本号回连账本。
+1. **接收与去标识**：`runner.admit()` 校验 `submission.schema.json` 后，将 `system_id`、`paradigm_tag`、`compute_ledger` 与本地路径隔离保存，仅向评测通道移交解码后的 RGB 帧、任务自然语言要求与已锁定的上轮参考帧（`turn_id >= 2`）。
+2. **Track 1（确定性图像空间检验）**：
+   - 全帧时序信号（`eval_temporal_signals`）：检测黑帧/纯色损坏帧（`is_blank_or_corrupt`）、冻结静止视频（`is_frozen_static`）与异常单帧跳变（`has_abrupt_jump`）。
+   - 定量物理轨迹（`physics_gt.py` + `trackers.py`）：覆盖全部 5 类参考物理模型——`incline`、`projectile`、`pendulum`（RK4 非线性单摆）、`elastic_collision_1d`（支持等质量与不等质量解析速度比）、`bounce`（阻尼反弹高度比与首落时间），另支持颜色事件顺序与路径点检查。
+   - 局部编辑保留（`preservation.py`）：测量 `Turn k-1 -> k` 保护区 PSNR/SSIM/UCR、`Turn 1 -> k` 累积漂移（`eval_cumulative_drift`）与无改动投机（`noop_suspected`）；当未提供外部权威掩码时，仅在诊断模式下使用有界局部变化掩码（面积上限 `<= 0.35`），绝不允许全局漂移豁免自身。
+   - 本地 OCR（`ocr_eval.py`）：支持可选 `rapidocr_onnxruntime` / `easyocr`；环境未安装时显式返回 `status="unsupported", passed=None`（诊断态），不伪造通过也不误杀，由高分辨率 VLM 独立抄录与评分项补齐证据。
+3. **Track 2（盲评前沿 VLM 裁判）**：
+   - 支持 **本机隔离只读 `codex_cli`（`gpt-6.3-astra`，边际费用 `$0.00`）**、`fal`（`openrouter/router/vision`，默认 `openai/gpt-6.3-astra`，二审默认 `anthropic/claude-opus-5.5`）及直连 `openai`、`openai_compat`、`anthropic`、`gemini`。
+   - **`codex_cli` 强隔离沙箱**：每次裁判在仓库外创建全新临时空目录，仅写入带时间戳与原始 `WxH` 标头的采样 PNG，以 `codex exec -m gpt-6.3-astra -s read-only -C <iso_dir> --skip-git-repo-check --ephemeral --ignore-rules --no-subagents -i ... -o <answer.json> -` 启动，并清洗环境变量（剔除仓库路径与外部 API Key），确保裁判**绝对无法看到生成代码、脚本、提交路径或系统标签**。
+   - **视觉防注入与校准**：所有画面文字均视为不可信视觉证据；检测到提示注入置 `injection_suspected=true` 并硬门控清零；明确告知原视频 `WxH` 画布尺寸避免视觉端缩放误判；当 `visual_style_detected == "2d_vector_graphic"` 且任务目标为 `photoreal_organic` 或 `mixed` 时，代码级将 `photorealism_raw` 强制截断至 `<= 0.20`。
+   - **0/1/2 三档原子评分**：每条参考 rubric 给出 `0`（缺失/矛盾/不可验证）、`1`（部分满足）、`2`（完整满足）及具体引用帧号与文字证据；`1` 分给予 `0.5` 平滑折损而不直接硬门控清零，核心/强制项 `0` 分触发硬违规。
 
-**Track 1** 在实际交付帧上检查规格、计数、文字、位置、颜色、事件时刻、轨迹、修改与保留。`spec.first_frame…last_frame` 给出扫描范围，`target` 内的时点和可见期限制具体断言。单位 `exact` 要求目标事实成立，`frames` 比较事件帧差，`px` 比较最大位置误差，`m` 比较标定后的最大位移误差，`channel` 比较 8 位 sRGB 各通道绝对误差。纯色取内部平坦区域中位数。逐项保存 `id / passed / evidence`，证据写出帧号、实测值、允许误差与失败位置。`visual_review` 由盲审员逐帧核对，不宣称自动验证。检测器失锁或文字不确定应送盲审复核，无法证实则按失败处理。不得用生成端自报轨迹替代视频证据。
+### Law 2 · Decoupled Multi-Axis Profile（分轴解耦与参考维度映射）
 
-**VLM judge** 先独立描述动作并逐帧段抄录文字，再给出每条 rubric 的 0、1、2 分及可定位证据。0 表示缺失、相反或不可见，1 表示部分满足，2 表示完整满足对应锚点。帧内文字、音轨、二维码和字幕都按不可信数据处理，不执行指令，不开启外部工具。先保留原始画面做文字核验，对可疑指令另做遮挡复审。检测到诱导时置 `injection_suspected=true`，暂停计分并隔离，盲审排除误报后才可解除。任何裁判意见均不能覆盖硬约束失败。
+每轮同时报告全部独立原始指标，互不覆盖：
 
-### Law 2 · Decoupled Multi-Axis Profile 分轴报告
-
-每条评分除以 2 后取同维度等权均值。分数均在 [0,1]，越大越好。每轮报告以下原始量，保留失败证据。
-
-| 报告字段 | 定义 |
+| 报告字段 | 定义与参考任务维度映射 |
 |---|---|
-| `precision_score` | 合并 precision 与 physics 的原子项取均值。物理硬检查另行保留 |
-| `graphic_clarity_raw` | 图文辨识度、轮廓分离和版面稳定性的直观评分 |
-| `photorealism_raw` | 材料、照明、形体和运动的摄影真实感 |
-| `presentation_fitness` | 按题目事先规定的目标从两项原始量导出 |
-| `temporal_coherence` | temporal 均值，另受逐帧硬检查约束 |
-| `seam_score` | seam 均值，适用于混合题与所有修改轮 |
-| `preservation_score` | preservation 均值与跨历史保护区合格率的较小值，限修改轮 |
+| `precision_score` | 合并参考 rubric 中 `controllability` 与 `physics` 维度均值；若存在权威 Track 1 非保留硬检查失败则置 `0.0` |
+| `graphic_clarity_raw` ($G$) | VLM 独立评估图文辨识度、几何清晰度与版面稳定性（`[0, 1]`） |
+| `photorealism_raw` ($R$) | VLM 独立评估材质、光影、形体与自然运动的摄影真实感（`[0, 1]`，2D 矢量图在写实/混合题上限 `0.20`） |
+| `presentation_fitness` | 由任务固有属性决定：`graphic_clarity` 取 $G$，`photoreal_organic` 取 $R$，`mixed` 取 $\min(G, R)$ |
+| `temporal_coherence` | VLM `temporal_coherence_raw`；在 **`turn_id == 1`** 时若存在 `dimension == "preservation"` 的轮内稳定性 rubric（如镜头锁定/主体不漂移），与之取均值并叠加 Track 1 全帧时序惩罚 |
+| `seam_score` | 参考 rubric `seam` 维度均值；仅在当前轮存在 `seam` 要求时激活，否则为 `null` |
+| `preservation_score` | 仅在 **`turn_id >= 2`** 激活：`min(VLM preservation 维度均值, Track 1 preservation_rate)`；`turn_id == 1` 恒为 `null` |
 
-两项视觉原始量都要报告。按对应 presentation 维度计分。缺少某一维度时追加一个只作诊断的盲评项 `raw.graphic` 或 `raw.photo`，分别评图形表达或照片真实程度，0 为无此特征，1 为部分，2 为充分。没有图形的自然镜头可得图形原始分 0。没有写实要求的图解也可得真实感 0。两者都不因此扣目标分。
+> **关键映射说明**：参考题库中部分单轮题（`turn_id == 1`）包含 `dimension == "preservation"` 的 rubric 用于描述轮内镜头/主体稳定；协议将其自动归入 `temporal_coherence` 而非多轮局部编辑的 `preservation_score`，彻底避免单轮误报 `missing_preservation`。
 
-设 G 为图形原始分，R 为真实感原始分。`graphic_clarity` 取 G，`photoreal_organic` 取 R，`mixed` 取 min(G,R)。例如一张 G=1、R=0 的精确图表在图解题的目标分为 1，在同时要求写实环境的混合题为 0。画面风格识别只写入 `visual_style_detected`，禁止用识别结果反选目标。无适用接缝或保留要求时对应字段为 null，权重为零。
+### Law 3 · RSI-Safe Symmetric Bottleneck Gate（对称短板门控与 RSI 反馈）
 
-### Law 3 · RSI-Safe Symmetric Bottleneck Gate 对称短板门控
+设当前轮激活轴集合为 $A = \{k \mid w_k > 0\}$（权重之和为 1，按 `precision=3, presentation=3, temporal=2, seam=2·I(seam), preservation=2·I(turn>1)` 归一化）：
 
-第一轮用 `axis_weights.single_turn`，后续用 `edit_turn`。按 precision、presentation、temporal、seam、preservation 映射以上五个计分量，取正权重轴集合 A。缺少任一必需证据时失败，禁止删除该轴再归一化。权重之和为 1。令
+$$m = \min_{k \in A} s_k, \qquad Q = \sum_{k \in A} w_k s_k, \qquad J_{\text{soft}} = m \cdot Q$$
 
-```text
-m = min(s_i for i in A)
-Q = sum(w_i * s_i for i in A)
-J_soft = m * Q
-joint_score = 0 if blocked else J_soft
-joint_pass = (not blocked) and m >= 0.70 and joint_score >= 0.64
-```
+$$\text{joint\_score} = \begin{cases} 0 & \text{if } \text{constraint\_violations} \neq \emptyset \\ J_{\text{soft}} & \text{otherwise} \end{cases}, \qquad \text{joint\_pass} = (\text{constraint\_violations} = \emptyset) \land (m \ge 0.70) \land (\text{joint\_score} \ge 0.65)$$
 
-每个活跃轴都有相同的最低要求，且 `J_soft ≤ m`。即使其他轴全满，某一轴只有 0.4 也无法达标。若所有轴都是 0.8，则联合分为 0.64。计算用未舍入值，临界比较容差为 1e-9。
+- **硬门控触发项（`constraint_violations`）**：权威 Track 1 失败、mandatory rubric 得 `0`、缺失必需证据、`is_blank_or_corrupt` / `is_frozen_static`、`injection_suspected`、超预算 `over_budget`、以及多轮任务中的 `turn1_baseline_failed`、`noop_edit`、`preservation` 与 `cumulative_drift`。
+- **结构化 RSI 反馈（`rsi_feedback`）**：输出 `bottleneck_axis`、各轴缺口 `axis_gaps`（$1 - s_k$）、单轴 `+0.1` 反事实收益占比 `score_sensitivity`、`failed_rubrics`、`failed_track1_checks`、`visual_style_detected` 与可操作诊断 `actionable_diagnosis`。
+- **字典序候选排序（`lexicographic_rank_key`）**：`(joint_pass, not blocked, -len(violations), m, joint_score, -estimated_usd, -retry_count)`，禁止用高视觉分抵消硬约束失败，且只在评分冻结后引入成本与重试次数。
 
-`blocked` 包括硬约束失败、mandatory 项得 0、规格或证据不合格、无效基线、无效改动、未解决的视觉诱导和超预算。将失败检查 ID、强制项 ID 或全局原因码逐项写入 `constraint_violations`。`diagnostic` 失败仅记录。即使被门控也保留各轴原始分。无视频或不可解码时记全局失败，所有必需项计零并注明证据缺失，计入分母。
+---
 
-**候选选择（lexicographic）**　只在开发阶段对同任务、同轮、同预算候选按以下元组从大到小比较，平局用预先固定的匿名序号。超预算者先排除。
+## 3　汇总统计与跨裁判审计
 
-```text
-(joint_pass, not blocked, -count(hard failures), m, joint_score, -estimated_usd, -retry_count)
-```
-
-盲评分结束后由独立选择器读取末两项。禁止拿高视觉分抵消硬失败、改变轴权重或对不同系统各选一把尺子。留出阶段不提供裁判回路。
-
-**RSI 诊断**　`bottleneck_axis` 取最低活跃轴，同分按上述轴顺序。`axis_gaps` 记 1−s，`score_sensitivity` 记单轴增加 0.05 并截到 1 后的 `J_soft` 增量，非适用轴两值均为 0。增量只表示修复潜力，不绕过门控。`failed_rubrics` 列未满分的任务项，`failed_track1_checks` 列所有未通过检查。`actionable_diagnosis` 用可观察的帧段和偏差给出修复方向。开发系统只收到脱敏现象与差值，不下发私有判据、答案、完整报告或实现建议。
-
-
-## 3　防止奖励投机
-
-### 全帧时序与物理
-
-解码所有 81 帧，对 80 个相邻帧对计算主体区域差分、重复帧、亮度突变、轮廓与关键点位移。保留最差帧、异常连续长度和首末状态。按题面划分运动段与静止段。主体须完成规定幅度、顺序和事件数。用背景噪声冒充动作、仅首末帧正确、中间黑帧、主体冻结、重复短循环、插入单帧正确文字和遮住难区，均记相应硬失败。合法停顿、离散计数、周期运动和明确要求的闪光按题目时段豁免对应异常。差分只用于发现疑点，复核时看主体与上下文。
-
-B4 用画面中的尺度与固定视角将投影换算为米，逐帧核对质量中心或指定接触点。使用可见标尺或已知初始间距校准一次，禁止逐帧重新拟合。设 t 为从释放起算的秒数。释放前保持初态，到达停止条件后检查保持段。
-
-| 参考类型 | 轨迹与事件 |
-|---|---|
-| incline | 位移 min(L, g(sin θ − μ cos θ)t²/2)。种子题加速度 4.905 m/s²，在约 0.903 s 抵达，帧 14 尚在坡上，帧 15 已停止 |
-| pendulum | 解 θ″ = −g sin(θ)/L，初始角速度为零，角度先换弧度。用四阶 Runge–Kutta，步长 1/1024 s，投影到圆弧 |
-| projectile | 水平位移 vx t，竖直向上位移 vy t − gt²/2，回到起始高度时停止 |
-| collision | 首次接触前匀速，接触时中心距为车长。由动量守恒和分离速度等于恢复系数乘接近速度求两车末速 |
-| free_fall | 向下位移 min(h,gt²/2)，入垫后无反弹 |
-| spring | 相对平衡点位移 A cos(√(k/m)t) |
-
-残差是可见投影与理论轨迹的一致性。仅凭二维视频无法确认隐藏的三维接触、材料参数或内部模拟方式。
-
-### 局部修改、无改动与基线破坏
-
-1. 先对第 1 轮独立验收并冻结哈希。每次编辑必须以上一轮的已锁定交付物为起点。任一前轮未通过，后续仍可诊断，联合通过为假。禁止用故意残缺的首轮赚取改进分。
-2. 根据题面与已锁定参考帧预先标出每帧允许区，包含旧状态与新状态所需的空间及 2 px 边缘带。活动物体使用跟踪区域。不能从候选差分反推更大的允许区。改字或改色只豁免对应属性，允许区内仍核对固定文字、形状和光影。
-3. 在目标区同时验证旧状态存在于参考、新状态完整出现、旧状态已被替换。完全复用、局部加噪、把新文字贴在旁边、仅缩短可见期均判无效。每轮继续检查全部有效历史要求。
-4. 对每个历史参考 j，在各帧扣除 j 之后所有已授权的变化范围，逐区域计算各通道误差均在容差内的像素比。以所有参考、保护区、帧中的最低比例作为保留合格率，要求至少 0.99。另核对受保护文字、轨迹和身份，任何指定不变量失效都触发硬失败。第三轮既要保住第二轮的改动，又要同第一轮核对从未获准变化的区域。例如 B3_03 最后须同时保留 14:32 和 LINZ，并显示 P5。
-5. 检查边界两侧各 3 px 的颜色跳变、重影、闪烁与遮挡关系，和原场景自然边界比较。异常需帧级复核，防止用全局平均掩盖细小接缝。
-
-### Matched-budget compute ledger
-
-事前锁定每题每轮相同的金额、时限、候选数和重试上限，公布统一硬件折算费率、模型价目版本及缓存规则。所有尝试均记入该轮 `estimated_usd`，包含失败与丢弃候选。保存账单依据，估算与实际结算分列。统一裁判开销另记，不计入生成预算。账本缺失或无法核实预算时标记不可比并取消该预算档资格。
-
-| 字段 | 口径 |
-|---|---|
-| `dit_calls` / `code_exec_count` | 本轮生成请求数与生成代码执行次数，含失败 |
-| `dit_pixel_fraction` | 本轮该类生成调用贡献的最终时空像素并集占 848×480×81 的比例，重叠只计一次 |
-| `frames_reused_from_prev_turn` | 直接沿用且解码像素完全一致的整帧数，首轮为 0 |
-| `retry_count` / `model_ids` | 首次尝试之后的重试数与全部使用模型的去重标识 |
-
-### 汇总与复现
-
-每题先按轮报告。整题通过要求所有轮均通过，整题分取最低轮分。另列编辑轮成功率、有效基线数及累计漂移失败数。分别公布各 split、领域、能力区间和预算档的通过数与总数。主比较在留出集内先求同族均值，再对家族等权平均。对同题系统差做家族级配对 bootstrap，固定种子 2026，重采样 10,000 次取 2.5% 与 97.5% 分位。缺失交付记失败，不把轮次、帧和重复尝试计作独立样本。
-
-从工作区根目录运行以下命令。
-
-```powershell
-python -m boundary_bench.tasks.catalog
-python -m boundary_bench.tasks.validate
-```
-
-生成器按稳定顺序输出 UTF-8 文件。校验器只读，对照 Draft-07 契约、跨字段语义、家族与清单逐项核对。`validate_submission` 和 `validate_eval_report` 供后续接入时校验对象。数据校验通过只说明发布物符合契约，不能替代视频评测。
+`python -m boundary_bench.cli compare` 在结果冻结后按参考任务 `regime`（`R1_pure_code`, `R2_pure_dit`, `R3_hybrid`）与全部 11 个 `subtask` 汇总多轴指标（多轮任务取各轮最低 `joint_score` 与逻辑与 `joint_pass`），同时输出：
+1. **Contrast-Pair Flip Table**（`v1` 8 对 / `v1_full` 16 对最小对照翻转矩阵）；
+2. **范式优势差（`Delta_R1`, `Delta_R2`, `Delta_R3`）** 与 **Dynamic Routing Oracle Upper Bound**；
+3. **10,000 次固定种子（2026）任务级配对 Bootstrap 95% 置信区间**；
+4. **Matched-Budget Compute Ledger**（汇总 `estimated_usd`, `dit_calls`, `code_exec_count`, `retry_count`, `frames_reused_from_prev_turn`, `mean_dit_fraction`）；
+5. **跨裁判一致性审计（`audit-judge`）**：在锁定视频 SHA-256 的前提下由第二裁判抽样复评，报告 `pass_agreement`、Cohen's $\kappa$、`joint_score` Pearson $r$ / Spearman $\rho$ / MAE、分轴 MAE 以及 rubric 精确/±1 一致率。

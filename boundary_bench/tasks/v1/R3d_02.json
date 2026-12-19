@@ -1,0 +1,145 @@
+{
+  "task_id": "R3d_02",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Photoreal courtyard 45-degree projectile with moving sunlight shadow",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed side view of a sunlit cobblestone courtyard with a 1-meter vertical wooden calibration pole in the foreground. A bright red leather ball is launched from the left at ground level at 45 degrees and 6.0 m/s, tracing a symmetric gravity parabola (apex 0.917 m, range 3.670 m) while casting a sharp moving shadow across the cobblestones below.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "trajectory",
+          "spec": {
+            "model": "projectile",
+            "v0": 6.0,
+            "angle_deg": 45,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rmse_norm": 0.08
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "apex_height_m",
+            "value": 0.917
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        },
+        {
+          "id": "c3",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "range_m",
+            "value": 3.67
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red ball trace a clean symmetric parabola peaking near ~0.92 m and landing near ~3.67 m?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the ball decelerate rising to apex and accelerate falling toward the ground?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does a realistic ground shadow track directly beneath the airborne ball on cobblestones?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Do cobblestone textures, leather stitching, and sunlit grass look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the 1-meter calibration pole stay rigid and unwarped?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "trajectory_rmse",
+      "quantity_rel_error"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code lacks photoreal weathered cobblestones, foliage, and natural atmospheric sunlight.",
+    "why_pure_dit_fails": "Pure DiT hallucinates non-parabolic arcs that violate v0=6.0 m/s and 45-deg gravity.",
+    "expected_best_workflows": [
+      "H5",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5",
+      "H4"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Couples quantitative projectile kinematics with ground shadow realism."
+  },
+  "asset_ids": [
+    "A_img_courtyard_scale"
+  ],
+  "physics_ref": {
+    "model": "projectile",
+    "params": {
+      "v0": 6.0,
+      "angle_deg": 45,
+      "g": 9.81,
+      "h0": 0.0
+    }
+  }
+}

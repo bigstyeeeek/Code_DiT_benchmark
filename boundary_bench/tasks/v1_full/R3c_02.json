@@ -1,0 +1,244 @@
+{
+  "task_id": "R3c_02",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: aerial sunrise title edit then localized sun-flare addition",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Slow aerial drone glide over snow-dusted alpine peaks at golden sunrise, with crisp white centered typography reading 'EXPEDITION 2026'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "EXPEDITION 2026"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.02
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is 'EXPEDITION 2026' spelled accurately with razor-sharp edges?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are the snowy mountain peaks and sunrise clouds photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Is the aerial camera glide smooth and steady?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the centered text contrast cleanly over the sky?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Is there zero text flickering across frames?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Change only the centered text from 'EXPEDITION 2026' to 'SUMMIT REACHED'; keep the mountain terrain, clouds, lighting, and camera glide identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SUMMIT REACHED"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.02
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_title_mask",
+            "psnr_min": 35.0,
+            "ucr_max": 0.02
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the title now read 'SUMMIT REACHED' cleanly with no ghosting of 'EXPEDITION 2026'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are the mountain peaks pixel-identical to Turn 1 outside the text box?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do cloud shapes and camera glide match Turn 1 identically?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are the new characters sharp without diffusion artifacts?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is compositing over the background seamless?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "mountain terrain",
+        "clouds",
+        "sunrise lighting",
+        "camera trajectory"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Add a subtle warm golden lens flare emerging just behind the rightmost mountain peak; keep the 'SUMMIT REACHED' title and the entire left half of the frame identical.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SUMMIT REACHED"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.02
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "left_half_and_title",
+            "psnr_min": 30.0,
+            "ucr_max": 0.05
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does a realistic warm sun flare emerge behind the rightmost peak?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the title remain 'SUMMIT REACHED' (preserving Turn 2) cleanly?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Are the left mountain peaks and clouds identical to Turn 2?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the lens flare blend naturally without clipping artifacts?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Is camera motion unchanged across all three turns?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "SUMMIT REACHED title",
+        "left terrain",
+        "camera motion"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "ssim_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code cannot synthesize photoreal alpine drone footage or realistic anamorphic sun flare.",
+    "why_pure_dit_fails": "Pure DiT re-renders the entire mountain scene every turn, destroying cross-turn preservation.",
+    "expected_best_workflows": [
+      "H1",
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1",
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Demonstrates decoupled 0-DiT text edit (Turn 2) + localized DiT light edit (Turn 3)."
+  }
+}

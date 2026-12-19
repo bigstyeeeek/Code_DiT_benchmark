@@ -1,0 +1,122 @@
+{
+  "task_id": "R3a_03",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Photoreal robotic gripper pick-and-place with live synced torque waveform",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Inside a realistic robotics laboratory, a brushed-aluminum robotic arm smoothly descends, grips a glass reagent vial, and lifts it onto a rack. In the bottom-left corner, a sharp translucent scientific plot renders a live 3-channel joint-torque waveform peaking sharply at the grip moment with the exact callout 'PEAK TORQUE: 14.8 N*m'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PEAK TORQUE: 14.8 N*m"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "robotic arm grips glass vial cleanly",
+              "3-channel live curve animates left-to-right",
+              "torque spike aligns with grasp moment"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are the aluminum robotic arm, glass vial, and lab bench photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the gripper cleanly grasp and lift the glass vial without interpenetrating?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the 3-channel torque plot animate smoothly synchronized with the grasp event?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is the callout 'PEAK TORQUE: 14.8 N*m' sharp and accurately spelled?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are plot axes and gridlines clean without background bleed-through?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "event_sync"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal glass refraction and brushed metal lab lighting.",
+    "why_pure_dit_fails": "Pure DiT cannot draw a multi-channel synchronized waveform with exact '14.8 N*m' typography.",
+    "expected_best_workflows": [
+      "H1",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Synchronized physical event + live telemetry chart needs Code+DiT."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "task_id": "R3c_15",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: change cocktail dry-ice smoke color around crisp etched glass coaster 'BAR 19'",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed moody bar counter shot: a bartender's gloved hand pours clear chilled liquid into a crystal coupe glass overflowing with billowing white dry-ice vapor onto dark slate bearing a crisp white engraved slate label reading 'BAR 19 // 2026'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "BAR 19",
+              "2026"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the slate coaster engraving read 'BAR 19' and '2026' crisply?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are gloved hand pouring motion, crystal glass highlights, and white dry-ice smoke photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does heavy white vapor spill softly over the glass rim?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Slate stone grain is steady?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Camera stationary?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Shift only the overflowing dry-ice vapor color to glowing deep violet mist while keeping the bartender's hand motion, crystal glass reflections, bar counter, and crisp engraved label 'BAR 19 // 2026' completely untouched.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "BAR 19",
+              "2026"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_vapor_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the spilling dry-ice vapor glow rich deep violet cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'BAR 19' / '2026' remain crisp white and legible?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do bartender hand and crystal glass silhouette stay unchanged from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does violet glow harmonize naturally onto adjacent dark slate?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Background bar bottles unshifted?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "bartender hand",
+        "BAR 19 engraving",
+        "bar counter background"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Hand + crystal refraction + overflowing dry-ice fog break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT stains nearby engraved lettering violet and shifts human hand.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Human hand + vapor dye locality + slate inscription lock."
+  }
+}

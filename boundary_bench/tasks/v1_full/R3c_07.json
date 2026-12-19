@@ -1,0 +1,243 @@
+{
+  "task_id": "R3c_07",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: glowing sparks near engraved anvil blade then crisp rune swap",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed close-up in a shadowed blacksmith forge: a thick dark-steel blade rests on a scarred anvil with crisp glowing white-gold etched lettering reading 'FORGE-77' along its flat side while dim hearth coals glow warmly in the background.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "FORGE-77"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the blade engraving clearly read 'FORGE-77' without distortion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are dark anvil texture and dim background hearth coals photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Is lighting warm and coherent across the steel bevels?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are blade silhouette and lettering completely steady?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is camera position locked?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Add showers of bright orange hammer sparks bouncing off the right edge of the blade beside the engraving, illuminating nearby steel surfaces with flickering orange sparks while keeping the etched text 'FORGE-77', the left blade edge, and anvil base identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "FORGE-77"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_sparks_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do glowing orange sparks realistically fly and bounce across the anvil right edge?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'FORGE-77' stay completely crisp and legible despite nearby sparks?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do orange reflections from sparks realistically kiss adjacent steel bevels?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Is the far-left background forge unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Do sparks follow natural gravity arcs?",
+          "dimension": "physics"
+        }
+      ],
+      "preserve": [
+        "FORGE-77 engraving",
+        "left steel bevel",
+        "background hearth"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the etched steel text from 'FORGE-77' to 'TEMPER-92', keeping the exact Turn-2 spark trajectories, anvil surface, and lighting identical.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "TEMPER-92"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_engraving_mask",
+            "psnr_min": 31.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the blade engraving now read 'TEMPER-92' cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do the Turn-2 sparks continue along identical trajectories?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Are anvil scratches and hearth background preserved from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does 'TEMPER-92' match the metallic etching depth and glow style?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Zero pixel flicker on the updated label?",
+          "dimension": "controllability"
+        }
+      ],
+      "preserve": [
+        "Turn-2 sparks",
+        "anvil texture",
+        "hearth lighting"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal forge sparks and scarred cast-iron grain.",
+    "why_pure_dit_fails": "Pure DiT smears 'FORGE-77' under spark glow in Turn 2 and fails zero-drift swap in Turn 3.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn forge sparks + cumulative engraving preservation."
+  }
+}

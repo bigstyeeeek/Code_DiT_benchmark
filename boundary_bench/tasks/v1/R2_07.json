@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_07",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Ceramicist centering spinning wet porcelain clay with focused hands",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Intimate workshop close-up under warm north-facing window light: a ceramicist in a linen apron shapes a tall slender porcelain vase on a spinning potter's wheel. Show glossy wet clay slip gleaming under fingers, subtle palm and thumb counter-pressure lifting the rim smoothly upward, fine clay droplets on forearms, and calm focused breathing.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "anatomically coherent hands pressing clay",
+              "smooth symmetric upward clay wall formation",
+              "realistic wet slip sheen and cloth texture"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do both hands maintain realistic five-finger anatomy wrapped around the spinning clay?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the porcelain rim glide smoothly upward without wobbling or melting artifacts?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are wet slip highlights and moisture droplets on skin photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do linen apron folds and ceramicist posture stay coherent over 8 seconds?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Is window lighting soft and natural across skin and clay?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Deformable wet visco-plastic clay + multi-finger skin contact is vastly complex to code procedurally.",
+    "why_pure_dit_fails": "Strength area of frontier Pure DiT: tactile organic hand-clay dynamics.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Organic deformable clay under multi-finger human contact breaks Pure Code."
+  }
+}

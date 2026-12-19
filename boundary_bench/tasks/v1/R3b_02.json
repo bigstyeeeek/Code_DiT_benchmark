@@ -1,0 +1,122 @@
+{
+  "task_id": "R3b_02",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "material_refraction",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Engraved equilateral ice prism melting into circular pool",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed three-quarter studio shot on dark slate. At t=0, a crystal-clear ice prism shaped as a crisp equilateral triangle bears the clean top face marking 'H2O'. Under warm sunlight, the ice organically softens, beads with meltwater, and collapses into a glistening circular puddle whose outer rim cleanly aligns with a faint white engraved circle marked 'r = 0.5' on the slate at the end.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "H2O",
+              "r = 0.5"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "equilateral triangular prism at start",
+              "realistic phase change melting",
+              "puddle fills engraved circle at end"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the opening object a sharp equilateral triangular ice prism with legible 'H2O'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the ice melt gradually via realistic wetting, slumping, and water beading?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the final meltwater puddle conform closely to the circular 'r = 0.5' boundary?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are ice refraction, wet specular highlights, and slate textures photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is the text 'r = 0.5' preserved legibly on the slate throughout the melt?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_fidelity",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal phase-change ice melting and optical caustics require expensive fluid solvers.",
+    "why_pure_dit_fails": "Pure DiT fails crisp 'H2O' / 'r = 0.5' geometry locking at start and end states.",
+    "expected_best_workflows": [
+      "H2",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Locked geometric endpoints + complex thermodynamic melting transition."
+  }
+}

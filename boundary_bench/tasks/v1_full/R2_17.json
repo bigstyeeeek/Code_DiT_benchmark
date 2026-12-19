@@ -1,0 +1,100 @@
+{
+  "task_id": "R2_17",
+  "regime": "R2_pure_dit",
+  "subtask": "R2b_organic_fluid_nature",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Humpback whale breaching cleanly through glassy morning fjord water",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Wide coastal film shot across an emerald mist-shrouded fjord at dawn: a massive barnacle-crusted humpback whale rockets vertically out of dark mirror-calm water, twisting its white-edged pectoral fins mid-air before crashing back in an explosive glistening curtain of white spray and concentric ripples.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "massive barnacled whale skin texture",
+              "coherent mid-air twist and heavy splash impact",
+              "mountain fjord reflection and mist"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the whale's proportions, baleen pleats, and pectoral fins look biologically convincing?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does water peel off skin in realistic sheets and glistening droplets during breach?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are explosive splash curtains and expanding circular surface waves natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are morning fjord pines and mist reflections coherent?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Motion feels massive and heavy rather than weightless?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Organic barnacle skin + massive water sheet peeling + fjord mist strain Pure Code.",
+    "why_pure_dit_fails": "Photoreal wildlife + fluid splash strength for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Large-scale marine wildlife breach dynamics."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "task_id": "R3a_13",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "camera_trajectory"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Glacier crevasse aerial drone survey with synchronized altimeter HUD reticle",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Photorealistic aerial camera sweeping over deep azure ice crevasses and sunlit glacier seracs, overlaid with the crisp green aerospace reticle showing sharp telemetry 'ALT 142.8 m', 'SPD 12.4 m/s', 'TEMP 93.5 C', and centered pitch ladder lines remaining strictly screen-locked against intense white snow glare.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "ALT 142.8 m",
+              "SPD 12.4 m/s",
+              "TEMP 93.5 C"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "crisp translucent blue glacier ice walls",
+              "green reticle matches reference layout",
+              "HUD legible even over bright snowfields"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do glacier crevasses, sunlit snow textures, and deep blue ice shadows look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do 'ALT 142.8 m', 'SPD 12.4 m/s', and 'TEMP 93.5 C' read sharply over white snow?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do center crosshairs and pitch ladder lines stay straight and screen-locked?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does HUD contrast hold cleanly without disappearing against glare?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Camera glide over terrain is smooth?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Detailed glacial ice fracture + atmospheric depth are heavy in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT washes out bright green reticle digits against glaring white snow.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Bright-snow contrast test for layered vector reticle over photoreal ice."
+  },
+  "asset_ids": [
+    "A_svg_hud_reticle"
+  ]
+}

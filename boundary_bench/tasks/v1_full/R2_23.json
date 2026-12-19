@@ -1,0 +1,99 @@
+{
+  "task_id": "R2_23",
+  "regime": "R2_pure_dit",
+  "subtask": "R2c_cinematic_vfx",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Steam locomotive charging across snowy stone viaduct under dawn frost glow",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Sweeping low-angle telephoto film shot beside an icy alpine stone arch bridge at frosty rose dawn: a weathered black iron steam locomotive thunders across the viaduct, blasting dense billowing white steam plumes backlit pink by sunrise while golden sparks scatter cleanly beneath piston rods.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "weathered iron locomotive and rhythmic drive pistons",
+              "dense sunrise-tinted billowing steam plumes",
+              "snow-covered alpine stone arches"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do heavy black iron carriages and coupled drive wheels look weathered and solid?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do dense smoke and steam clouds billow backward organically tinted rose-gold by dawn?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are frost crystals on spruce trees and stone archways photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do headlight glare and piston exhaust haze harmonize cleanly?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Viaduct stone arches remain rock-steady?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Period steam engine weathering + giant volumetric sunrise smoke clouds overwhelm Pure Code.",
+    "why_pure_dit_fails": "Cinematic filmic scale for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Epic volumetric dawn steam + iron locomotive."
+  }
+}

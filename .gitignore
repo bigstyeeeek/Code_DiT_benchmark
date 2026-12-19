@@ -27,3 +27,7 @@ traces/
 *.png
 *.jpg
 *.webp
+
+# Keep reference benchmark image assets tracked; keep locally archived v2 tasks local-only
+!boundary_bench/assets/**/*.png
+boundary_bench/tasks/local_v2/

@@ -1,0 +1,176 @@
+{
+  "task_id": "R3c_17",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: snowfall insertion outside cabin window while crisp thermometer stays locked",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed cozy wooden window view at blue twilight: pine trees stand motionless outside clear glass while a crisp brass indoor thermometer mounted on the right wooden frame displays 'INDOOR 21.5 C'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "INDOOR 21.5 C"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is 'INDOOR 21.5 C' on the brass frame instrument sharp and clear?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are pine branches, glass bevels, and oak wood grain photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does indoor warm light contrast naturally with blue window exterior?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Window muntins straight?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Add gentle swirling snowflakes falling outside the window panes behind the glass while dusting pine boughs, keeping the indoor wooden sash, warm interior glow, and crisp thermometer reading 'INDOOR 21.5 C' completely untouched.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "INDOOR 21.5 C"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_window_panes_mask",
+            "psnr_min": 30.0,
+            "ucr_max": 0.05
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do snowflakes fall strictly BEHIND the window glass rather than inside the room?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'INDOOR 21.5 C' remain untouched and sharp?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do indoor wooden frame textures match Turn 1 pixel-faithfully?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are swirling snowflake motion trails natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Glass reflection depth looks convincing?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "wooden window frame",
+        "INDOOR 21.5 C thermometer",
+        "warm interior lighting"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Layered snowfall occlusion behind reflective wooden window glass challenges Pure Code.",
+    "why_pure_dit_fails": "Pure DiT leaks snow inside room and drifts the indoor brass thermometer.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Depth-ordered exterior snowfall occlusion + indoor UI preservation."
+  }
+}

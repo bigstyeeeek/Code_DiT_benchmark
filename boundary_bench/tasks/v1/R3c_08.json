@@ -1,0 +1,241 @@
+{
+  "task_id": "R3c_08",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: flask titration dye shift behind crisp label then pH text update",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed laboratory bench shot: clear glass Erlenmeyer flask containing gently swirling clear liquid beneath a burette drip, bearing a crisp front white paper label reading 'HCl 0.10 M' in front of blurred porcelain lab tiles.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HCl 0.10 M"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the label 'HCl 0.10 M' curved subtly and crisply legible on the glass flask?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are glass refraction, swirling meniscus, and burette drips photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are background porcelain bench tiles realistic and clean?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the glass silhouette remain sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is the camera stationary?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "As droplets land, turn only the swirling liquid inside the flask into vibrant translucent magenta-pink phenolphthalein solution while keeping the crisp white front label 'HCl 0.10 M', burette glass, and porcelain lab bench identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "HCl 0.10 M"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_flask_fluid_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the internal solution turn translucent magenta-pink cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'HCl 0.10 M' remain crisp and unaltered despite color change behind it?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does magenta tint realistically refract through curved glass walls?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Do burette clamp and porcelain tiles remain untouched?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Is fluid swirl natural?",
+          "dimension": "realism"
+        }
+      ],
+      "preserve": [
+        "HCl 0.10 M label",
+        "burette clamp",
+        "lab tiles"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the label text on the flask from 'HCl 0.10 M' to 'pH = 8.20', preserving the magenta swirling liquid, refraction, and lab bench identically.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "pH = 8.20"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_label_mask",
+            "psnr_min": 31.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the flask label read 'pH = 8.20' clearly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the liquid inside stay magenta-pink (preserving Turn 2)?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do burette droplets and background tiles match Turn 1 without cumulative drift?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the paper label integrate naturally with flask curvature?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Is text free of flicker?",
+          "dimension": "controllability"
+        }
+      ],
+      "preserve": [
+        "magenta liquid",
+        "glass meniscus",
+        "porcelain tiles"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "refraction_consistency"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Swirling meniscus + caustic tint refraction behind curved glass break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT stains the paper label pink in Turn 2 and mutates glass geometry in Turn 3.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn fluid dye titration + preserved glass refraction + cumulative Turn-3 text edit."
+  }
+}

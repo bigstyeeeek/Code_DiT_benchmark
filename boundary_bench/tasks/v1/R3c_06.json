@@ -1,0 +1,195 @@
+{
+  "task_id": "R3c_06",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "ref_image"
+  },
+  "title": "Two-turn: precision rotary dial needle advance + numeric kPa window update",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed front close-up of the brushed-steel pressure gauge from the reference dial bolted inside a sunlit turbine room, needle vibrating slightly around '180' with the green digital display reading crisp '24.50 kPa' and background copper manifolds softly glistening.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "24.50 kPa"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "red needle centered near 180 tick",
+              "dial ticks 30, 90, 150, 210, 270 legible",
+              "copper room lighting realistic"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the dial match the graduated tick marks (30..270) and red needle near 180?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Is the digital readout '24.50 kPa' razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are brushed-metal bevels and background copper pipes photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does glass cover show subtle natural glare without obscuring numbers?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Is the camera rock-steady?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Rotate only the red pointer needle smoothly forward to the '240' tick and update the digital display to '48.00 kPa'; keep every tick mark, metallic bezel, reflection, and background copper manifold completely identical.",
+      "constraints": [
+        {
+          "id": "c3",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "48.00 kPa"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c4",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_dial_interior_mask",
+            "psnr_min": 31.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red needle advance accurately to the 240 tick region?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the digital display update crisply to '48.00 kPa'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do numeric dial labels (30, 90, 150, 210, 270) stay completely legible and unwarped?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Do metallic casing and background copper manifolds match Turn 1 with zero drift?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Does the rotated needle cast realistic interior shadow beneath glass?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "dial tick labels",
+        "brushed-metal bezel",
+        "background copper manifolds"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal turbine room reflections and scratched metal grain.",
+    "why_pure_dit_fails": "Pure DiT warps radial dial numbers when rotating the needle and drifts copper background pixels.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Paired geometric dial calibration + Turn-2 needle/LCD precision edit."
+  },
+  "asset_ids": [
+    "A_img_graduated_dial"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "task_id": "R1_08",
+  "regime": "R1_pure_code",
+  "subtask": "R1b_data_infographic",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Horizontal racing bar chart of clean-grid solar capacity across 5 regions",
+  "video": {
+    "duration_s": 9,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Minimalist light editorial chart background displaying an animated horizontal bar chart racing smoothly from year '2016' to '2026' across five labeled bars: 'CHINA 887 GW', 'EU-27 338 GW', 'USA 224 GW', 'INDIA 102 GW', and 'JAPAN 96 GW' at final frame, with vertical gridlines every 200 GW.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "CHINA 887 GW",
+              "EU-27 338 GW",
+              "USA 224 GW",
+              "INDIA 102 GW",
+              "JAPAN 96 GW"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "bars",
+            "value": 5
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are exactly five clean horizontal bars rendered with smooth year interpolation from 2016 to 2026?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do bar lengths strictly follow proportional ordering (887 > 338 > 224 > 102 > 96)?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are all five country labels and GW values legible without clipping?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do 200 GW gridlines stay sharp and stationary?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is the editorial typography crisp and cleanly spaced?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "bar_ratio_error"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Programmatic charting handles bar interpolation and dynamic labels trivially.",
+    "why_pure_dit_fails": "Pure DiT breaks monotonic bar-length-to-number proportionality and corrupts text digits during motion.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Quantitative dynamic bar proportions vs OCR fidelity."
+  }
+}

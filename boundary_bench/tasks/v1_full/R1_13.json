@@ -1,0 +1,118 @@
+{
+  "task_id": "R1_13",
+  "regime": "R1_pure_code",
+  "subtask": "R1a_stem_derivation",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Gradient descent trajectory over 2D Rosenbrock contours with step table",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dark charcoal mathematical canvas displaying clean elliptical contour lines of 'f(x,y) = (1-x)^2 + 10(y-x^2)^2' with an orange vector trail stepping from '(-1.2, 1.0)' down into the valley minimum '(1.00, 1.00)'. A crisp side ledger updates iteration metrics 'STEP 25 | LR = 0.02 | LOSS = 0.0014'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "STEP 25",
+              "LR = 0.02",
+              "LOSS = 0.0014",
+              "(1.00, 1.00)"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "smooth curved contour lines",
+              "discrete step path descending valley",
+              "clean ledger alignment"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are the Rosenbrock contours smooth concentric nested curves without jagged distortion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the orange descent path converge toward the labeled '(1.00, 1.00)' valley point?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Do 'STEP 25', 'LR = 0.02', and 'LOSS = 0.0014' remain razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is the mathematical equation at top free of character corruption?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is layout balanced with zero overlapping markers?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "path_convergence"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Programmatic plotting handles algebraic contours and gradient iteration cleanly.",
+    "why_pure_dit_fails": "Pure DiT blurs small coordinate readouts and loses contour monotonicity.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "2D optimization contour + synchronized numeric iteration ledger."
+  }
+}

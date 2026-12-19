@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#06120e" fill-opacity="0.0"/>
+  <path d="M80,140 L80,80 L140,80 M1140,80 L1200,80 L1200,140 M80,580 L80,640 L140,640 M1140,640 L1200,640 L1200,580" fill="none" stroke="#22c55e" stroke-width="4"/>
+  <circle cx="640" cy="360" r="88" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="8 8"/>
+  <line x1="610" y1="360" x2="670" y2="360" stroke="#22c55e" stroke-width="2.5"/>
+  <line x1="640" y1="330" x2="640" y2="390" stroke="#22c55e" stroke-width="2.5"/>
+  <line x1="550" y1="240" x2="600" y2="240" stroke="#22c55e" stroke-width="2.5"/><line x1="680" y1="240" x2="730" y2="240" stroke="#22c55e" stroke-width="2.5"/><line x1="550" y1="300" x2="600" y2="300" stroke="#22c55e" stroke-width="2.5"/><line x1="680" y1="300" x2="730" y2="300" stroke="#22c55e" stroke-width="2.5"/><line x1="550" y1="420" x2="600" y2="420" stroke="#22c55e" stroke-width="2.5"/><line x1="680" y1="420" x2="730" y2="420" stroke="#22c55e" stroke-width="2.5"/><line x1="550" y1="480" x2="600" y2="480" stroke="#22c55e" stroke-width="2.5"/><line x1="680" y1="480" x2="730" y2="480" stroke="#22c55e" stroke-width="2.5"/>
+  <text x="108" y="122" fill="#4ade80" font-family="monospace" font-size="24">ALT 142.8 m | SPD 12.4 m/s</text>
+  <text x="108" y="618" fill="#4ade80" font-family="monospace" font-size="22">TEMP 93.5 C | LOCK NOMINAL</text>
+</svg>

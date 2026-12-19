@@ -1,739 +1,207 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Capability Boundary v2 / task",
+  "title": "CodeDiT-Bench Task Schema (v1-ready)",
   "type": "object",
+  "required": [
+    "task_id",
+    "regime",
+    "subtask",
+    "axes",
+    "title",
+    "video",
+    "turns",
+    "metrics",
+    "frontier_failure_analysis",
+    "hypothesis"
+  ],
+  "additionalProperties": false,
   "properties": {
-    "task_id": {
-      "type": "string",
-      "pattern": "^(?:C[1-4]_0[1-4]|D1_0[1-6]|D[23]_0[1-5]|B[1-4]_0[1-7])(?![\\s\\S])"
-    },
-    "family_id": {
-      "type": "string",
-      "pattern": "\\S"
-    },
-    "regime": {
+    "task_id": {"type": "string", "pattern": "^R(1|2|3[a-d])_[0-9]{2}$"},
+    "regime": {"type": "string", "enum": ["R1_pure_code", "R2_pure_dit", "R3_hybrid"]},
+    "subtask": {
       "type": "string",
       "enum": [
-        "D1_symbolic_precision",
-        "D2_perceptual_organic",
-        "D3_dual_demand"
+        "R1a_stem_derivation",
+        "R1b_data_infographic",
+        "R1c_ui_motion_graphics",
+        "R1d_cad_kinematics",
+        "R2a_human_acting",
+        "R2b_organic_fluid_nature",
+        "R2c_cinematic_vfx",
+        "R3a_weak_layer",
+        "R3b_keyframe_interp",
+        "R3c_local_coupled_edit",
+        "R3d_global_3d_physics"
       ]
     },
-    "domain": {
-      "type": "string",
-      "enum": [
-        "stem_derivation",
-        "data_infographic",
-        "ui_state_machine",
-        "precision_kinematics",
-        "human_dexterity_acting",
-        "organic_nature_fluid",
-        "cinematic_optics_vfx",
-        "symbolic_photoreal_coexistence",
-        "boundary_locked_evolution",
-        "interactive_local_revision",
-        "quantitative_3d_physics"
-      ]
-    },
-    "title": {
-      "type": "string",
-      "pattern": "\\S"
-    },
-    "evaluation_split": {
-      "type": "string",
-      "enum": [
-        "seed",
-        "dev_opt",
-        "eval_heldout"
-      ]
-    },
-    "video": {
+    "axes": {
       "type": "object",
-      "properties": {
-        "duration_s": {
-          "const": 5,
-          "description": "Elapsed time from sample 0 to sample 80, inclusive."
-        },
-        "fps": {
-          "const": 16
-        },
-        "frames": {
-          "const": 81
-        },
-        "resolution": {
-          "const": [
-            848,
-            480
-          ]
-        }
-      },
-      "required": [
-        "duration_s",
-        "fps",
-        "frames",
-        "resolution"
-      ],
-      "additionalProperties": false
-    },
-    "capability_demands": {
-      "type": "object",
+      "required": ["precision_axes", "realism_axes", "coupling_level", "duration_tier", "edit_turns", "asset_type"],
+      "additionalProperties": false,
       "properties": {
         "precision_axes": {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "\\S"
+            "enum": [
+              "text_formula",
+              "numeric_physics",
+              "count_order",
+              "geometry_kinematics",
+              "camera_trajectory",
+              "keyframe_lock",
+              "edit_locality",
+              "none"
+            ]
           },
-          "minItems": 1,
-          "uniqueItems": true
+          "minItems": 1
         },
         "realism_axes": {
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "\\S"
+            "enum": [
+              "photoreal_lighting",
+              "human_anatomy",
+              "fluid_fire_smoke",
+              "organic_motion",
+              "material_refraction",
+              "clean_typography"
+            ]
           },
-          "minItems": 0,
-          "uniqueItems": true
+          "minItems": 1
         },
-        "coupling_nature": {
+        "coupling_level": {
           "type": "string",
-          "pattern": "\\S"
+          "enum": ["none", "weak", "keyframe", "local_strong", "global_strong"]
         },
-        "presentation_target": {
-          "type": "string",
-          "enum": [
-            "graphic_clarity",
-            "photoreal_organic",
-            "mixed"
-          ]
-        },
-        "edit_turns": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 2
-        },
-        "motion_required": {
-          "const": true
-        }
-      },
-      "required": [
-        "precision_axes",
-        "realism_axes",
-        "coupling_nature",
-        "presentation_target",
-        "edit_turns",
-        "motion_required"
-      ],
-      "additionalProperties": false
+        "duration_tier": {"type": "string", "enum": ["5s", "8-10s", "12-15s"]},
+        "edit_turns": {"type": "integer", "minimum": 1, "maximum": 5},
+        "asset_type": {"type": "string", "enum": ["text_only", "ref_image", "svg", "mesh_cc0"]}
+      }
     },
-    "axis_weights": {
+    "title": {"type": "string"},
+    "video": {
       "type": "object",
+      "required": ["duration_s", "fps", "resolution"],
+      "additionalProperties": false,
       "properties": {
-        "single_turn": {
-          "$ref": "#/definitions/weights"
-        },
-        "edit_turn": {
-          "$ref": "#/definitions/weights"
-        }
-      },
-      "required": [
-        "single_turn",
-        "edit_turn"
-      ],
-      "additionalProperties": false
+        "duration_s": {"type": "number", "minimum": 2, "maximum": 20},
+        "fps": {"type": "integer", "enum": [16, 24, 30]},
+        "resolution": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}
+      }
     },
+    "asset_ids": {"type": "array", "items": {"type": "string"}},
     "turns": {
       "type": "array",
-      "items": {
-        "$ref": "#/definitions/turn"
-      },
       "minItems": 1,
-      "maxItems": 3,
-      "uniqueItems": true
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["turn_id", "instruction", "constraints", "rubrics"],
+        "additionalProperties": false,
+        "properties": {
+          "turn_id": {"type": "integer", "minimum": 1},
+          "instruction": {"type": "string"},
+          "constraints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/definitions/constraint"}
+          },
+          "rubrics": {
+            "type": "array",
+            "minItems": 5,
+            "items": {"$ref": "#/definitions/rubric"}
+          },
+          "preserve": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["controllability", "realism"],
+      "additionalProperties": false,
+      "properties": {
+        "controllability": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "realism": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "physics": {"type": "array", "items": {"type": "string"}},
+        "preservation": {"type": "array", "items": {"type": "string"}},
+        "seam": {"type": "array", "items": {"type": "string"}}
+      }
     },
     "physics_ref": {
-      "$ref": "#/definitions/physics"
+      "type": "object",
+      "required": ["model", "params"],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "enum": ["incline", "projectile", "pendulum", "elastic_collision_1d", "bounce", "multi_ball_collision"]
+        },
+        "params": {"type": "object"}
+      }
     },
-    "contrast_pair_id": {
-      "type": "string",
-      "pattern": "\\S"
-    },
-    "contrast_variable": {
-      "type": "string",
-      "pattern": "\\S"
+    "frontier_failure_analysis": {
+      "type": "object",
+      "required": ["why_pure_code_fails", "why_pure_dit_fails", "expected_best_workflows"],
+      "additionalProperties": false,
+      "properties": {
+        "why_pure_code_fails": {"type": "string"},
+        "why_pure_dit_fails": {"type": "string"},
+        "expected_best_workflows": {"type": "array", "items": {"$ref": "#/definitions/workflow"}, "minItems": 1}
+      }
     },
     "hypothesis": {
       "type": "object",
+      "required": ["expected_best", "expected_worst", "rationale"],
+      "additionalProperties": false,
       "properties": {
-        "pure_code_bottleneck": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "pure_dit_bottleneck": {
-          "type": "string",
-          "pattern": "\\S"
-        }
-      },
-      "required": [
-        "pure_code_bottleneck",
-        "pure_dit_bottleneck"
-      ],
-      "additionalProperties": false
-    }
-  },
-  "required": [
-    "task_id",
-    "family_id",
-    "regime",
-    "domain",
-    "title",
-    "evaluation_split",
-    "video",
-    "capability_demands",
-    "axis_weights",
-    "turns",
-    "hypothesis"
-  ],
-  "additionalProperties": false,
-  "dependencies": {
-    "contrast_pair_id": [
-      "contrast_variable"
-    ],
-    "contrast_variable": [
-      "contrast_pair_id"
-    ]
-  },
-  "if": {
-    "properties": {
-      "domain": {
-        "const": "quantitative_3d_physics"
+        "expected_best": {"type": "array", "items": {"$ref": "#/definitions/workflow"}, "minItems": 1},
+        "expected_worst": {"type": "array", "items": {"$ref": "#/definitions/workflow"}, "minItems": 1},
+        "rationale": {"type": "string"}
       }
-    }
-  },
-  "then": {
-    "required": [
-      "physics_ref"
-    ]
-  },
-  "else": {
-    "not": {
-      "required": [
-        "physics_ref"
-      ]
-    }
+    },
+    "notes": {"type": "string"}
   },
   "definitions": {
-    "weights": {
-      "type": "object",
-      "properties": {
-        "precision": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "presentation": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "temporal": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "seam": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "preservation": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        }
-      },
-      "required": [
-        "precision",
-        "presentation",
-        "temporal",
-        "seam",
-        "preservation"
-      ],
-      "additionalProperties": false
-    },
-    "turn": {
-      "type": "object",
-      "properties": {
-        "turn_id": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 3
-        },
-        "instruction": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "allowed_changes": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "\\S"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "protected_invariants": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "\\S"
-          },
-          "minItems": 0,
-          "uniqueItems": true
-        },
-        "edit_success_conditions": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "\\S"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "constraints": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/constraint"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "rubrics": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/rubric"
-          },
-          "minItems": 5,
-          "uniqueItems": true
-        }
-      },
-      "required": [
-        "turn_id",
-        "instruction",
-        "allowed_changes",
-        "protected_invariants",
-        "constraints",
-        "rubrics"
-      ],
-      "additionalProperties": false,
-      "if": {
-        "properties": {
-          "turn_id": {
-            "const": 1
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "required": [
-            "edit_success_conditions"
-          ]
-        }
-      },
-      "else": {
-        "required": [
-          "edit_success_conditions"
-        ],
-        "properties": {
-          "protected_invariants": {
-            "minItems": 1
-          },
-          "constraints": {
-            "contains": {
-              "properties": {
-                "type": {
-                  "const": "preservation"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
+    "workflow": {"type": "string", "enum": ["C", "D", "H1", "H2", "H3", "H4", "H5", "H6"]},
     "constraint": {
       "type": "object",
+      "required": ["id", "type", "spec", "verifier"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "\\S"
-        },
+        "id": {"type": "string"},
         "type": {
           "type": "string",
           "enum": [
-            "content",
-            "motion",
-            "geometry",
-            "timing",
             "text",
+            "position",
+            "trajectory",
             "count",
-            "physics",
-            "preservation",
-            "edit",
-            "color"
+            "timing",
+            "order",
+            "physics_quantity",
+            "camera",
+            "preserve_region",
+            "attribute",
+            "vlm_checklist"
           ]
         },
-        "spec": {
-          "type": "object",
-          "properties": {
-            "target": {
-              "type": "string",
-              "pattern": "\\S"
-            },
-            "first_frame": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 80
-            },
-            "last_frame": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 80
-            },
-            "reference_turns": {
-              "type": "array",
-              "items": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 2
-              },
-              "minItems": 1,
-              "uniqueItems": true
-            },
-            "points_px": {
-              "type": "array",
-              "items": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 847
-                },
-                "minItems": 2,
-                "maxItems": 2
-              },
-              "minItems": 1,
-              "uniqueItems": true
-            }
-          },
-          "required": [
-            "target",
-            "first_frame",
-            "last_frame"
-          ],
-          "additionalProperties": false
-        },
-        "tolerance": {
-          "type": "object",
-          "properties": {
-            "unit": {
-              "type": "string",
-              "enum": [
-                "px",
-                "frames",
-                "exact",
-                "channel",
-                "m"
-              ]
-            },
-            "absolute": {
-              "type": "number",
-              "minimum": 0
-            }
-          },
-          "required": [
-            "unit",
-            "absolute"
-          ],
-          "additionalProperties": false
-        },
-        "verifier": {
-          "type": "string",
-          "enum": [
-            "visual_review",
-            "transcription",
-            "track",
-            "clock",
-            "compare",
-            "trajectory"
-          ]
-        },
-        "authority": {
-          "type": "string",
-          "enum": [
-            "hard",
-            "diagnostic"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "spec",
-        "tolerance",
-        "verifier",
-        "authority"
-      ],
-      "additionalProperties": false
+        "spec": {"type": "object"},
+        "tolerance": {"type": "object"},
+        "verifier": {"type": "string", "enum": ["program", "tracker", "ocr", "simulator", "vlm"]},
+        "weight": {"type": "number", "minimum": 0, "default": 1}
+      }
     },
     "rubric": {
       "type": "object",
+      "required": ["id", "question", "dimension"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "dimension": {
-          "type": "string",
-          "enum": [
-            "precision",
-            "physics",
-            "presentation_graphic",
-            "presentation_photoreal",
-            "seam",
-            "preservation",
-            "temporal"
-          ]
-        },
-        "question": {
-          "type": "string",
-          "pattern": "^[^?\\n]+[?]$"
-        },
-        "mandatory": {
-          "type": "boolean"
-        },
-        "anchors": {
-          "type": "object",
-          "properties": {
-            "0": {
-              "type": "string",
-              "pattern": "\\S"
-            },
-            "1": {
-              "type": "string",
-              "pattern": "\\S"
-            },
-            "2": {
-              "type": "string",
-              "pattern": "\\S"
-            }
-          },
-          "required": [
-            "0",
-            "1",
-            "2"
-          ],
-          "additionalProperties": false
-        }
-      },
-      "required": [
-        "id",
-        "dimension",
-        "question",
-        "mandatory",
-        "anchors"
-      ],
-      "additionalProperties": false
-    },
-    "physics": {
-      "oneOf": [
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "incline"
-            },
-            "theta_deg": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 89
-            },
-            "mu": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1
-            },
-            "g": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 20
-            },
-            "length_m": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 100
-            }
-          },
-          "required": [
-            "type",
-            "theta_deg",
-            "mu",
-            "g",
-            "length_m"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "projectile"
-            },
-            "vx_m_s": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 50
-            },
-            "vy_m_s": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 50
-            },
-            "g": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 20
-            }
-          },
-          "required": [
-            "type",
-            "vx_m_s",
-            "vy_m_s",
-            "g"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "pendulum"
-            },
-            "length_m": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 10
-            },
-            "amplitude_deg": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 60
-            },
-            "g": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 20
-            }
-          },
-          "required": [
-            "type",
-            "length_m",
-            "amplitude_deg",
-            "g"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "collision"
-            },
-            "mass_a_kg": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 100
-            },
-            "mass_b_kg": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 100
-            },
-            "speed_m_s": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 10
-            },
-            "restitution": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1
-            }
-          },
-          "required": [
-            "type",
-            "mass_a_kg",
-            "mass_b_kg",
-            "speed_m_s",
-            "restitution"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "free_fall"
-            },
-            "height_m": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 100
-            },
-            "g": {
-              "type": "number",
-              "minimum": 1,
-              "maximum": 20
-            }
-          },
-          "required": [
-            "type",
-            "height_m",
-            "g"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "const": "spring"
-            },
-            "mass_kg": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 100
-            },
-            "k_n_m": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 500
-            },
-            "amplitude_m": {
-              "type": "number",
-              "minimum": 0.01,
-              "maximum": 2
-            }
-          },
-          "required": [
-            "type",
-            "mass_kg",
-            "k_n_m",
-            "amplitude_m"
-          ],
-          "additionalProperties": false
-        }
-      ]
+        "id": {"type": "string"},
+        "question": {"type": "string"},
+        "dimension": {"type": "string", "enum": ["controllability", "physics", "realism", "preservation", "seam"]}
+      }
     }
   }
 }

@@ -1,0 +1,126 @@
+{
+  "task_id": "R3a_16",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Botanical greenhouse timelapse + rotating vector emblem & humidity chart",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Warm glasshouse morning shot where dew-covered fern fronds gently unfurl beneath sunlit mist shafts, paired cleanly with the geometric vector brand badge in the bottom-right corner and a crisp micro-bar panel reading 'AETHER LABS | LIGHT 640 LUX | RH 82%'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "AETHER LABS",
+              "LIGHT 640 LUX",
+              "RH 82%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "organic unfolding fern coils",
+              "hexagonal emblem matches SVG geometry",
+              "mist lighting blends behind UI panel"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do delicate fern fronds and sunlit water droplets look organic and photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the corner hexagonal orbital emblem remain sharp and undistorted?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are 'AETHER LABS', 'LIGHT 640 LUX', and 'RH 82%' crisp and free of typos?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does the translucent badge complement greenhouse sunlight naturally?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Zero flicker in typography?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "shape_symmetry"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "ui_compositing"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Organic unfurling botanical micro-hairs + sunlit mist break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT deforms hexagon emblem vertices and garbles micro-digits.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Botanical photorealism + crisp vector brand/telemetry badge."
+  },
+  "asset_ids": [
+    "A_svg_brand_emblem"
+  ]
+}

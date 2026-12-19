@@ -1,4 +1,4 @@
-"""Post-freeze comparisons. Family-weighted task aggregates, never pooled frames."""
+"""Post-freeze comparisons. Equally weighted task aggregates, never pooled frames."""
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -12,7 +12,7 @@ from .runner import PROFILE, admit, judge_input, review_checks, write_json
 from .scoring import score_turn
 from .video_io import decode_video
 from .vlm_judge import BoundaryVLMJudge
-from ..tasks.catalog import catalog
+from ..tasks.catalog import load_tasks, load_contrast_pairs
 from ..tasks.validate import read
 
 
@@ -28,15 +28,15 @@ def _table(lines, title, columns, rows):
 
 
 def _paired(a, b, tasks, regime):
-    families = defaultdict(list)
+    tasks_paired = defaultdict(list)
     for k in sorted(a.keys() & b.keys()):
         if tasks[k]["regime"] == regime:
-            families[tasks[k]["family_id"]].append(a[k]["joint_score"]-b[k]["joint_score"])
-    if not families:
+            tasks_paired[k].append(a[k]["joint_score"]-b[k]["joint_score"])
+    if not tasks_paired:
         return None
-    d = np.array([mean(v) for v in families.values()])
+    d = np.array([mean(v) for v in tasks_paired.values()])
     draws = np.random.default_rng(2026).choice(d, (10000, len(d))).mean(1)
-    return dict(delta=float(d.mean()), families=len(d), ci95=np.quantile(draws, [.025, .975]).tolist())
+    return dict(delta=float(d.mean()), tasks_paired=len(d), ci95=np.quantile(draws, [.025, .975]).tolist())
 
 
 def compare(dirs, out):
@@ -46,18 +46,19 @@ def compare(dirs, out):
         raise ValueError("Need at least two distinct systems")
     if len({r["split"] for r in runs}) != 1:
         raise ValueError("Different evaluation splits")
-    tasks, pairs = catalog()
+    tasks = load_tasks(runs[0]["split"])
+    pairs = load_contrast_pairs(runs[0]["split"])
     by_system = {r["system_id"]: r["summary"]["tasks"] for r in runs}
-    lines = ["# Capability Boundary Matrix", "", "Task score is the minimum across turns. Means weight families equally."]
+    lines = ["# Capability Boundary Matrix", "", "Task score is the minimum across turns. Means weight tasks equally."]
     matrix = {}
-    for group in ("regime", "domain", "evaluation_split"):
+    for group in ("regime", "subtask"):
         profile = matrix[group] = {r["system_id"]: r["summary"][group] for r in runs}
         rows = [[name, sys, f"{v['passed']}/{v['n']}", *(_fmt(v[k]) for k in PROFILE)]
                 for name in sorted(set().union(*profile.values())) for sys in ids
                 if (v := profile[sys].get(name))]
         _table(lines, group.title()+" × System",
                [group, "System", "Pass/N", "Precision", "Presentation", "Photoreal_raw",
-                "Graphic_raw", "Temporal", "Preservation", "Joint Score", "Joint Pass"], rows)
+                "Graphic_raw", "Temporal", "Seam", "Preservation", "Joint Score", "Joint Pass"], rows)
 
     flips = matrix["contrast_pairs"] = []
     for pair in pairs:
@@ -67,7 +68,8 @@ def compare(dirs, out):
                 continue
             deltas = {k: data[b][k]-data[a][k] for k in PROFILE
                       if data[b][k] is not None and data[a][k] is not None}
-            flips.append(dict(pair=pair["pair_id"], axis=pair["contrast_axis"], system=sys,
+            flips.append(dict(task_a=a, task_b=b, flipped=data[a]["joint_pass"] != data[b]["joint_pass"],
+                              pair=pair["pair_id"], axis=pair["flip_axis"], system=sys,
                               a=data[a]["joint_pass"], b=data[b]["joint_pass"], deltas=deltas))
     _table(lines, "Contrast-Pair Flip Table", ["Pair", "Axis", "System", "A", "B", "B − A"],
            [[f["pair"], f["axis"], f["system"], f["a"], f["b"], _fmt(f["deltas"]["joint_score"])]
@@ -92,8 +94,8 @@ def compare(dirs, out):
             diff = _paired(by_system[a], by_system[b], tasks, regime)
             if diff:
                 paired.append(dict(a=a, b=b, regime=regime, **diff))
-    _table(lines, "Paired family bootstrap", ["A", "B", "Regime", "Families", "A − B", "95% CI"],
-           [[p["a"], p["b"], p["regime"], p["families"], _fmt(p["delta"]),
+    _table(lines, "Paired task bootstrap", ["A", "B", "Regime", "Tasks", "A − B", "95% CI"],
+           [[p["a"], p["b"], p["regime"], p["tasks_paired"], _fmt(p["delta"]),
              " to ".join(map(_fmt, p["ci95"]))] for p in paired])
 
     gaps = matrix["gaps"] = []
@@ -106,24 +108,31 @@ def compare(dirs, out):
                 scores = [by_system[s] for s in (a,b,h) if s]
                 values = []
                 for regime in regimes:
-                    arms = scores if regime.startswith("D3") else scores[:2]
+                    arms = scores if regime.startswith("R3") else scores[:2]
                     common = set.intersection(*(set(x) for x in arms))
                     fam = defaultdict(list)
                     for k in sorted(common):
                         if tasks[k]["regime"] == regime:
-                            fam[tasks[k]["family_id"]].append([v[k]["joint_score"] for v in arms])
+                            fam[k].append([v[k]["joint_score"] for v in arms])
                     values.append(np.mean([np.mean(v, axis=0) for v in fam.values()], axis=0).tolist()
                                   if fam else None)
                 x, y, z = values
                 gaps.append(dict(code=a, dit=b, hybrid=h,
-                                 Delta_D1=x[0]-x[1] if x else None,
-                                 Delta_D2=y[1]-y[0] if y else None,
-                                 Delta_D3=z[2]-max(z[:2]) if h and z else None))
+                                 Delta_R1=x[0]-x[1] if x else None,
+                                 Delta_R2=y[1]-y[0] if y else None,
+                                 Delta_R3=z[2]-max(z[:2]) if h and z else None))
     _table(lines, "Paradigm Dominance & Synergy Gaps",
-           ["Code", "DiT", "Hybrid", "Delta_D1", "Delta_D2", "Delta_D3"],
-           [[g["code"], g["dit"], g["hybrid"] or "—", *(_fmt(g[f"Delta_D{i}"]) for i in (1,2,3))]
+           ["Code", "DiT", "Hybrid", "Delta_R1", "Delta_R2", "Delta_R3"],
+           [[g["code"], g["dit"], g["hybrid"] or "—", *(_fmt(g[f"Delta_R{i}"]) for i in (1,2,3))]
             for g in gaps])
-    lines.append("\nD1 uses Code − DiT, D2 uses DiT − Code, D3 uses Hybrid − max(Code, DiT) on common tasks.")
+    lines.append("\nR1 uses Code − DiT, R2 uses DiT − Code, R3 uses Hybrid − max(Code, DiT) on common tasks.")
+    common = sorted(set.intersection(*(set(rows) for rows in by_system.values())))
+    winners = {k: max(ids, key=lambda sys: by_system[sys][k]["joint_score"]) for k in common}
+    oracle = matrix["routing_oracle"] = dict(
+        tasks=len(common), choices=winners,
+        joint_score=mean(by_system[sys][k]["joint_score"] for k, sys in winners.items()) if common else None)
+    lines.extend(["", "## Dynamic Routing Oracle Upper Bound", "",
+                  f"Mean per-task maximum over {len(common)} common tasks = {_fmt(oracle['joint_score'])}"])
     budgets = {r.get("generation_budget") for r in runs}
     matched = (len(budgets)==1 and None not in budgets and
                all(set(r["compute_ledgers"]) == set(runs[0]["compute_ledgers"]) and
@@ -164,21 +173,30 @@ def agreement(first, second):
     expected = a.mean()*b.mean()+(1-a.mean())*(1-b.mean())
     observed = float(np.mean(a==b))
     variable = np.ptp(x)>0 and np.ptp(y)>0
-    return dict(n=len(x), rubric_n=len(diffs), pearson_r=float(np.corrcoef(x,y)[0,1]) if variable else None,
+    axis_mae = {}
+    for field in PROFILE:
+        if field.startswith("joint"):
+            continue
+        errors = [abs(u[field]-v[field]) for u, v in zip(first, second)
+                  if u[field] is not None and v[field] is not None]
+        axis_mae[field] = mean(errors) if errors else None
+    return dict(axis_mae=axis_mae, n=len(x), rubric_n=len(diffs), pearson_r=float(np.corrcoef(x,y)[0,1]) if variable else None,
                 spearman_rho=float(spearmanr(x,y).statistic) if variable else None,
                 mae=float(np.mean(abs(x-y))), rubric_exact=float(np.mean(np.array(diffs)==0)),
                 rubric_within_1=float(np.mean(np.array(diffs)<=1)), pass_agreement=observed,
                 cohen_kappa=float((observed-expected)/(1-expected)) if expected<1 else None)
 
 
-def audit_judge(report_dir, submissions, out, sample_size=12, model="anthropic/claude-opus-5.5",
-                judge=None, seed=2026, usd_budget=3.):
+def audit_judge(report_dir, submissions, out, sample_size=12, model=None,
+                judge=None, seed=2026, usd_budget=3., judge_backend=None):
     run = read(Path(report_dir)/"results.json")
     identity, items = admit(Path(submissions))
     if identity[0] != run["system_id"]:
         raise ValueError("Mismatched system")
-    tasks, _ = catalog()
-    judge = judge or BoundaryVLMJudge(model=model, usd_budget=usd_budget)
+    tasks = load_tasks(run["split"])
+    if not model and judge_backend in (None, "fal", "anthropic"):
+        model = "anthropic/claude-opus-5.5"
+    judge = judge or BoundaryVLMJudge(backend=judge_backend, model=model, usd_budget=usd_budget)
     groups = defaultdict(list)
     for r in run["reports"]:
         key, n = r["task_id"], r["turn_id"]
@@ -202,9 +220,9 @@ def audit_judge(report_dir, submissions, out, sample_size=12, model="anthropic/c
                 if meta["sha256"] != run["details"][f"{key}_T{i}"]["sha256"]:
                     raise ValueError("Clip changed after scoring")
                 return frames
-            v = judge.judge(judge_input(task), turn, locked(n), locked(n-1) if n>1 else None,
-                            seed=2026 if task["evaluation_split"]=="eval_heldout" else None)
-            fixed = [p for p in row["constraint_violations"] if p in ("over_budget","invalid_baseline")]
+            v = judge.judge(judge_input(task, n), turn, locked(n), locked(n-1) if n>1 else None,
+                            seed=None)
+            fixed = [p for p in row["constraint_violations"] if p in ("over_budget","turn1_baseline_failed")]
             second = score_turn(task, turn, v, review_checks(turn, info["checks"], v),
                                 info["temporal"], info["preservation"], violations=fixed)
             primary.append(row)

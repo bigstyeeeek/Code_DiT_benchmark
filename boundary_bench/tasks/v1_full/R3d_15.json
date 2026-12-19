@@ -1,0 +1,129 @@
+{
+  "task_id": "R3d_15",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Gentle 25-deg slate incline with mu=0.10 friction (a = 3.257 m/s^2)",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed perpendicular side view inside a sunlit architecture model shop: a 2.4-meter dark slate board sits inclined gently at 25 degrees (kinetic friction mu = 0.10). A bright red lacquered wooden prism block releases from rest at top and accelerates gradually down the slope at 3.257 m/s^2 with tight slate contact shadows.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "acceleration_m_s2",
+            "value_m_s2": 3.2568,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.16
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "gentle ~25-degree slope",
+              "clear gradual acceleration from zero start",
+              "flush contact shadow on slate"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red block start from rest and accelerate gently down the 25-deg slate slope?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does block base stay flush with slate slope without floating or sinking?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Are slate stone texture and workshop soft sunlight realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Slope board remains completely rigid?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera strictly side-on?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "accel_rel_error"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Slate pore shading + studio reflections break Pure Code aesthetics.",
+    "why_pure_dit_fails": "Pure DiT defaults to uniform speed instead of calibrated 3.257 m/s^2 friction descent.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Low-slope kinetic friction verification."
+  },
+  "asset_ids": [
+    "A_mesh_incline_30deg"
+  ],
+  "physics_ref": {
+    "model": "incline",
+    "params": {
+      "theta_deg": 25,
+      "mu": 0.1,
+      "g": 9.81,
+      "length_m": 2.4
+    }
+  }
+}

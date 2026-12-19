@@ -1,0 +1,123 @@
+{
+  "task_id": "R3a_18",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "camera_trajectory"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Wildfire retardant drop helicopter pass with clean geospatial thermal bar overlay",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "News-chopper aerial shot of a heavy firefighting helicopter releasing a sweeping crimson retardant line above smoking pine ridges at dusk, overlaid at bottom-left with a clean vector thermal intensity scale bar ('200 C' .. '850 C') and sharp coordinates 'SECTOR B-09 | WIND NW 18 kt'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SECTOR B-09",
+              "WIND NW 18 kt",
+              "850 C"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "spinning helicopter rotors",
+              "dispersing crimson slurry plume and smoke",
+              "crisp vector gradient bar"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do helicopter rotor blur, pine smoke plumes, and falling slurry plume look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are 'SECTOR B-09', 'WIND NW 18 kt', and '850 C' legible and unblurred?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the gradient thermal legend keep clean tick divisions?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does the overlay card contrast cleanly against dark forest smoke?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Camera panning motion is smooth?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Wildfire smoke turbulence + aerial pine forest + rotor downwash break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT smears vector thermal scale ticks and crisp alphanumeric sector IDs.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Wildfire aerial disaster footage + crisp geospatial HUD."
+  }
+}

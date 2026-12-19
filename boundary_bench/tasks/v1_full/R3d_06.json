@@ -1,0 +1,145 @@
+{
+  "task_id": "R3d_06",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Sunlit clay court low-angle 35-deg projectile launch calibrated to 1m pole",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed perpendicular side shot with a 1-meter calibration pole standing beside a wind-rustled terracotta clay courtyard: a bright red weighted sphere is launched from ground level at 35 degrees and 7.5 m/s, tracing a calibrated parabolic arc (apex 0.943 m, horizontal range 5.388 m) while kicking up light dust at launch and casting a sharp sunlit shadow below.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "trajectory",
+          "spec": {
+            "model": "projectile",
+            "v0": 7.5,
+            "angle_deg": 35,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rmse_norm": 0.09
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "apex_height_m",
+            "value": 0.943
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        },
+        {
+          "id": "c3",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "range_m",
+            "value": 5.388
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red sphere launch at a shallower ~35-deg angle peaking slightly below the 1m pole?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does horizontal flight cover ~5.39 m along a smooth asymmetric wind-free parabola?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does ground shadow stay continuously aligned under the sphere?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are terracotta clay surface and calibration pole crisp?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the camera stay strictly fixed?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "trajectory_rmse",
+      "apex_rel_err",
+      "range_rel_err"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Textured clay courtyard dust and sunlit grass break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT confuses 35-deg vs 45-deg ballistic curvature and drifts range.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Low-angle ballistic trajectory discrimination against courtyard calibration scale."
+  },
+  "asset_ids": [
+    "A_img_courtyard_scale"
+  ],
+  "physics_ref": {
+    "model": "projectile",
+    "params": {
+      "v0": 7.5,
+      "angle_deg": 35,
+      "g": 9.81,
+      "h0": 0.0
+    }
+  }
+}

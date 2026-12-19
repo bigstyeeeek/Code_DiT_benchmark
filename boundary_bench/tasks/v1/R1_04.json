@@ -1,0 +1,122 @@
+{
+  "task_id": "R1_04",
+  "regime": "R1_pure_code",
+  "subtask": "R1c_ui_motion_graphics",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Multi-state cloud deployment UI console workflow",
+  "video": {
+    "duration_s": 10,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "A crisp dark-mode developer console UI with a left file tree ('main.py', 'config.yaml', 'schema.json') and a main editor pane. A pointer clicks 'config.yaml', types 'replicas: 4' into line 3, clicks a bright blue 'Deploy' button, and a progress bar fills smoothly from '0%' to '100%' before showing a green status pill 'LIVE v2.4.1'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "config.yaml",
+              "replicas: 4",
+              "Deploy",
+              "100%",
+              "LIVE v2.4.1"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "order",
+          "spec": {
+            "events": [
+              "select_file",
+              "type_yaml",
+              "click_deploy",
+              "progress_100",
+              "show_live"
+            ]
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are sidebar filenames ('main.py', 'config.yaml', 'schema.json') legible and undistorted?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Is 'replicas: 4' typed character-by-character cleanly inside the editor pane?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the blue 'Deploy' click trigger the progress bar smoothly up to 100%?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does the green 'LIVE v2.4.1' status pill appear only after 100% completion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Do UI borders and monospace fonts stay pixel-crisp without diffusion shimmer?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "order_acc"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Long multi-state UI requires state coordination across components.",
+    "why_pure_dit_fails": "Pure DiT cannot maintain monospace editor text, cursor alignment, and sequential UI state transitions.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C",
+      "H1"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Interactive UI workflows require deterministic DOM/canvas state machines."
+  }
+}

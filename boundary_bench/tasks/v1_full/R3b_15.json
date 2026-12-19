@@ -1,0 +1,112 @@
+{
+  "task_id": "R3b_15",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "material_refraction",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Liquid mercury droplets coalescing across grid lines to form exact circular mirror",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Macro laboratory glass plate etched with faint 1-cm coordinate gridlines: eight small liquid silver mercury beads sit cleanly at eight octagonal perimeter intersections on frame 1. Vibration gently nudges all eight shiny mirror droplets inward to coalesce cleanly into one centered spherical mirror disc at the central origin.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "start_beads",
+            "value": 8
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "8 distinct beads at symmetric perimeter intersections on frame 1",
+              "authentic liquid metal specular reflections during coalescence",
+              "single clean centered disc at end"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are 8 mercury beads visibly aligned symmetrically around the grid center at start?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do liquid metal surface tension and ceiling reflections look photorealistic during merge?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do they merge cleanly into a single centered shiny sphere without leftover specks?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do faint glass 1-cm grid lines stay flat and undistorted?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Motion looks naturally cohesive?",
+          "dimension": "physics"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "count_acc"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "8-droplet liquid-metal surface-tension coalescence is extreme CFD for Pure Code.",
+    "why_pure_dit_fails": "Pure DiT miscounts 8 perimeter droplets and fails symmetric centering.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Symmetric perimeter start count -> centered fluid coalescence."
+  }
+}

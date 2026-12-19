@@ -1,0 +1,178 @@
+{
+  "task_id": "R3c_12",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: add shimmering aurora mist behind locked neon diner sign 'OPEN 24H'",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Static dusk street shot facing a retro wet-brick diner facade featuring a crisp pink-and-cyan neon tube sign reading 'STARLIGHT // OPEN 24H' beneath dark blue twilight clouds.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "STARLIGHT",
+              "OPEN 24H"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do neon tubes cleanly spell 'STARLIGHT' and 'OPEN 24H'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are wet brick textures and neon window glow realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Is twilight sky calm and natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Camera stationary?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Neon sign mounts cleanly on brick wall?",
+          "dimension": "seam"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Paint a vivid swirling emerald-green aurora ribbon across the upper sky behind the diner roof, casting subtle green rim sheen onto top roof bricks while keeping the entire neon sign 'STARLIGHT // OPEN 24H', ground sidewalk, and lower shop windows identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "STARLIGHT",
+              "OPEN 24H"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_upper_sky_mask",
+            "psnr_min": 29.0,
+            "ucr_max": 0.07
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does an emerald aurora ripple smoothly across the upper dusk sky?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'STARLIGHT' and 'OPEN 24H' stay sharp and unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do roof parapet edges pick up faint natural green sky bounce?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are sidewalk and lower brick wall untouched from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Is aurora curtain organic?",
+          "dimension": "realism"
+        }
+      ],
+      "preserve": [
+        "STARLIGHT OPEN 24H neon sign",
+        "sidewalk",
+        "lower brick windows"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Weathered wet brick + swirling aurora curtains challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT alters neon lettering and shifts sidewalk bricks during sky swap.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Localized sky phenomenon swap with strict building facade & neon text lock."
+  }
+}

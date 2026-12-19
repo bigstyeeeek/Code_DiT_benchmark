@@ -1,0 +1,124 @@
+{
+  "task_id": "R3a_05",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Macro mechanical watch movement with crisp technical callout lines",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Extreme macro photorealistic shot of an exposed Swiss mechanical watch caliber ticking under warm studio light: brass gears turn steadily, ruby jewels glint, and the balance wheel oscillates rapidly. Clean white hairline technical callouts with leader dots point cleanly to the components reading 'BALANCE WHEEL 28,800 vph' and 'SWISS ESCAPEMENT'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "BALANCE WHEEL 28,800 vph",
+              "SWISS ESCAPEMENT"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "macro metallic reflections and ruby jewels",
+              "oscillating balance wheel",
+              "crisp white leader lines pointing cleanly"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do brass gears, brushed bridges, and ruby bearings look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the balance wheel visibly oscillate back and forth smoothly?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Are 'BALANCE WHEEL 28,800 vph' and 'SWISS ESCAPEMENT' spelled without errors?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do the thin white leader lines stay straight and anchored without jittering?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Do the technical labels avoid obscuring key moving gear teeth?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "leader_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal micro-machined brass reflections and ruby translucency are extreme for Pure Code.",
+    "why_pure_dit_fails": "Pure DiT garbles technical typography ('28,800 vph') and causes thin leader lines to shimmer.",
+    "expected_best_workflows": [
+      "H1",
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1",
+      "H3"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Macro horology realism + razor-sharp technical hairline callouts."
+  }
+}

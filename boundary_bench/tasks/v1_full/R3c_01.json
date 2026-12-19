@@ -1,0 +1,201 @@
+{
+  "task_id": "R3c_01",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "ref_image"
+  },
+  "title": "Two-turn: change steam to cold blue mist and dial reading 9->11 bar on brass gauge",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed macro shot of a brushed-brass espresso pressure gauge on a tiled bar wall. The dial face crisply displays 'PRESSURE 0-12 BAR' with tick marks and a needle pointing steadily to '9', while a jet of warm white steam vents softly from a chrome nozzle on the right.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PRESSURE",
+              "0",
+              "12",
+              "BAR"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "needle points cleanly to 9",
+              "soft steam plume on right",
+              "photoreal brass and tiles"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the dial text 'PRESSURE' and scale '0-12 BAR' crisp and legible?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the gauge needle point clearly to 9 on the dial?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does a realistic steam plume vent from the chrome nozzle on the right?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do brushed brass, glass reflection, and wall tiles look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is the camera completely locked?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Make two targeted edits: rotate only the gauge needle from '9' to '11', and change the venting steam into glowing icy-blue mist; keep the brass casing, dial text, chrome nozzle, and tiled wall completely identical.",
+      "constraints": [
+        {
+          "id": "c3",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PRESSURE",
+              "0",
+              "12",
+              "BAR"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c4",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_needle_and_mist_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.1
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the needle now point clearly to 11 while keeping dial ticks intact?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Is the venting plume now glowing icy-blue mist?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are dial text and numbers identical to Turn 1 without smudging?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Do the tiled background and brass rim remain pixel-consistent with Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Does the blue mist cast subtle cool glow on the nearby chrome nozzle naturally?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "brass casing",
+        "dial scale text",
+        "chrome nozzle geometry",
+        "tiled wall"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "ssim_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal turbulent steam lighting.",
+    "why_pure_dit_fails": "Pure DiT garbles gauge scale markings and drifts the entire brass/tile scene on Turn 2.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Local non-rigid steam/mist edit paired with rigid numeric dial update."
+  },
+  "asset_ids": [
+    "A_img_graduated_dial"
+  ]
+}

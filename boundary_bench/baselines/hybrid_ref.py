@@ -1,38 +1,48 @@
-"""Limited seed composite reference. Only B1 incurs a new generation request."""
-from PIL import Image
+"""Procedural scenes plus a composited telemetry example and T2V fallback."""
+from PIL import Image, ImageDraw
 
-from . import OUTPUT, submit
-from .pure_code import lab, pid
-from .pure_dit import generate, make_client, WAN
-from ..eval import ROOT
-from ..eval.video_io import decode_video
-
-POUR = ROOT.parent / "outputs/seed/T-W5-01_W5_V0.mp4"
-ESPRESSO = ("Locked cinematic photoreal macro coffee extraction. Glass cup on the right, "
-            "continuous espresso stream, rising crema folding in tiger stripes, gentle steam "
-            "on the right. Keep upper left dark and empty. No text or readouts.")
+from . import OUTPUT, selected, submit
+from .pure_code import render, font
+from .pure_dit import generate, make_client, WAN, H3
 
 
-def run(out=OUTPUT, tasks=None, dry_run=False, pour_path=POUR):
-    tasks = tasks or ["B1_01", "B3_01"]
-    records = []
-    if "B3_01" in tasks:
-        if not pour_path.exists():
-            raise FileNotFoundError("B3 requires the local seed pour clip. No paid fallback.")
-        if dry_run:
-            records.extend(dict(task_id="B3_01", turn_id=n, estimated_usd=0.) for n in (1,2))
-        else:
-            source, _ = decode_video(pour_path)
-            for n in (1,2):
-                frames = (lab(i, n, source[round(min(48, max(0, i-16))*80/48)]) for i in range(81))
-                records.append(submit(out, "hybrid_ref", "B3_01", n, frames,
-                                      model="cached:T-W5-01_W5_V0", fraction=352*355/(848*480)))
-    if "B1_01" in tasks:
-        if dry_run:
-            records.append(dict(task_id="B1_01", turn_id=1, model=WAN, estimated_usd=.05))
-        else:
-            source, model, cost = generate(make_client("fal", out, .06), ESPRESSO, "fal")
-            frames = (pid(Image.fromarray(frame), i) for i, frame in enumerate(source))
-            records.append(submit(out, "hybrid_ref", "B1_01", 1, frames, model=model,
-                                  cost=cost, fraction=1.))
+def telemetry(frames, fps):
+    for i, frame in enumerate(frames):
+        image = Image.fromarray(frame)
+        w, h = image.size
+        d = ImageDraw.Draw(image, "RGBA")
+        d.rounded_rectangle((w*.68, h*.05, w*.97, h*.29), 12, (5, 20, 35, 175))
+        seconds = round(i/fps)
+        d.multiline_text((w*.7, h*.07), f"TEMP: 93.5 C\nPRESS: 9.0 bar\n00:{seconds:02}",
+                         font=font(max(8, h//22)), fill="white", spacing=10)
+        yield image
+
+
+def run(out=OUTPUT, tasks=None, dry_run=False, split="seed", backend="minimax_h3"):
+    manifest = selected(split, tasks)
+    records, client = [], None
+    for task in manifest:
+        key = task["task_id"]
+        procedural = key in ("R1_01", "R1_05", "R3c_01", "R3d_01")
+        prompts = []
+        for turn in task["turns"]:
+            n = turn["turn_id"]
+            prompts.append(turn["instruction"])
+            if dry_run:
+                records.append(dict(task_id=key, turn_id=n,
+                                    model=None if procedural else WAN if backend == "fal" else H3,
+                                    estimated_usd=.05 if not procedural and backend == "fal" else 0.))
+            elif procedural:
+                records.append(submit(out, "hybrid_ref", task, n, render(task, n)))
+            else:
+                if client is None:
+                    client = make_client(backend, out, sum(len(t["turns"]) for t in manifest)*.05)
+                overlay = key == "R3a_01"
+                prompt = " ".join(prompts)
+                if overlay:
+                    prompt = prompt.split("Cleanly overlaid")[0]+" Keep top right clear. No lettering."
+                frames, model, cost = generate(client, prompt, backend, task["video"])
+                images = telemetry(frames, task["video"]["fps"]) if overlay else frames
+                records.append(submit(out, "hybrid_ref", task, n, images, model=model,
+                                      cost=cost, fraction=1., code=int(overlay)))
     return records

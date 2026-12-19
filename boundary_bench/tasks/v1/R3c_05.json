@@ -1,0 +1,286 @@
+{
+  "task_id": "R3c_05",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "numeric_physics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 3,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Three-turn: 1.0m pendulum material swap then quantitative annotation update",
+  "video": {
+    "duration_s": 7,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed front studio shot of a 1.0-meter simple pendulum with a shiny brushed-steel bob swinging smoothly from 10 degrees in front of a warm wood-paneled wall, completing at least 3 full oscillations in 7 seconds. Top-left crisp plaque reads 'L = 1.00 m | T = 2.01 s'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "L = 1.00 m | T = 2.01 s"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "period_s",
+            "value": 2.01,
+            "color": "dark_on_light"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.12
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the pendulum swing rhythmically with taut string over ~3+ full cycles?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the corner plaque read 'L = 1.00 m | T = 2.01 s' crisply?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are wood paneling and metallic reflections realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the pivot remain fixed and string stay straight?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r5",
+          "question": "Is the camera completely stationary?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Replace the brushed-steel bob with a translucent glowing amber-glass bob while keeping the exact swing period, string trajectory, wood wall, and plaque text 'L = 1.00 m | T = 2.01 s' identical.",
+      "constraints": [
+        {
+          "id": "c3",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "L = 1.00 m | T = 2.01 s"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c4",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "period_s",
+            "value": 2.01,
+            "color": "orange"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.12
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_bob_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the bob now translucent glowing amber glass?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the swing period remain identical (~2.01 s) to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does the plaque 'L = 1.00 m | T = 2.01 s' stay crisp and unaltered?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the amber bob cast soft warm glow/refraction onto the nearby wall?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Is the background wood wall unchanged outside the bob's path?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "swing period",
+        "plaque text",
+        "wood-paneled wall"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the corner plaque text to 'E = const | theta0 = 10 deg', keeping the amber-glass bob, its exact swing motion, and the wood wall identical.",
+      "constraints": [
+        {
+          "id": "c6",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "E = const | theta0 = 10 deg"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c7",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_plaque_mask",
+            "psnr_min": 33.0,
+            "ucr_max": 0.03
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the corner plaque now read 'E = const | theta0 = 10 deg' accurately?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the pendulum bob remain amber glass (preserving Turn 2)?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does the pendulum trajectory remain identical to Turn 2?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Is the wood wall outside the plaque completely unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Is the updated plaque clean and well-integrated?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "amber-glass bob",
+        "swing trajectory",
+        "wood-paneled wall"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "period_rel_error",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal amber-glass refraction and warm studio wood grain.",
+    "why_pure_dit_fails": "Pure DiT ignores L=1.00m pendulum period (T=2.01s) and drifts across Turns 2 and 3.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Combines quantitative RK4 pendulum physics + local material swap + 0-DiT label edit."
+  },
+  "asset_ids": [
+    "A_mesh_pendulum_rig"
+  ],
+  "physics_ref": {
+    "model": "pendulum",
+    "params": {
+      "length_m": 1.0,
+      "theta0_deg": 10,
+      "g": 9.81
+    }
+  }
+}

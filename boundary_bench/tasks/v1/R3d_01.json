@@ -1,0 +1,130 @@
+{
+  "task_id": "R3d_01",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Photoreal 30-degree steel incline acceleration with wood reflections",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Photorealistic workshop bench bathed in soft window light: a 2.0-meter brushed-steel ramp sits inclined at exactly 30 degrees with subtle engraved meter tick marks. A glossy bright red lacquered cube starts from rest at the top and slides smoothly down under gravity (acceleration 4.905 m/s^2), casting crisp moving reflections and contact shadows onto the steel surface. Fixed perpendicular side view.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "acceleration_along_incline",
+            "value_m_s2": 4.905,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        },
+        {
+          "id": "c2",
+          "type": "attribute",
+          "spec": {
+            "incline_angle_deg": 30,
+            "start_velocity": 0
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red cube start from rest and visibly accelerate down the ramp?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the cube remain flush against the steel ramp without sinking or hovering?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the ramp angle stay fixed at ~30 degrees without warping?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do brushed steel reflections of the red cube move accurately underneath it?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Are workshop bench textures and natural window shadows photorealistic?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "acceleration_rel_err",
+      "trajectory_rmse"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal workshop micro-scratches, global illumination, and metallic specular reflections.",
+    "why_pure_dit_fails": "Pure DiT slides objects at near-uniform speed and often violates contact/angle constraints.",
+    "expected_best_workflows": [
+      "H5",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5",
+      "H4"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "RigidBench proves SSIM hides physics drift; requires simulator GT + photoreal rendering."
+  },
+  "asset_ids": [
+    "A_mesh_incline_30deg"
+  ],
+  "physics_ref": {
+    "model": "incline",
+    "params": {
+      "theta_deg": 30,
+      "mu": 0.0,
+      "g": 9.81,
+      "length_m": 2.0
+    }
+  }
+}

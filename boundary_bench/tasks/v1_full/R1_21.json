@@ -1,0 +1,115 @@
+{
+  "task_id": "R1_21",
+  "regime": "R1_pure_code",
+  "subtask": "R1c_ui_motion_graphics",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Calendar sprint Kanban board smoothly moving 3 cards across workflow columns",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean light productivity Kanban board with 3 columns ('TODO: 2', 'IN REVIEW: 1', 'MERGED: 0'). Over 8 seconds, task card '#402 AUTH PATCH' slides cleanly from column 1 into column 2 and then column 3 while column header counters update atomically to 'TODO: 1', 'IN REVIEW: 1', and 'MERGED: 1'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "#402 AUTH PATCH",
+              "TODO: 1",
+              "IN REVIEW: 1",
+              "MERGED: 1"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "columns",
+            "value": 3
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the 3 column headers update arithmetically as the card moves across?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does '#402 AUTH PATCH' stay sharp and unblurred throughout horizontal drag?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do unmoved cards stay completely stationary in their columns?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are card drop shadows and borders clean?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Are header totals consistent with visible card counts?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "state_accuracy"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "DOM layout transitions guarantee invariant card counts and typography.",
+    "why_pure_dit_fails": "Pure DiT melts card text during dragging and fails column counter conservation.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Stateful Kanban board card transfer + count conservation."
+  }
+}

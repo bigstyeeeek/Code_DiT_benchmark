@@ -1,0 +1,121 @@
+{
+  "task_id": "R3a_07",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Overhead motorsport pit stop with synchronized four-corner timer bars",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed overhead floodlit pit-lane camera view of a scarlet open-wheel race car pulling cleanly into its pit box as four mechanics swap tires simultaneously under pneumatic wheel-gun smoke. A sharp minimalist top telemetry bar tracks each wheel timer separately and locks final crisp times 'FL 1.84 s', 'FR 1.89 s', 'RL 1.92 s', and 'RR 1.95 s'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "FL 1.84 s",
+              "FR 1.89 s",
+              "RL 1.92 s",
+              "RR 1.95 s"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "wheel_timers",
+            "value": 4
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are mechanics' helmets, visors, gloves, and pneumatic hoses photorealistic in motion?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do all four wheel telemetry labels ('FL 1.84 s', 'FR 1.89 s', 'RL 1.92 s', 'RR 1.95 s') lock legibly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do the four telemetry bars visually match the completion sequence of the pit crew?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Is the race car chassis geometry crisp and stationary while paused in the box?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Are overhead asphalt reflections and pit-gun vapor natural?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "timing_acc"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Four coordinated humans swapping motorsport tires under floodlights is huge engineering effort in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT blurs four simultaneous decimal stopwatches.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Four-human pit-crew realism + exact 4-corner stopwatch overlay."
+  }
+}

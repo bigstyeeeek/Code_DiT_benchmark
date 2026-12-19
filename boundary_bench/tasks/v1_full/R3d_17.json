@@ -1,0 +1,111 @@
+{
+  "task_id": "R3d_17",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Domino chain wave reaction curving smoothly around sunlit stone table into candle extinguish",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "High-angle tracking shot along a curved wooden dining table: twelve matte-black wooden dominoes spaced at exact 4-cm intervals topple in crisp sequential momentum transfer around a smooth S-curve, with the final domino nudging a small brass snuffer arm that extinguishes a flickering real beeswax candle flame and releases a delicate curl of white smoke.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "dominoes",
+            "value": 12
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "sequential wave propagation without premature toppling",
+              "clean S-curve spacing of 12 dominoes",
+              "realistic flame extinguish and smoke curl at impact"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do dominoes fall strictly in sequential domino-wave order after physical contact?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Do unhit later dominoes stand motionless until struck by preceding neighbor?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the final domino trigger candle extinguishment releasing organic rising smoke?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are wood grain, flickering wax warmth, and rising smoke photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Count stays coherent around ~12 dominoes?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "order_acc",
+      "causal_physics"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Coupled rigid domino collision -> live flickering wax candle smoke breaks Pure Code.",
+    "why_pure_dit_fails": "Pure DiT makes distant dominoes fall prematurely before contact wave arrives.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Causal rigid-body chain -> fluid smoke outcome."
+  }
+}

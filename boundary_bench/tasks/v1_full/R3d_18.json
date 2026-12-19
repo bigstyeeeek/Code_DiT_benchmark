@@ -1,0 +1,118 @@
+{
+  "task_id": "R3d_18",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Archimedes buoyant ice cube melting equilibrium in marked water beaker",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed studio macro shot of a clear glass laboratory beaker filled to the exact white '200 mL' tick mark with warm sunlit water and floating a 3-cm crystal-clear ice cube (90% submerged below waterline). As the ice cube melts steadily over 8 seconds with cold shimmering refraction plumes sinking downward, the water surface stays strictly aligned on the crisp '200 mL' mark per Archimedes' principle.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "200 mL"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "ice floats ~90% submerged initially",
+              "cold refractive convection plumes sink smoothly as ice melts",
+              "meniscus remains stationary at 200 mL line"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the floating ice cube remain ~90% submerged beneath the water meniscus?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does water level stay steady on the crisp '200 mL' mark even as ice shrinks?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Do subtle cold optical density convection plumes swirl visibly downward beneath ice?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is '200 mL' glass tick printing crisp and steady?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are glass highlights natural?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "waterline_drift",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Buoyant melting density convection plumes inside glass break lightweight Pure Code.",
+    "why_pure_dit_fails": "Pure DiT commonly rises or drops water level arbitrarily ignoring Archimedes equilibrium.",
+    "expected_best_workflows": [
+      "H5",
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5",
+      "H3"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Hydrostatic Archimedes conservation + refractive convection plumes + crisp beaker scale."
+  }
+}

@@ -9,16 +9,16 @@ import subprocess
 import numpy as np
 
 from . import OUTPUT, trackers
-from .ocr_eval import eval_ocr
-from .preservation import eval_preservation, eval_cumulative_drift, reference_mask
+from .ocr_eval import eval_text_targets
+from .preservation import eval_preservation, eval_cumulative_drift
 from .scoring import score_turn
 from .video_io import decode_video
 from .vlm_judge import BoundaryVLMJudge, BudgetExceeded
-from ..tasks.catalog import catalog, SEEDS
+from ..tasks.catalog import load_tasks, derive_task_eval_profile
 from ..tasks.validate import validate_submission, validate_eval_report, read
 
 PROFILE = ("precision_score", "presentation_fitness", "photorealism_raw",
-           "graphic_clarity_raw", "temporal_coherence", "preservation_score",
+           "graphic_clarity_raw", "temporal_coherence", "seam_score", "preservation_score",
            "joint_score", "joint_pass")
 
 
@@ -57,7 +57,7 @@ def summarize(reports, tasks):
             entry[field] = min(values) if field.startswith("joint") else mean(values) if values else None
         by_task[key] = entry
     summary = {"tasks": by_task}
-    for dimension in ("regime", "domain", "evaluation_split"):
+    for dimension in ("regime", "subtask"):
         groups = defaultdict(list)
         for key in by_task:
             groups[tasks[key][dimension]].append(key)
@@ -65,11 +65,8 @@ def summarize(reports, tasks):
         for group, keys in groups.items():
             metrics = dict(n=len(keys), passed=sum(by_task[k]["joint_pass"] for k in keys))
             for field in PROFILE:
-                family = defaultdict(list)
-                for key in keys:
-                    if by_task[key][field] is not None:
-                        family[tasks[key]["family_id"]].append(by_task[key][field])
-                metrics[field] = mean(mean(v) for v in family.values()) if family else None
+                values = [by_task[k][field] for k in keys if by_task[k][field] is not None]
+                metrics[field] = mean(values) if values else None
             summary[dimension][group] = metrics
     edits = [r for r in reports if r["turn_id"] > 1]
     summary["edits"] = dict(n=len(edits), passed=sum(r["joint_pass"] for r in edits),
@@ -78,99 +75,92 @@ def summarize(reports, tasks):
     return summary
 
 
-def _locked_masks(task, history, mask_dir):
-    """Optional custodian masks are isolated from the evaluated submission."""
-    masks, sources = [], []
-    for n, before in enumerate(history, 2):
-        path = Path(mask_dir)/f"{task['task_id']}_T{n}.npy" if mask_dir else None
-        if path and path.exists():
+def _locked_mask(task, n, frames, mask_dir):
+    if mask_dir:
+        path = Path(mask_dir)/f"{task['task_id']}_T{n}.npy"
+        if path.exists():
             mask = np.load(path, allow_pickle=False)
-            if mask.dtype != bool or mask.shape not in (before.shape[1:3], before.shape[:-1]):
+            if mask.dtype != bool or mask.shape not in (frames.shape[1:3], frames.shape[:-1]):
                 raise ValueError("Invalid authorized edit mask")
-            source = "custodian"
-        else:
-            mask = reference_mask(before, task) if n == 2 else None
-            source = "reference" if mask is not None else "no_exemption"
-            if mask is None:
-                mask = np.zeros(before.shape[1:3], bool)
-        masks.append(mask)
-        sources.append(source)
-    return masks, sources
+            return mask
+    return None
 
 
-def _measure(task, turn, frames, history, mask_dir=None):
-    signals = trackers.eval_temporal_signals(frames, task["capability_demands"]["motion_required"])
-    if task["task_id"] == "D2_01":
-        signals["flash_review"] = signals["has_abrupt_jump"]
-        signals["has_abrupt_jump"] = False
-    checks, preservation, ocr = [], None, None
-    if history and all(x is not None for x in history):
-        masks, sources = _locked_masks(task, history, mask_dir)
-        if len(history) == 2:
-            preservation = eval_cumulative_drift(*history, frames, *masks)
-        else:
-            preservation = eval_preservation(history[0], frames, masks[0])
-        preservation["mask_source"] = sources[-1]
-        preservation["history_masks"] = sources
+def _measure(task, turn, frames, history, fps, mask_dir=None):
+    signals = trackers.eval_temporal_signals(frames, fps)
+    checks, preservation = [], None
+    ref = task.get("physics_ref")
+    n = turn["turn_id"]
+    cues = next((c["spec"] for c in turn["constraints"] if c["type"] == "trajectory"), {})
     for check in turn["constraints"]:
-        spec, tol = check["spec"], check["tolerance"]["absolute"]
-        if check["type"] == "physics":
-            ref = task["physics_ref"]
-            row = getattr(trackers, "eval_"+ref["type"])(frames, ref, tol)
-        elif "points_px" in spec:
-            row = trackers.eval_anchor_points(frames, spec["first_frame"], spec["points_px"], tol)
-        elif check["type"] == "preservation" and preservation:
-            row = trackers.result("", preservation["passed"],
-                                  f"Worst protected UCR {preservation['worst_frame_ucr']:.6f}, minimum 0.99")
+        kind, spec = check["type"], check["spec"]
+        tol = check.get("tolerance", {})
+        if kind in ("physics_quantity", "trajectory") and ref:
+            model = ref["model"]
+            options = {"fps": fps, "tol": tol.get("rel", tol.get("rmse_norm", .15))}
+            for field in ("color", "colors"):
+                if field in spec or field in cues:
+                    options[field] = spec.get(field, cues.get(field))
+            function = "collision_1d" if model == "elastic_collision_1d" else model
+            row = getattr(trackers, "eval_"+function)(frames, ref, **options)
+        elif kind == "preserve_region" and n > 1 and history and history[-1] is not None:
+            options = {k: spec[k] for k in ("psnr_min", "ucr_max") if k in spec}
+            mask = _locked_mask(task, n, frames, mask_dir)
+            if n >= 3 and history[0] is not None:
+                earlier = [_locked_mask(task, j, frames, mask_dir) for j in range(2, n)]
+                union = None
+                if all(m is not None for m in earlier):
+                    union = earlier[0]
+                    for extra in earlier[1:]:
+                        union = union | extra
+                preservation = eval_cumulative_drift(history[0], history[-1], frames, union, mask, **options)
+            else:
+                preservation = eval_preservation(history[-1], frames, mask, **options)
+            row = trackers.result(check["id"], preservation["passed"],
+                                  f"Protected region {preservation['status']}, "
+                                  f"retained {preservation['preservation_rate']:.5f}")
+        elif kind == "text" and check["verifier"] == "ocr":
+            row = eval_text_targets(frames, spec, tol)
+        elif kind in ("count", "order", "timing") and "colors" in spec:
+            row = trackers.eval_count_order_timing(frames, spec, fps)
+        elif kind in ("trajectory", "position") and "waypoints" in spec:
+            row = trackers.eval_waypoint_path(frames, spec, fps)
         else:
-            if check["type"] == "text" and ocr is None:
-                ocr = eval_ocr(frames)
             continue
-        checks.append(dict(row, id=check["id"]))
-    if task["task_id"] == "C2_01":
-        chart = trackers.eval_bar_chart_sanity(frames, task, turn)
-        checks.append(dict(chart, authority="diagnostic" if chart["passed"] is None else "hard"))
-    return dict(temporal=signals, preservation=preservation, checks=checks, ocr=ocr)
+        authority = "diagnostic" if row.get("status") == "unsupported" else "hard"
+        checks.append(dict(row, id=check["id"], authority=authority))
+    return dict(temporal=signals, preservation=preservation, checks=checks)
 
 
 def review_checks(turn, measurements, vlm):
-    """Keep sampled reviews distinct from automatic all-frame measurements."""
     rows = {x["id"]: x for x in measurements}
-    ratings = {r["id"]: r for r in (vlm or {}).get("ratings", [])}
-    mapping = {r["anchors"]["2"]: r["id"] for r in turn["rubrics"]}
+    # Reference constraints have no one-to-one rubric mapping. Do not invent one.
     for check in turn["constraints"]:
         key = check["id"]
-        if key in rows:
-            continue
-        rid = mapping[check["spec"]["target"]]
-        rating = ratings.get(rid)
-        if rating:
-            rows[key] = dict(
-                trackers.result(key, rating["rating"] >= 1,
-                                f"Sampled visual review {rid} (rating={rating['rating']}/2) "
-                                f"{rating.get('evidence_frames', [])}: "+rating["evidence"]),
-                authority="diagnostic",
-            )
-        else:
-            rows[key] = trackers.result(key, None, "No visual review available")
+        if key not in rows:
+            rows[key] = dict(trackers.result(key, None, "See sampled rubric evidence", "vlm_review"),
+                             authority="diagnostic")
     return list(rows.values())
 
 
-def judge_input(task):
-    return {"capability_demands": {"presentation_target": task["capability_demands"]["presentation_target"]}}
+def judge_input(task, n=1):
+    return dict(video=task["video"],
+                presentation_target=derive_task_eval_profile(task, n)["presentation_target"])
 
 
 def evaluate(submissions, out=None, split="seed", judge_mode="none", judge_model=None,
-             judge=None, usd_budget=3., task_ids=None, generation_budget=None, mask_dir=None):
+             judge=None, usd_budget=3., task_ids=None, generation_budget=None, mask_dir=None, judge_backend=None):
     folder = Path(submissions)
     if mask_dir and Path(mask_dir).resolve().is_relative_to(folder.resolve()):
         raise ValueError("Masks must be independent of submissions")
     (system, paradigm), items = admit(folder)
     out = Path(out or OUTPUT/"reports"/folder.name)
     if judge is None and judge_mode == "live":
-        judge = BoundaryVLMJudge(model=judge_model, usd_budget=usd_budget)
-    tasks, _ = catalog()
-    keys = list(task_ids or (SEEDS if split == "seed" else tasks))
+        judge = BoundaryVLMJudge(backend=judge_backend, model=judge_model, usd_budget=usd_budget)
+    tasks = load_tasks(split)
+    keys = list(task_ids or tasks)
+    if len(set(keys)) != len(keys) or set(keys)-tasks.keys():
+        raise ValueError("Duplicate or out-of-split task filter")
     random.Random(2026).shuffle(keys)
     reports, details, ledgers = [], {}, {}
     for key in keys:
@@ -190,17 +180,18 @@ def evaluate(submissions, out=None, split="seed", judge_mode="none", judge_model
                 if generation_budget is not None and ledger["estimated_usd"] > generation_budget:
                     reasons.append("over_budget")
                 try:
-                    frames, meta = decode_video(path)
+                    video = task["video"]
+                    frames, meta = decode_video(path, video["resolution"],
+                                                round(video["duration_s"]*video["fps"]), fps=video["fps"])
                 except (ValueError, OSError, subprocess.CalledProcessError, ZeroDivisionError):
                     reasons.append("invalid_video")
             if frames is not None:
-                info = _measure(task, turn, frames, history, mask_dir)
+                info = _measure(task, turn, frames, history, meta["fps"], mask_dir)
                 info["sha256"] = meta["sha256"]
                 if judge and (not history or history[-1] is not None):
                     try:
-                        seed = 2026 if task["evaluation_split"] == "eval_heldout" else None
-                        vlm = judge.judge(judge_input(task), turn, frames,
-                                          history[-1] if history else None, seed=seed)
+                        vlm = judge.judge(judge_input(task, n), turn, frames,
+                                          history[-1] if history else None, seed=None)
                     except BudgetExceeded:
                         reasons.append("judge_budget")
                     except ValueError:
@@ -211,9 +202,13 @@ def evaluate(submissions, out=None, split="seed", judge_mode="none", judge_model
             report = score_turn(task, turn, vlm, checks, info["temporal"], info["preservation"],
                                 valid, reasons)
             validate_eval_report(report)
+            info["checks"] = checks
             reports.append(report)
             details[uid] = dict(info, judgment=vlm)
-            valid = valid and report["joint_pass"]
+            if n == 1:
+                valid = report["joint_score"] > 0.
+            if len(history) > 1:
+                history[-1] = None
             history.append(frames)
     summary = summarize(reports, tasks)
     spend = judge.accounting() if judge else dict(spent_usd=0., calls=0, cache_hits=0)
@@ -224,7 +219,7 @@ def evaluate(submissions, out=None, split="seed", judge_mode="none", judge_model
     write_json(out/"results.json", result)
     lines = [f"# {system} · {split}", "", f"Judge spend USD {spend['spent_usd']:.4f}", "",
              "| Group | Passed / tasks | Joint |", "|---|---:|---:|"]
-    for group in ("regime", "domain", "evaluation_split"):
+    for group in ("regime", "subtask"):
         for name, v in summary[group].items():
             lines.append(f"| {name} | {v['passed']} / {v['n']} | {v['joint_score']:.4f} |")
     if not judge:

@@ -2,25 +2,30 @@
 from statistics import mean
 
 from .vlm_judge import calibrate
-from ..tasks.catalog import AXES
+from ..tasks.catalog import AXES, derive_task_eval_profile
 from ..tasks.validate import validate_eval_report
 
 
 def score_turn(task, turn, vlm, track1_results=(), temporal=None, preservation=None,
                prev_turn_passed=True, violations=()):
     n = turn["turn_id"]
-    weights = task["axis_weights"]["single_turn" if n == 1 else "edit_turn"]
+    profile = derive_task_eval_profile(task, n)
+    weights = profile["axis_weights"]
     active = [key for key in AXES if weights[key] > 0]
-    target = task["capability_demands"]["presentation_target"]
+    target = profile["presentation_target"]
     data = calibrate(vlm or {}, target)
     temporal = temporal or {}
     problems = list(violations)
-    authority = {c["id"]: c["authority"] for c in turn["constraints"]}
+    hard_failures = []
     checks, ratings, failed, dimensions = [], [], [], {}
     for row in track1_results:
+        if row.get("authority") == "diagnostic" and row["passed"] is None:
+            # Unsupported measurements stay tri-state in details. No fabricated Boolean verdict.
+            continue
         passed = row["passed"] is True
         checks.append(dict(id=row["id"], passed=passed, evidence=row["evidence"]))
-        if not passed and row.get("authority", authority.get(row["id"], "hard")) == "hard":
+        if not passed and row.get("authority") != "diagnostic":
+            hard_failures.append(row["id"])
             problems.append(row["id"])
     observed = {row["id"]: row for row in data.get("ratings", [])}
     for rubric in turn["rubrics"]:
@@ -36,24 +41,23 @@ def score_turn(task, turn, vlm, track1_results=(), temporal=None, preservation=N
         ratings.append(dict(id=key, rating=value, evidence=evidence))
         if value < 2:
             failed.append(key)
-        if not value and rubric["mandatory"]:
+        if not value and rubric.get("mandatory", True):
             problems.append(key)
         dimensions.setdefault(rubric["dimension"], []).append(value/2)
 
-    def axis(*names):
+    def axis(*names, default=1.):
         values = [x for name in names for x in dimensions.get(name, [])]
-        if not values:
-            problems.append("missing_axis."+names[0])
-            return 0.
-        return mean(values)
+        return mean(values) if values else default
 
-    for field in ("graphic_clarity_raw", "photorealism_raw"):
-        if field not in data or not 0 <= data[field] <= 1:
+    for field in ("graphic_clarity_raw", "photorealism_raw", "temporal_coherence_raw"):
+        if type(data.get(field)) not in (int, float) or not 0 <= data[field] <= 1:
             data[field] = 0.
             problems.append("missing_axis."+field)
     g, r = data["graphic_clarity_raw"], data["photorealism_raw"]
     fitness = {"graphic_clarity": g, "photoreal_organic": r, "mixed": min(g, r)}[target]
-    coherence = axis("temporal")
+    coherence = data["temporal_coherence_raw"]
+    if n == 1 and "preservation" in dimensions:
+        coherence = mean([coherence, axis("preservation")])
     for flag in ("is_blank_or_corrupt", "is_frozen_static"):
         if temporal.get(flag):
             problems.append(flag)
@@ -65,21 +69,31 @@ def score_turn(task, turn, vlm, track1_results=(), temporal=None, preservation=N
     retained = None
     if n > 1:
         if not prev_turn_passed:
-            problems.append("invalid_baseline")
-        if not preservation:
+            problems.append("turn1_baseline_failed")
+        retained = axis("preservation")
+        if preservation is not None:
+            p = preservation
+            if p.get("noop_suspected"):
+                problems.append("noop_edit")
+            if p.get("passed") is False:
+                problems.append("preservation")
+            if p.get("cumulative_drift"):
+                problems.append("cumulative_drift")
+            rate = p.get("preservation_rate", 1.-p.get("outside_mask_ucr", 0.))
+            retained = min(retained, rate)
+        elif any(c["type"] == "preserve_region" for c in turn["constraints"]):
             problems.append("missing_preservation")
-        p = preservation or {}
-        if p.get("noop_suspected"):
-            problems.append("noop_edit")
-        rate = p.get("worst_frame_ucr", p.get("outside_mask_ucr", 0.))
-        if rate < .99 or p.get("passed") is False:
-            problems.append("preservation")
-        if p.get("cumulative_drift"):
-            problems.append("cumulative_drift")
-        retained = min(axis("preservation"), rate)
-    scores = dict(precision=axis("precision", "physics"), presentation=fitness,
-                  temporal=coherence, seam=axis("seam") if "seam" in active else None,
+            retained = 0.
+    # No precision requirements means no precision deductions (e.g. acting).
+    precision = axis("controllability", "physics")
+    if any(c["id"] in hard_failures and c["type"] != "preserve_region" for c in turn["constraints"]):
+        precision = 0.
+    scores = dict(precision=precision, presentation=fitness,
+                  temporal=coherence, seam=axis("seam") if "seam" in dimensions else None,
                   preservation=retained)
+    if "seam" in active and scores["seam"] is None:
+        problems.append("missing_axis.seam")
+        scores["seam"] = 0.
     bottleneck = min(active, key=scores.get)
     m = scores[bottleneck]
 
@@ -88,8 +102,12 @@ def score_turn(task, turn, vlm, track1_results=(), temporal=None, preservation=N
 
     base = soft(scores)
     gaps = {k: 1-scores[k] if k in active else 0. for k in AXES}
-    sensitivity = {k: max(0., soft({**scores, k: min(1., scores[k]+.05)})-base)
+    sensitivity = {k: max(0., soft({**scores, k: min(1., scores[k]+.1)})-base)
                    if k in active else 0. for k in AXES}
+    # Share of total counterfactual gain for independent +0.1 interventions.
+    total_gain = sum(sensitivity.values())
+    if total_gain:
+        sensitivity = {k: v/total_gain for k, v in sensitivity.items()}
     problems = list(dict.fromkeys(problems))
     joint = 0. if problems else base
     bad = [x["id"] for x in checks if not x["passed"]]
@@ -107,12 +125,13 @@ def score_turn(task, turn, vlm, track1_results=(), temporal=None, preservation=N
                   temporal_coherence=coherence, seam_score=scores["seam"], preservation_score=retained,
                   constraint_violations=problems, track1_results=checks, vlm_judge=judge,
                   rsi_feedback=feedback, joint_score=joint,
-                  joint_pass=not problems and m >= .70-1e-9 and joint >= .64-1e-9)
+                  joint_pass=not problems and m >= .70 and joint >= .65)
     validate_eval_report(report)
     return report
 
 
-def lexicographic_rank_key(report, ledger):
+def lexicographic_rank_key(report, ledger=None):
+    ledger = ledger or {"estimated_usd": 0., "retry_count": 0}
     failures = report["constraint_violations"]
     m = 1-max(report["rsi_feedback"]["axis_gaps"].values())
     return (report["joint_pass"], not failures, -len(failures), m, report["joint_score"],

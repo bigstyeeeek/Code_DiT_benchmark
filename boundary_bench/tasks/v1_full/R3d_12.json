@@ -1,0 +1,128 @@
+{
+  "task_id": "R3d_12",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Short 0.64-meter brass pendulum oscillating at faster RK4 period T = 1.609 s",
+  "video": {
+    "duration_s": 7,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed front studio view of a polished 0.64-meter laboratory pendulum swinging cleanly from 12 degrees in front of warm brick masonry. Its dark matte iron bob completes 4 full crisp oscillations over 7 seconds (exact period 1.609 s), casting soft natural shadow cycles across the brick mortar.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "period_s",
+            "value": 1.609,
+            "color": "dark_on_light"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.14
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "taut straight suspension rod",
+              "faster ~1.6s period than 1m pendulum",
+              "soft shadow tracking bob on brick"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the 0.64m pendulum swing rhythmically through ~4 full cycles at T ~ 1.61 s?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does suspension rod stay completely straight and pivot fixed?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does soft lighting shadow shift across textured brick wall synchronously?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are iron bob matte texture and brick mortar photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Camera stationary?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "period_rel_error"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Weathered brick mortar + realistic studio shadows break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT picks arbitrary slow drift independent of L=0.64m -> T=1.609s.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired in CP_13 against 1.00m pendulum R3c_05 to test length-period scaling (T ~ sqrt(L))."
+  },
+  "asset_ids": [
+    "A_mesh_pendulum_rig"
+  ],
+  "physics_ref": {
+    "model": "pendulum",
+    "params": {
+      "length_m": 0.64,
+      "theta0_deg": 12,
+      "g": 9.81
+    }
+  }
+}

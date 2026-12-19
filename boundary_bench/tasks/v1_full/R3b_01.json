@@ -1,0 +1,123 @@
+{
+  "task_id": "R3b_01",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "count_order",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Four corner-locked seeds sprouting organically into blooming roses",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed overhead macro shot over rich dark soil. In the initial frame, four crimson seeds sit at the exact four corners of a centered square (top-left, top-right, bottom-left, bottom-right) with clean spacing. Over 8 seconds, each seed organically germinates, grows green stems and leaves, and opens in the final frame into four full blooming red roses centered at those exact same four square coordinates.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "flowers_at_end",
+            "value": 4
+          },
+          "verifier": "vlm",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "position",
+          "spec": {
+            "four_corners_start": true,
+            "four_corners_end": true
+          },
+          "verifier": "tracker",
+          "weight": 1
+        },
+        {
+          "id": "c3",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "exact 2x2 square layout at start",
+              "exact 2x2 square layout at end",
+              "organic sprouting transition"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are exactly four seeds arranged in a symmetric 2x2 square in the opening frame?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do exactly four blooming red roses occupy those same four corner positions in the final frame?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Is the middle germination and petal-opening growth smooth and biologically organic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do soil granules, green leaves, and velvety petals look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the camera remain strictly locked overhead without drifting?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_localization",
+      "count_acc"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Procedural blooming rose petals and organic stem growth look stiff in code.",
+    "why_pure_dit_fails": "Pure DiT drifts off exact 2x2 symmetric coordinates and often merges or alters flower count mid-growth.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Exact spatial start/end keyframes (Code) + organic botanical growth (DiT = W4)."
+  }
+}

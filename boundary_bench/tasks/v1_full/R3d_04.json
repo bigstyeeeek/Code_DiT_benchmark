@@ -1,0 +1,105 @@
+{
+  "task_id": "R3d_04",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "camera_trajectory",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "human_anatomy"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Three-shot persistent gallery room state under 180-deg viewpoint reversal",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "A 12-second three-shot continuous scene inside a sunlit gallery room containing a white marble pedestal on the left, a folded emerald velvet cloth in the center, and an open brass pocket watch on a dark oak side table on the right. Shot 1 (0-4s): A person enters from the left, picks up the brass pocket watch, closes its lid, and places it atop the white pedestal. Shot 2 (4-8s): The camera smoothly orbits 180 degrees to the opposite wall while the person exits right. Shot 3 (8-12s): From the reversed viewpoint, the closed brass watch remains on the marble pedestal (now on the right side of the frame) and the oak side table sits empty on the left.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "3 distinct shots/segments over 12s",
+              "person moves and closes watch onto pedestal",
+              "180-deg reversed geometry matches left-right flip",
+              "closed watch persists on pedestal in Shot 3"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "In Shot 1, does the person pick up the brass watch, close it, and place it onto the marble pedestal?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does Shot 2 execute a smooth ~180-degree camera transition to the opposite side of the gallery?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "In Shot 3, does the closed watch remain atop the pedestal while the oak side table is empty?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Do left-right spatial positions in Shot 3 correctly mirror Shot 1 after the 180-deg flip?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are human anatomy, velvet folds, marble lighting, and brass reflections photorealistic?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "state_persistence",
+      "scene_consistency",
+      "camera_rot_err"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code cannot easily render photoreal human entrance and hand manipulation of the pocket watch.",
+    "why_pure_dit_fails": "Pure DiT forgets object state changes across camera reversals (watch reappears on the table or lid opens).",
+    "expected_best_workflows": [
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H4"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "CodeVid-Bench style multi-shot persistent scene state + human interaction + 180-deg camera flip."
+  }
+}

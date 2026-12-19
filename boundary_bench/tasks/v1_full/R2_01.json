@@ -1,0 +1,102 @@
+{
+  "task_id": "R2_01",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Chef stir-frying over open wok flames with facial concentration",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Medium close-up in a bustling restaurant kitchen: an experienced chef in a white coat tosses vegetables inside a seasoned carbon-steel wok over roaring orange gas flames. Show natural wrist-flick dexterity, subtle brow concentration, rising steam, and warm flickering firelight reflecting across the chef's face and stainless hood.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "natural facial expression",
+              "realistic hands gripping wok handle",
+              "convincing wok flames and steam",
+              "consistent lighting on skin"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are the chef's face, skin pores, and brow concentration photorealistic and stable?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do the chef's hands grip the wok handle naturally without fused or extra fingers?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do orange flames and steam curl organically around the tossed ingredients?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does warm firelight dynamically illuminate the chef's coat and metal surfaces?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is the kitchen scene coherent across all 8 seconds without identity shifts?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Procedural 3D human acting, cloth, facial skin, and coupled wok fire/steam look synthetic and require huge manual rigging.",
+    "why_pure_dit_fails": "Pure DiT's core strength: high visual density human acting + organic fire/steam.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Expressive human acting with skin lighting and fire/steam breaks Pure-Code."
+  }
+}

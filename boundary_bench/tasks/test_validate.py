@@ -1,114 +1,218 @@
 """Negative controls for release validation. No writes to the release directories."""
-import json
-import unittest
 from copy import deepcopy
-from unittest.mock import Mock
+import unittest
 
 from . import validate as v
-from .catalog import catalog, public
+from .catalog import (
+    SEEDS,
+    derive_task_eval_profile,
+    load_asset_registry,
+    load_contrast_pairs,
+    load_public_manifest,
+    load_tasks,
+    public,
+)
 
 
 class Contracts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tasks, cls.pairs = catalog()
+        cls.assets = load_asset_registry()
+        cls.v1 = load_tasks("v1")
+        cls.full = load_tasks("v1_full")
+        cls.pairs_v1 = load_contrast_pairs("v1")
+        cls.pairs_full = load_contrast_pairs("v1_full")
 
     def test_release(self):
-        v.validate_all()
+        counts = v.validate_all()
+        self.assertEqual(
+            counts,
+            {"assets": 12, "seed": 8, "v1_pairs": 8, "v1": 60, "v1_full_pairs": 16, "v1_full": 120},
+        )
+        self.assertEqual(len(SEEDS), 8)
+        self.assertEqual(len(load_public_manifest("seed")), 8)
+        self.assertEqual(len(load_public_manifest("v1")), 60)
+        self.assertEqual(len(load_public_manifest("v1_full")), 120)
 
     def test_json_reader(self):
-        for raw in ('{"x":1,"x":2}', 'NaN', 'Infinity', '1e999'):
+        for raw in ('{"x":1,"x":2}', "NaN", "Infinity", "1e999"):
             with self.subTest(raw=raw), self.assertRaises(v.ValidationError):
                 v.loads(raw)
 
     def test_mutated_tasks(self):
         for key, path, bad in [
-            ("C1_01", "task_id", "C1_05"),
-            ("C1_01", "video.frames", True),
-            ("C1_01", "video.resolution", [480, 848]),
-            ("C2_01", "turns.1.rubrics.0.dimension", "accuracy"),
-            ("C2_01", "turns.1.rubrics.0.mandatory", 1),
-            ("C2_01", "turns.1.rubrics.0.anchors.1", " "),
-            ("C2_01", "turns.1.protected_invariants", []),
-            ("C2_01", "turns.1.edit_success_conditions", []),
-            ("C2_01", "axis_weights.edit_turn.precision", .99),
-            ("B3_03", "turns.2.turn_id", 2),
-            ("B3_03", "turns.2.constraints.-1.spec.reference_turns", [2]),
-            ("B4_01", "physics_ref.theta_deg", 90),
-            ("B4_01", "physics_ref.mu", .95),
-            ("B4_01", "physics_ref.g", -1),
-            ("B4_01", "physics_ref.slope", 30),
-            ("B2_01", "turns.0.constraints.1.spec.points_px.0.0", 305),
-            ("D1_01", "turns.0.rubrics.0.question", "Use a depth map?"),
-            ("D2_01", "turns.0.instruction", "Use W4"),
-            ("D3_01", "title", "Three.js"),
+            ("R1_01", "task_id", "C1_01"),
+            ("R1_01", "regime", "R4_other"),
+            ("R1_01", "video.fps", 15),
+            ("R1_01", "video.resolution", [0, 720]),
+            ("R1_01", "axes.edit_turns", 2),
+            ("R1_01", "turns.0.rubrics.0.dimension", "accuracy"),
+            ("R1_01", "turns.0.constraints.0.verifier", "magic"),
+            ("R3c_01", "turns.1.turn_id", 3),
+            ("R3c_01", "asset_ids", ["A_nonexistent_asset"]),
+            ("R3d_01", "physics_ref.model", "warp_drive"),
+            ("R3d_01", "hypothesis.expected_best", ["X9"]),
+            ("R2_01", "frontier_failure_analysis.expected_best_workflows", []),
         ]:
-            with self.subTest(path=path):
-                task = deepcopy(self.tasks[key])
+            with self.subTest(key=key, path=path):
+                task = deepcopy(self.full[key])
                 parent = task
                 *segments, last = path.split(".")
                 for segment in segments:
                     parent = parent[int(segment) if isinstance(parent, list) else segment]
                 parent[int(last) if isinstance(parent, list) else last] = bad
                 with self.assertRaises(v.ValidationError):
-                    v.validate_task(task)
+                    v.validate_task(task, self.assets)
 
-    def test_missing_requirements(self):
-        for field in ("rubrics", "constraints", "edit_success_conditions"):
-            turn_task = deepcopy(self.tasks["C2_01"])
-            turn = turn_task["turns"][1]
-            if field == "rubrics":
-                turn[field] = turn[field][:4]
-            elif field == "constraints":
-                turn[field] = [c for c in turn[field] if c["type"] != "preservation"]
-            else:
-                del turn[field]
-            with self.subTest(field=field), self.assertRaises(v.ValidationError):
-                v.validate_task(turn_task)
-
-    def test_public_projection(self):
-        file = Mock()
-        key = "B3_01"
-        for extra in ("rubrics", "hypothesis", "physics_ref", "constraints", "evaluation_split"):
-            row = public(self.tasks[key])
-            row["turns"][1][extra] = "private"
-            file.read_text.return_value = json.dumps(row)
-            with self.subTest(extra=extra), self.assertRaises(v.ValidationError):
-                v.validate_manifest(file, self.tasks, [key])
-
-    def test_cross_split_pair(self):
-        tasks = deepcopy(self.tasks)
-        tasks[self.pairs[0]["task_a"]]["evaluation_split"] = "dev_opt"
+    def test_missing_or_duplicate_requirements(self):
+        task = deepcopy(self.full["R1_01"])
+        task["turns"][0]["rubrics"] = task["turns"][0]["rubrics"][:4]
         with self.assertRaises(v.ValidationError):
-            v.validate_pairs(tasks, self.pairs)
+            v.validate_task(task, self.assets)
+
+        dup = deepcopy(self.full["R1_01"])
+        dup["turns"][0]["rubrics"][1]["id"] = dup["turns"][0]["rubrics"][0]["id"]
+        with self.assertRaises(v.ValidationError):
+            v.validate_task(dup, self.assets)
+
+    def test_public_projection_rejects_leakage(self):
+        for extra in (
+            "regime",
+            "subtask",
+            "axes",
+            "metrics",
+            "constraints",
+            "rubrics",
+            "physics_ref",
+            "frontier_failure_analysis",
+            "hypothesis",
+            "expected_best_workflows",
+        ):
+            row = public(self.full["R3c_01"], self.assets)
+            row[extra] = "leaked"
+            with self.subTest(scope="top", extra=extra), self.assertRaises(v.ValidationError):
+                v.validate_public(row)
+
+            nested = public(self.full["R3c_01"], self.assets)
+            nested["turns"][1][extra] = "leaked"
+            with self.subTest(scope="turn", extra=extra), self.assertRaises(v.ValidationError):
+                v.validate_public(nested)
+
+    def test_pairs_and_assets_validation(self):
+        bad_pairs = deepcopy(self.pairs_v1)
+        bad_pairs[0]["task_b"] = "R3d_18"  # not in v1
+        with self.assertRaises(v.ValidationError):
+            v.validate_pairs(self.v1, bad_pairs, "v1")
+
+        bad_assets = deepcopy(self.assets)
+        bad_assets["A_svg_planetary_gear"]["sha256"] = "0" * 64
+        with self.assertRaises(v.ValidationError):
+            v.validate_assets(bad_assets)
+
+    def test_eval_profile_derivation(self):
+        p_code = derive_task_eval_profile(self.full["R1_01"], 1)
+        self.assertEqual(p_code["presentation_target"], "graphic_clarity")
+        self.assertAlmostEqual(sum(p_code["axis_weights"].values()), 1.0)
+        self.assertEqual(p_code["axis_weights"]["preservation"], 0.0)
+
+        p_dit = derive_task_eval_profile(self.full["R2_01"], 1)
+        self.assertEqual(p_dit["presentation_target"], "photoreal_organic")
+        self.assertEqual(p_dit["axis_weights"]["preservation"], 0.0)
+
+        p_mixed = derive_task_eval_profile(self.full["R3a_01"], 1)
+        self.assertEqual(p_mixed["presentation_target"], "mixed")
+        self.assertGreater(p_mixed["axis_weights"]["seam"], 0.0)
+
+        p_edit_t2 = derive_task_eval_profile(self.full["R3c_01"], 2)
+        self.assertEqual(p_edit_t2["presentation_target"], "mixed")
+        self.assertGreater(p_edit_t2["axis_weights"]["preservation"], 0.0)
+        self.assertGreater(p_edit_t2["axis_weights"]["seam"], 0.0)
+
+        p_phys = derive_task_eval_profile(self.full["R3d_01"], 1)
+        self.assertEqual(p_phys["presentation_target"], "photoreal_organic")
 
     def test_submission(self):
-        record = dict(task_id="C1_01", turn_id=1, system_id="a", paradigm_tag="opaque",
-                      video_path="example.mp4", compute_ledger=dict(dit_calls=0, dit_pixel_fraction=0,
-                      frames_reused_from_prev_turn=0, code_exec_count=1, retry_count=0,
-                      estimated_usd=.03, model_ids=[]))
+        record = dict(
+            task_id="R3c_01",
+            turn_id=1,
+            system_id="sys_a",
+            paradigm_tag="opaque",
+            video_path="R3c_01_T1.mp4",
+            compute_ledger=dict(
+                dit_calls=0,
+                dit_pixel_fraction=0,
+                frames_reused_from_prev_turn=0,
+                code_exec_count=1,
+                retry_count=0,
+                estimated_usd=0.0,
+                model_ids=[],
+            ),
+        )
         v.validate_submission(record)
-        for name, bad in (("retry_count", False), ("dit_pixel_fraction", 2), ("estimated_usd", -1),
-                          ("model_ids", [1]), ("frames_reused_from_prev_turn", 1)):
+        # Turn 2 may reuse > 81 frames (reference tasks run up to 288 frames @ 24 fps).
+        turn2 = deepcopy(record)
+        turn2["turn_id"] = 2
+        turn2["compute_ledger"]["frames_reused_from_prev_turn"] = 120
+        v.validate_submission(turn2)
+
+        for name, bad in (
+            ("retry_count", False),
+            ("dit_pixel_fraction", 2),
+            ("estimated_usd", -1),
+            ("model_ids", [1]),
+            ("frames_reused_from_prev_turn", 1),
+        ):
             item = deepcopy(record)
             item["compute_ledger"][name] = bad
             with self.subTest(name=name), self.assertRaises(v.ValidationError):
                 v.validate_submission(item)
 
+        bad_id = deepcopy(record)
+        bad_id["task_id"] = "C1_01"
+        with self.assertRaises(v.ValidationError):
+            v.validate_submission(bad_id)
+
     def test_report(self):
         axes = dict(precision=0, presentation=0, temporal=0, seam=0, preservation=0)
-        report = dict(task_id="C1_01", turn_id=1, precision_score=1, presentation_fitness=1,
-                      photorealism_raw=0, graphic_clarity_raw=1, temporal_coherence=1,
-                      seam_score=None, preservation_score=None, constraint_violations=[],
-                      joint_score=1, joint_pass=True, track1_results=[],
-                      vlm_judge=dict(judge_id="a", injection_suspected=False, ratings=[
-                          dict(id=str(n), rating=2, evidence="frame 40") for n in range(6)]),
-                      rsi_feedback=dict(bottleneck_axis="precision", score_sensitivity=axes,
-                          axis_gaps=axes, failed_rubrics=[], failed_track1_checks=[],
-                          visual_style_detected="diagram", actionable_diagnosis="retain"))
+        report = dict(
+            task_id="R1_01",
+            turn_id=1,
+            precision_score=1,
+            presentation_fitness=1,
+            photorealism_raw=0,
+            graphic_clarity_raw=1,
+            temporal_coherence=1,
+            seam_score=None,
+            preservation_score=None,
+            constraint_violations=[],
+            joint_score=1,
+            joint_pass=True,
+            track1_results=[],
+            vlm_judge=dict(
+                judge_id="codex_cli:gpt-6.3-astra",
+                injection_suspected=False,
+                ratings=[dict(id=f"r{n}", rating=2, evidence="frame 0") for n in range(1, 6)],
+            ),
+            rsi_feedback=dict(
+                bottleneck_axis="precision",
+                score_sensitivity=axes,
+                axis_gaps=axes,
+                failed_rubrics=[],
+                failed_track1_checks=[],
+                visual_style_detected="2d_vector_graphic",
+                actionable_diagnosis="retain",
+            ),
+        )
         v.validate_eval_report(report)
-        for name, bad in (("joint_score", 1.1), ("joint_pass", 1), ("constraint_violations", ["fail"]),
-                          ("rsi_feedback", {}), ("paradigm_tag", "private")):
+        for name, bad in (
+            ("task_id", "C1_01"),
+            ("joint_score", 1.1),
+            ("joint_pass", 1),
+            ("constraint_violations", ["fail"]),
+            ("rsi_feedback", {}),
+            ("paradigm_tag", "private"),
+            ("preservation_score", 0.9),
+        ):
             with self.subTest(name=name), self.assertRaises(v.ValidationError):
                 v.validate_eval_report({**report, name: bad})
 

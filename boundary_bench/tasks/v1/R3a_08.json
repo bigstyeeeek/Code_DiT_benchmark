@@ -1,0 +1,122 @@
+{
+  "task_id": "R3a_08",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "human_anatomy",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Elevated rain-slicked city crosswalk crowd with live directional flow chart",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Elevated 45-degree twilight street shot of hundreds of umbrella-carrying pedestrians crossing a neon-lit rain-slicked scramble intersection. Overlaid cleanly in the upper-right glass card is a crisp two-bar chart updating cleanly to 'NORTH 142' and 'EAST 98' with legible vector axis ticks and zero smear from passing reflections.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "NORTH 142",
+              "EAST 98"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "wet asphalt neon reflections",
+              "natural walking umbrellas",
+              "two proportional vector bars"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do neon signs reflect organically off rain-slicked asphalt around umbrellas?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do the overlay bars accurately read 'NORTH 142' and 'EAST 98' with 142 taller than 98?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the upper-right frosted panel blend cleanly without flickering typography?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Do pedestrians move naturally along crosswalk stripes?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Are chart digits crisp across every frame?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "bar_ratio_error"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "ui_compositing"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Hundreds of umbrella pedestrians + wet neon reflections are prohibitive in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT scrambles small chart numbers over dense street detail.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Paired with R2_05 in CP_02: adding live exact directional bar overlay breaks Pure DiT."
+  }
+}

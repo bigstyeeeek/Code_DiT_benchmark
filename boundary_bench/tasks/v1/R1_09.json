@@ -1,0 +1,120 @@
+{
+  "task_id": "R1_09",
+  "regime": "R1_pure_code",
+  "subtask": "R1b_data_infographic",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Vector geometric hexagon emblem assembly with parametric coordinate callouts",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Starting from the exact vector coordinates of the reference hexagonal orbital emblem on a dark slate grid, animate six symmetric outer vertices snapping into place at 60-degree intervals as the golden elliptical ring rotates smoothly by 24 degrees to lock around the cyan core, fading in crisp spaced letters 'AETHER LABS' and 'VER 2.60' below.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "AETHER LABS",
+              "VER 2.60"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.02
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "exact hexagonal symmetry",
+              "tilted elliptical ring intersects cleanly",
+              "clean dark slate vector background"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the assembled emblem form a symmetric regular hexagon around a centered cyan circle?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are the typography strings 'AETHER LABS' and 'VER 2.60' razor-sharp and centered?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the golden orbital ellipse lock smoothly without wobbling or breaking geometry?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are vertex snapping strokes synchronized evenly?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r5",
+          "question": "Is the vector aesthetic clean with zero raster aliasing?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "shape_symmetry"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Trivial SVG / geometric spline keyframing.",
+    "why_pure_dit_fails": "Pure DiT struggles to match exact SVG hexagon coordinates and crisp monospace branding.",
+    "expected_best_workflows": [
+      "C",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Vector coordinate brand assembly (paired in CP_03 against photoreal architectural morph R3b_05)."
+  },
+  "asset_ids": [
+    "A_svg_brand_emblem"
+  ]
+}

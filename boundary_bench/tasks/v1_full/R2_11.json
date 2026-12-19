@@ -1,0 +1,99 @@
+{
+  "task_id": "R2_11",
+  "regime": "R2_pure_dit",
+  "subtask": "R2c_cinematic_vfx",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "material_refraction",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Handheld sunbeams through antique amber glass bottles casting walnut caustics",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Slow creeping handheld close-up across a dusty sunlit antique walnut table holding hand-blown cobalt, emerald, and amber apothecary bottles containing cork stoppers and dried botanicals. As shifting afternoon sunbeams glide past the window blinds, vivid multi-colored caustic light bands ripple smoothly across the textured wood grain.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "hand-blown glass thickness variations",
+              "vibrant chromatic caustics tracking across wood",
+              "floating dust motes in sunbeams"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do cobalt, emerald, and amber bottles show authentic glass wall thickness and imperfections?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do colorful caustic patterns cast onto walnut wood shift coherently as light moves?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are botanical stems inside glass refracted realistically?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do dust motes shimmer softly inside window shafts?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Do bottles remain stationary without melting while camera glides?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Spectral glass caustics + antique imperfect textures are heavy path-tracing tasks for Pure Code.",
+    "why_pure_dit_fails": "Photoreal optical VFX strength for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Chromatic caustics through imperfect hand-blown glass."
+  }
+}

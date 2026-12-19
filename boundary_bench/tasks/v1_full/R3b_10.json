@@ -1,0 +1,112 @@
+{
+  "task_id": "R3b_10",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "count_order"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Five aligned brass compass needles spinning organically to spell crisp star formation",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Overhead felt-lined antique map table: five antique brass pocket compasses sit in an exact horizontal row spaced evenly apart, all red needles pointing strictly North (0 deg) on frame 1. A drifting golden breeze flutters paper corners while all five needles spin organically at varied speeds, locking simultaneously to exact 72-degree symmetric pentagon angles on the last frame.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "compasses",
+            "value": 5
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "exact horizontal row of 5 compasses",
+              "all 5 point strictly upward on frame 1",
+              "exact 72-deg radial angles on final frame"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do all 5 compasses begin pointing strictly North in an evenly spaced row?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do weathered brass bezels, beveled glass, and felt shadows look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do compasses stay strictly count=5 without merging or shifting positions?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do the needles settle into symmetric 72-deg angles by final frame?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Glass glare reflects naturally as needles spin?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "count_acc",
+      "keyframe_lock_psnr"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Antique brass glass reflections + fluttering parchment edges break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT cannot align exact 0-deg start and 72-deg endpoint orientations across 5 objects.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Multi-object angular lock bridged by organic breeze motion."
+  }
+}

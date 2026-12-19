@@ -1,0 +1,123 @@
+{
+  "task_id": "R3a_12",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Photoreal surgical microscope blood-flow capillary view with live velocity overlay",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Brightfield optical microscope footage showing translucent red blood cells pulsing and squeezing naturally through branching capillaries inside living tissue, overlaid with a crisp medical diagnostic sidebar tracking crisp numbers 'FLOW 1.42 mm/s', 'RBC COUNT: 48', and 'RBC_OX: 97%'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "FLOW 1.42 mm/s",
+              "RBC COUNT: 48",
+              "RBC_OX: 97%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "organic flexing red blood discs in capillaries",
+              "clean brightfield optical bokeh",
+              "crisp medical diagnostic card"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do red blood cells deform organically through narrow capillary forks?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are 'FLOW 1.42 mm/s', 'RBC COUNT: 48', and 'RBC_OX: 97%' razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the diagnostic sidebar harmonize cleanly with brightfield background?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are optical depth variations realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Zero OCR distortion over pulsating flow?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "ui_compositing"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Deformable organic blood cell squeezing + biological tissue scatter challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT cannot keep scientific decimal HUD labels accurate.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Microscopy realism + crisp clinical telemetry overlay."
+  }
+}

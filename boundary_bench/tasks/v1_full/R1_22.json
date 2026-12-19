@@ -1,0 +1,115 @@
+{
+  "task_id": "R1_22",
+  "regime": "R1_pure_code",
+  "subtask": "R1d_cad_kinematics",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics",
+      "numeric_physics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Scotch yoke sinusoidal harmonic actuator converting uniform crank angle to x = R cos(wt)",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Precision 2D mechanical CAD diagram on white grid paper: a blue crank pin rotating clockwise at constant angular speed inside a vertical brass slot drives a horizontal red piston rod in exact simple harmonic motion. On the right, a live synchronized green trace draws 'x(t) = 1.00 cos(2*pi*t/2)' matching the piston position.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "x(t) = 1.00 cos(2*pi*t/2)"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "crank pin stays locked inside vertical slot",
+              "horizontal rod moves strictly in x without y drift",
+              "sine curve trace aligns horizontally with piston tip"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the rotating pin track flush inside the vertical slotted yoke without clipping through?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the horizontal piston slide smoothly back and forth strictly along the x-axis?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the live green waveform align at the exact vertical height/phase of the mechanism?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is the equation 'x(t) = 1.00 cos(2*pi*t/2)' clean and legible?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is CAD drafting linework crisp?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "kinematic_error",
+      "ocr_cer"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Closed-form trig kinematics drive Scotch yoke geometry identically.",
+    "why_pure_dit_fails": "Pure DiT decouples crank pin from slot wall and breaks phase match with the graph.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Exact mechanical-to-sinusoid kinematic coupling."
+  }
+}

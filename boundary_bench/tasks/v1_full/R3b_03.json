@@ -1,0 +1,125 @@
+{
+  "task_id": "R3b_03",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "text_formula",
+      "camera_trajectory"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Centered architectural portal glide between two locked frames",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "The opening frame is strictly centered on a sunlit classical oak library archway bearing a crisp brass lintel plaque reading 'ARCHIVE 04'. The camera glides smoothly forward through the doorway past warm wooden bookshelves and steps into a sunlit glass conservatory, ending strictly centered on an ornate octagonal fountain.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "ARCHIVE 04"
+            ],
+            "at_start": true,
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.02
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "centered archway at start",
+              "continuous smooth walk-through",
+              "centered octagonal fountain at end"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the first frame symmetrically centered on the archway with crisp 'ARCHIVE 04' text?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Is the final frame symmetrically centered on an octagonal stone/glass fountain?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the camera glide smoothly through the doorway without abrupt teleport cuts?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do library oak shelves and conservatory glass foliage look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Are architectural perspectives coherent during the forward traversal?",
+          "dimension": "physics"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_fidelity",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Two full photoreal interiors (library + botanical conservatory) require massive 3D asset modeling in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT cannot lock exact start 'ARCHIVE 04' inscription and exact centered end framing simultaneously.",
+    "expected_best_workflows": [
+      "H2",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Keyframe-locked architectural framing + seamless DiT traversal."
+  },
+  "asset_ids": [
+    "A_img_start_blueprint",
+    "A_img_end_logo_lock"
+  ]
+}

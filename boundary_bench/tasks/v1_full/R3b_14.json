@@ -1,0 +1,121 @@
+{
+  "task_id": "R3b_14",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "text_formula",
+      "camera_trajectory"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Macro library globe zooming smoothly from brass engraved 'LAT 31.8 N' to mountain ridge",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Opening keyframe focuses tightly on a polished brass meridian ring engraved sharply with 'LAT 31.8 N // LON 117.2 E' on an antique globe. The camera pulls backward cleanly, passing smoothly out through an open study window into snow-capped alpine peaks, landing centered on an iconic jagged twin-peak mountain silhouette matching the final frame.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "LAT 31.8 N",
+              "LON 117.2 E"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "sharp engraved coordinates on opening frame",
+              "continuous smooth camera transition out window",
+              "centered twin-peak framing on end frame"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are 'LAT 31.8 N' and 'LON 117.2 E' sharp on the opening brass globe meridian?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does camera zoom smoothly backward through the study window seamlessly?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Are antique parchment globe, wood window frame, and snowy peaks photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the final shot frame symmetric twin alpine peaks dead-center?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Exposure adapts naturally from warm interior to bright daylight?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Indoor study-to-alpine continuous exterior shot breaks Pure Code modeling budget.",
+    "why_pure_dit_fails": "Pure DiT smudges opening brass coordinate text and misses final peak framing.",
+    "expected_best_workflows": [
+      "H2",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Precision coordinate opening lock to framed landscape endpoint."
+  }
+}

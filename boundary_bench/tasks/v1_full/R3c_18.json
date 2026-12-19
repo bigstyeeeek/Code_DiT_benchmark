@@ -1,0 +1,243 @@
+{
+  "task_id": "R3c_18",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: coffee grinder frost-to-roast bean swap near crisp scale '18.0 g'",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed morning espresso bar shot: unroasted pale green coffee beans sit inside a clear glass hopper atop a black precision scale whose white LED base displays crisp '18.0 g' beside a clean ceramic cup.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "18.0 g"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the scale LED base read '18.0 g' cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are pale green coffee beans refracted naturally through clear glass?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are ceramic cup, brushed metal base, and morning shadows photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Glass hopper silhouette steady?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Roast only the beans inside the glass hopper into rich glossy dark-mahogany espresso beans with faint wisps of warm aromatic roast smoke inside the glass, keeping the ceramic cup, matte scale body, and '18.0 g' LED readout identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "18.0 g"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_hopper_beans_mask",
+            "psnr_min": 29.0,
+            "ucr_max": 0.06
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the beans inside glass transform to oily dark-roasted mahogany with subtle warm smoke?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does '18.0 g' LED readout stay crisp and unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do dark bean speculars refract properly through the existing glass hopper?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are ceramic cup and countertop untouched from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Smoke stays localized to hopper top?",
+          "dimension": "controllability"
+        }
+      ],
+      "preserve": [
+        "18.0 g LED scale",
+        "ceramic cup",
+        "marble countertop"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the scale LED display from '18.0 g' to '20.5 g', preserving the Turn-2 dark-roasted beans, glass hopper, smoke wisps, and cup identically.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "20.5 g"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_led_mask",
+            "psnr_min": 32.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the scale LED cleanly read '20.5 g'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do dark mahogany roasted beans remain identical to Turn 2?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Are counter marble veins pixel-identical to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does LED illumination match Turn-1 brightness and anti-aliasing?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Zero hopper drift?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "Turn-2 dark beans",
+        "glass hopper",
+        "ceramic cup"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "refraction_consistency"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Glass-refracted bean oil speculars + aromatic wisps challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT morphs ceramic cup and blurs digital gram digits across turns.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn glass-contained material roast + zero-drift LED edit."
+  }
+}

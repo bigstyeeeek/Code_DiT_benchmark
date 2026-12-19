@@ -1,0 +1,250 @@
+{
+  "task_id": "R3c_11",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Three-turn: brass 3:1 gear rig oil spray near crisp spec plate then RPM update",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed workbench close-up matching the 3:1 spur gear rig: greased copper pinion drives a steel spur gear cleanly inside an open cast-iron housing, with a crisp riveted brass nameplate at lower left reading 'RATIO 3:1 | 120 RPM'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "RATIO 3:1",
+              "120 RPM"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the riveted plate 'RATIO 3:1 | 120 RPM' clear and sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do pinion and steel spur teeth mesh cleanly in greased studio lighting?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are cast-iron casing textures photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is the 3:1 relative rotation speed coherent?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r5",
+          "question": "Is the workbench camera fixed?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Add fine golden-brown lubricating oil mist spraying gently onto the top meshing teeth while keeping the gear teeth alignment, cast-iron housing, and lower-left brass plate 'RATIO 3:1 | 120 RPM' completely identical.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "RATIO 3:1",
+              "120 RPM"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_oil_spray_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does fine golden oil spray coat top gear teeth organically?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'RATIO 3:1 | 120 RPM' stay completely sharp and unstained?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does oil mist glisten plausibly on upper steel gear teeth?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Do cast-iron bench corners remain unchanged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Gear meshing remains intact?",
+          "dimension": "physics"
+        }
+      ],
+      "preserve": [
+        "gear meshing",
+        "cast-iron housing",
+        "RATIO 3:1 | 120 RPM nameplate"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Update only the nameplate text on the lower-left brass plate from '120 RPM' to '240 RPM', preserving the Turn-2 oil mist, gear teeth, and housing identically.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "RATIO 3:1",
+              "240 RPM"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_plate_mask",
+            "psnr_min": 31.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the brass nameplate cleanly read 'RATIO 3:1 | 240 RPM'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does Turn-2 oil spray remain intact on upper gears?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Is cast-iron housing pixel-consistent with Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the new '240 RPM' engraving match the brass patina?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Zero plate flicker?",
+          "dimension": "controllability"
+        }
+      ],
+      "preserve": [
+        "Turn-2 oil mist",
+        "gear motion",
+        "cast-iron workbench"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Oil droplet mist + cast-iron grain break lightweight Pure Code.",
+    "why_pure_dit_fails": "Pure DiT blurs small gear nameplate text on spray edit and fails Turn-3 locality.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Paired in CP_11 against CAD gear blueprint R1_24."
+  },
+  "asset_ids": [
+    "A_mesh_gear_3to1"
+  ]
+}

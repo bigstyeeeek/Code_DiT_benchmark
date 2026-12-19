@@ -1,0 +1,115 @@
+{
+  "task_id": "R1_18",
+  "regime": "R1_pure_code",
+  "subtask": "R1b_data_infographic",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Synchronized multi-axis radar polygon comparing 3 neural model profiles",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Minimalist dark telemetry spider chart with 6 crisp radial axes ('PHYSICS', 'OCR', 'SEAM', 'DRIFT', 'SPEED', 'ANATOMY') and rings at 25/50/75/100. Three translucent polygons draw sequentially: Blue ('PURE CODE'), Orange ('PURE PIXEL'), and Emerald ('HYBRID ROUTED'), ending with a bottom summary chip 'ORACLE GAIN +28.4%'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PHYSICS",
+              "OCR",
+              "ANATOMY",
+              "ORACLE GAIN +28.4%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "axes",
+            "value": 6
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the radar web feature 6 clean radial spokes with concentric hexagonal rings?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are all spoke labels ('PHYSICS', 'OCR', 'ANATOMY', etc.) legible around the perimeter?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do three distinct colored polygons animate smoothly onto the spokes?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is 'ORACLE GAIN +28.4%' rendered sharply at the bottom?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is chart symmetry crisp?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "count_acc"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Polar coordinate plotting is trivial in script.",
+    "why_pure_dit_fails": "Pure DiT warps hexagonal spokes and scrambles six perimeter strings simultaneously.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Polar polygon data overlay + perimeter OCR."
+  }
+}

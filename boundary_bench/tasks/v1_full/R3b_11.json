@@ -1,0 +1,123 @@
+{
+  "task_id": "R3b_11",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Molten gold foundry pour cooling cleanly into locked octagonal lab crest",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dark blacksmith studio table: glowing molten gold pours smoothly from a graphite crucible into a shallow slate depression, swirling with hot orange sparks and rising heat haze before cooling, hardening, and brightening cleanly into the exact centered geometric emblem frame reading 'QUANTUM OPTICS LAB // 2026'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "QUANTUM OPTICS LAB // 2026"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "molten gold fluid pour and sparks early",
+              "natural cooling/solidification transition",
+              "exact octagonal crest and clean text at end frame"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does glowing liquid gold splash and settle organically with realistic forge sparks?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does cooling metal transition believably into the solid geometric emblem?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Does the final frame match the exact octagon crest and 'QUANTUM OPTICS LAB // 2026'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Is end-frame typography razor-sharp and free of distortion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are lighting contrast and sparks filmic?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Liquid molten metal fluid + sparks break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT fails to land precisely on the crisp geometric octagon & lab string.",
+    "expected_best_workflows": [
+      "H2",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2",
+      "H4"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Molten metal solidification into locked brand crest."
+  },
+  "asset_ids": [
+    "A_img_end_logo_lock"
+  ]
+}

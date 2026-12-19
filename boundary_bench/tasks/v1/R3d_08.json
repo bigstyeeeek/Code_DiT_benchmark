@@ -1,0 +1,126 @@
+{
+  "task_id": "R3d_08",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Optical dispersion through 60-deg glass prism (n=1.52) in foggy studio",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dark misty optics laboratory table anchored to the 60-degree equilateral crown-glass prism rig (refractive index n=1.52): a collimated white laser beam strikes the left prism face cleanly, refracts downward through the glass interior with realistic internal reflection caustics, and exits the right face dispersing into ordered red (top, shallowest bend), green, and violet (bottom, steepest bend) beams through swirling fog, with a sharp bench card reading 'n = 1.52 | D_min = 38.9 deg'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "n = 1.52",
+              "D_min = 38.9 deg"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "equilateral 60-deg glass prism geometry",
+              "red exits above green above violet (correct dispersion order)",
+              "volumetric beams scatter cleanly in bench fog"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the collimated beam bend symmetrically downward through the equilateral glass prism?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Do dispersed rays follow physical dispersion ordering (Red least bent at top, Violet steepest at bottom)?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Is the plaque 'n = 1.52 | D_min = 38.9 deg' completely crisp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are glass edge refractions, pedestal sheen, and swirling haze photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Do beam exit points match exact prism surface contacts?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "snell_angle_err",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Volumetric misty dispersion caustics inside bevelled glass break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT frequently reverses RGB dispersion order (violet on top) or shoots beam straight through.",
+    "expected_best_workflows": [
+      "H5",
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5",
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Geometric optics dispersion order + refractive glass + volumetric haze + crisp label."
+  },
+  "asset_ids": [
+    "A_mesh_optical_prism",
+    "A_svg_snell_prism"
+  ]
+}

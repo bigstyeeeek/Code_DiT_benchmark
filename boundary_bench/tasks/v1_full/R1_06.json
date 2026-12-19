@@ -1,0 +1,109 @@
+{
+  "task_id": "R1_06",
+  "regime": "R1_pure_code",
+  "subtask": "R1d_cad_kinematics",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Grashof four-bar crank-rocker linkage tracing coupler curve",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean technical diagram of a planar four-bar crank-rocker mechanism (ground pivots fixed at bottom, short input crank rotating continuously 360 degrees clockwise twice over 8 seconds). As the mechanism moves, a glowing orange pen mounted at the midpoint of the coupler link traces its exact closed bean-shaped trajectory curve continuously with no broken segments.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "crank_rotations",
+            "value": 2
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "fixed ground pivots stay stationary",
+              "link lengths stay constant",
+              "closed coupler curve traced accurately"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the two bottom ground pivots remain completely stationary throughout the clip?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Do all four rigid links preserve constant lengths without stretching or bending?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the input crank complete two smooth continuous 360-degree rotations?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Does the orange midpoint tracer draw a continuous closed curve over the mechanism?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Do pin joints remain cleanly connected without disconnecting?",
+          "dimension": "physics"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "link_length_variance",
+      "cycle_count"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Requires solving loop-closure trigonometry per frame.",
+    "why_pure_dit_fails": "Pure DiT violates rigid link lengths and fails to keep the traced coupler curve closed over two full cycles.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Rigid linkage kinematics and closed locus tracing are code-native."
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "task_id": "R3c_10",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: vinyl turntable sleeve lock, tonearm drop, then LED badge edit",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed top-angled close-up of a walnut turntable spinning a black vinyl record under a warm desk lamp, with the crisp center label reading 'SIDE A // 33 RPM' and a parked brushed-aluminum tonearm and corner indicator LED glowing 'MONO'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SIDE A",
+              "33 RPM",
+              "MONO"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are 'SIDE A', '33 RPM', and 'MONO' crisp and readable?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do vinyl micro-grooves reflect warm lamp highlights radially?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Is walnut wood grain and aluminum hardware photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the tonearm stay parked steadily in Turn 1?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Lower only the aluminum tonearm head gently onto the outer vinyl groove with tiny backlit dust motes shimmering across the spinning platter, while preserving the walnut plinth, center label text, and glowing 'MONO' LED.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "SIDE A",
+              "33 RPM",
+              "MONO"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_tonearm_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the tonearm smoothly swing inward and rest cleanly on the record groove?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do walnut plinth and 'MONO' indicator stay identical to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do center label markings remain legible?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the dropped stylus cast subtle specular shadow onto vinyl grooves?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Are dust highlights natural?",
+          "dimension": "realism"
+        }
+      ],
+      "preserve": [
+        "walnut plinth",
+        "MONO LED",
+        "vinyl platter center"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Change only the corner indicator LED text from 'MONO' to 'STEREO' in cyan glow, keeping the engaged Turn-2 tonearm position, spinning vinyl grooves, and walnut plinth completely identical.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "STEREO"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_led_mask",
+            "psnr_min": 32.0,
+            "ucr_max": 0.04
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the corner LED cleanly display 'STEREO' in cyan?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the tonearm remain dropped on the groove (preserving Turn 2)?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Is the walnut plinth outside the LED pixel-identical to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the cyan LED blend naturally onto brushed aluminum?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Are spinning groove highlights preserved without flicker?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "engaged Turn-2 tonearm",
+        "vinyl platter",
+        "walnut plinth"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Radial vinyl speculars + walnut wood grain are tedious to model photoristically in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT loses center label/LED text across multi-turn arm motion and drifts the plinth.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn turntable arm actuation + LED badge update."
+  }
+}

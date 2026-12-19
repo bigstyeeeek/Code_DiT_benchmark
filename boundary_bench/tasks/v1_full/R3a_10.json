@@ -1,0 +1,123 @@
+{
+  "task_id": "R3a_10",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Macro mechanical watch escapement paired with synchronized crisp beat-rate HUD",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Photorealistic macro close-up of an open gold and blued-steel mechanical watch movement ticking rapidly under crisp studio lighting, overlaid with crisp screen-locked vector callout boxes pointing cleanly at the balance wheel and jewel bearing reading '28,800 VPH', 'AMP 295 deg', and '+0.4 s/day'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "28,800 VPH",
+              "AMP 295 deg",
+              "+0.4 s/day"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "macro metallic reflections on balance wheel",
+              "crisp vector callout lines without blur",
+              "zero text shimmer during oscillation"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are blued screws, ruby jewels, and rapid balance wheel oscillations photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are all three callout values ('28,800 VPH', 'AMP 295 deg', '+0.4 s/day') razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do thin vector leader lines stay steady and crisp over bright metal glints?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Does foreground text stay free of gear motion smear?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is macro lighting clean and balanced?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Macro brushed-gold horology + ruby speculars cost huge modeling work in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT smears callout lines and corrupts decimal horology numbers.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Paired in CP_12 against pure-acting watchmaker R2_15."
+  }
+}

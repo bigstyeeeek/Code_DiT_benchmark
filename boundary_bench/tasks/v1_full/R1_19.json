@@ -1,0 +1,117 @@
+{
+  "task_id": "R1_19",
+  "regime": "R1_pure_code",
+  "subtask": "R1c_ui_motion_graphics",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Code-diff pull-request review UI toggling 3 inline comments and green CI checks",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean light-mode developer code-review web screen showing a split diff panel over 12 seconds: line '-   delay = 50' turns highlighted emerald '+   backoff = exp(retry) * 2', two inline review comments slide open cleanly, and the bottom status pill flips sequentially from 'PENDING (2/3)' to 'ALL 3 CHECKS PASSED'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "PENDING (2/3)",
+              "ALL 3 CHECKS PASSED",
+              "backoff = exp(retry) * 2"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "crisp monospace code font",
+              "sequential diff highlight and comment expansion",
+              "steady status transition"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is the monospace diff code '+   backoff = exp(retry) * 2' cleanly readable without garbling?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the CI badge cleanly transition from 'PENDING (2/3)' to 'ALL 3 CHECKS PASSED'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do two inline review comment cards expand smoothly without pushing text off-screen?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are red deletion and green addition diff highlights aligned to lines?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Zero text shimmer across 12 seconds?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "state_accuracy"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Web UI code components handle syntax highlighting and state transitions directly.",
+    "why_pure_dit_fails": "Pure DiT cannot render legible long monospace code diffs over 12 seconds.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Monospace syntax-highlighted UI diff sequence."
+  }
+}

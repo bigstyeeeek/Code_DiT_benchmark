@@ -1,0 +1,144 @@
+{
+  "task_id": "R3d_11",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "Sunlit botanical court high-arc 60-deg projectile (v0=8.0 m/s, apex=2.446 m, range=5.650 m)",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed side view aligned with the courtyard 1.00-meter wooden calibration pole: a bright red ball is launched upward from ground level at a steep 60 degrees and 8.0 m/s, soaring clearly above twice the 1m pole height to a symmetric apex of 2.446 m before descending cleanly to range 5.650 m with a tracking ground shadow.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "trajectory",
+          "spec": {
+            "model": "projectile",
+            "v0": 8.0,
+            "angle_deg": 60,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rmse_norm": 0.09
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "apex_height_m",
+            "value": 2.446
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        },
+        {
+          "id": "c3",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "range_m",
+            "value": 5.65
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.2
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red ball launch at a steep ~60-deg angle rising well above twice the 1m pole?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does it trace a clean symmetric parabola peaking near ~2.45 m and landing near ~5.65 m?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does a ground shadow track smoothly across pavement beneath the ball?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are calibration pole and courtyard textures realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Camera strictly fixed?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "trajectory_rmse",
+      "apex_rel_err",
+      "range_rel_err"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal outdoor courtyard + shadow softness break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT floats high-arc projectiles past the frame edge or violates gravity symmetry.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Steep 60-deg ballistic test against calibrated pole."
+  },
+  "asset_ids": [
+    "A_img_courtyard_scale"
+  ],
+  "physics_ref": {
+    "model": "projectile",
+    "params": {
+      "v0": 8.0,
+      "angle_deg": 60,
+      "g": 9.81,
+      "h0": 0.0
+    }
+  }
+}

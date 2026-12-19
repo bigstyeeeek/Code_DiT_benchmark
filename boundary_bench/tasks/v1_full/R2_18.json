@@ -1,0 +1,99 @@
+{
+  "task_id": "R2_18",
+  "regime": "R2_pure_dit",
+  "subtask": "R2b_organic_fluid_nature",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Starling murmuration ribbons undulating over twilight reed marsh",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Wide tripod shot looking across silhouette wetland reeds beneath a violet-amber dusk sky: thousands of tiny dark starlings swirl together as a single fluid ribbon-like murmuration cloud, splitting, twisting, and rippling cleanly across glowing sunset clouds without flickering into static noise.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "coherent fluid density waves of swirling birds",
+              "natural violet-gold dusk sky gradient",
+              "foreground reeds swaying gently in breeze"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the bird flock undulate smoothly like cohesive organic smoke ribbons rather than static confetti?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Are twilight sky colors and water marsh reflections filmic and rich?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do foreground dark reeds sway gently in natural wind phase?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are bird silhouettes sharp enough to read as a living flock?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is temporal evolution coherent across 8 seconds?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "motion_smoothness"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Emergent thousands-agent feathered flight + dusk atmospheric scattering break Pure Code.",
+    "why_pure_dit_fails": "Organic collective motion showcase for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Swarm murmuration + natural atmospheric lighting."
+  }
+}

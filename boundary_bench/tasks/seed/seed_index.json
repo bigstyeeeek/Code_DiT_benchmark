@@ -1,42 +1,14 @@
-[
-  {
-    "task_id": "C1_01",
-    "title": "Fourier epicycles and a square wave",
-    "turn_count": 1
-  },
-  {
-    "task_id": "C2_01",
-    "title": "Regional sales comparison",
-    "turn_count": 2
-  },
-  {
-    "task_id": "D1_01",
-    "title": "Dinner service at the wok",
-    "turn_count": 1
-  },
-  {
-    "task_id": "D2_01",
-    "title": "Storm on basalt stacks",
-    "turn_count": 1
-  },
-  {
-    "task_id": "B1_01",
-    "title": "Espresso PID telemetry",
-    "turn_count": 1
-  },
-  {
-    "task_id": "B2_01",
-    "title": "Four rose anchors",
-    "turn_count": 1
-  },
-  {
-    "task_id": "B3_01",
-    "title": "Specimen transfer on a digital scale",
-    "turn_count": 2
-  },
-  {
-    "task_id": "B4_01",
-    "title": "Gravity on brushed steel",
-    "turn_count": 1
-  }
-]
+{
+  "source_split": "v1",
+  "count": 8,
+  "task_ids": [
+    "R1_01",
+    "R1_05",
+    "R2_01",
+    "R2_05",
+    "R3a_01",
+    "R3b_01",
+    "R3c_01",
+    "R3d_01"
+  ]
+}

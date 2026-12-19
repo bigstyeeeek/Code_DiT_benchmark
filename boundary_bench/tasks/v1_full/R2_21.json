@@ -1,0 +1,100 @@
+{
+  "task_id": "R2_21",
+  "regime": "R2_pure_dit",
+  "subtask": "R2c_cinematic_vfx",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "material_refraction",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Iridescent soap bubble drifting through golden forest sunbeams before popping",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Ultra-crisp 4K macro tracking close-up inside a quiet pine glade: a fist-sized iridescent soap bubble drifts lazily through dappled golden sunbeams, displaying swirling rainbow thin-film interference currents across its curved surface before softly snapping into tiny sunlit mist droplets at 7 seconds.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "swirling thin-film rainbow interference patterns",
+              "deformed forest reflections on spherical membrane",
+              "gentle mist burst dispersion"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do swirling magenta-cyan-gold thin-film bands evolve fluidly across the bubble skin?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does the curved sphere accurately wrap inverted forest light reflections?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are soft bokeh pine needles and golden light rays cinematic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the late pop release fine droplets naturally without jarring jump-cut?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Bubble trajectory floats smoothly in gentle air?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Thin-film optical interference turbulence + soft burst dynamics are costly in Pure Code.",
+    "why_pure_dit_fails": "Optical micro-VFX strength for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Swirling thin-film optics + soft rupture."
+  }
+}

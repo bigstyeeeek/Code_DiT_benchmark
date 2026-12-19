@@ -1,0 +1,190 @@
+{
+  "task_id": "R3c_04",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "material_refraction",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: recolor poured liquid to cobalt blue while keeping beaker label crisp",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed close-up inside a realistic lab fume hood: a gloved hand pours clear water from a glass Erlenmeyer flask into a cylindrical beaker featuring a crisp white printed label reading 'NaCl 1.0 M'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "NaCl 1.0 M"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "clear water stream enters beaker",
+              "crisp beaker label",
+              "realistic glass refraction"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the beaker label read 'NaCl 1.0 M' crisply across curved glass?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does clear liquid pour naturally from the flask into the beaker?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Is the gloved hand anatomically plausible?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do glass reflections and fume hood backdrop look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is the framing completely steady?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Turn the poured liquid and pooling solution inside the beaker into vivid cobalt-blue dye while keeping the printed label 'NaCl 1.0 M' sharp and readable, and keeping the hand, flask shape, and fume hood completely unchanged.",
+      "constraints": [
+        {
+          "id": "c3",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "NaCl 1.0 M"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c4",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_liquid_mask",
+            "psnr_min": 27.0,
+            "ucr_max": 0.1
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are both the pouring stream and beaker solution now vivid cobalt blue?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the printed label 'NaCl 1.0 M' remain completely legible and unstained?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does the blue solution refract realistically behind the curved glass wall?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are hand motion, flask trajectory, and fume hood background identical to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Is there zero blue color bleeding onto the white glove or bench?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "NaCl 1.0 M label",
+        "gloved hand",
+        "flask geometry",
+        "fume hood"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "refraction_consistency"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code cannot easily match photoreal gloved hand pouring and fluid refraction inside glass.",
+    "why_pure_dit_fails": "Pure DiT smears the 'NaCl 1.0 M' label when recoloring the liquid behind curved glass.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Coupled fluid refraction behind crisp printed text label."
+  }
+}

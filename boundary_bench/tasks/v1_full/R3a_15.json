@@ -1,0 +1,124 @@
+{
+  "task_id": "R3a_15",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Lithium battery thermal runaway chamber footage with live 4-thermocouple readout",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Armored lab test chamber camera capturing a metallic battery cell venting dense grey-white thermal runaway sparks and curling smoke plumes beneath harsh fluorescent light. Top-left crisp diagnostic grid tracks four sharp channel boxes: 'TC1: 184 C', 'TC2: 246 C', 'TC3: 312 C', and 'VENTING'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "TC1: 184 C",
+              "TC2: 246 C",
+              "TC3: 312 C",
+              "VENTING"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "dense turbulent venting smoke and orange sparks",
+              "4 crisp unsmudged corner readout pills",
+              "chamber reflections natural"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do thick smoke plumes and incandescent sparks vent naturally from the battery cell?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do 'TC1: 184 C', 'TC2: 246 C', 'TC3: 312 C', and 'VENTING' read cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does drifting smoke never obscure or corrupt the overlaid diagnostic text?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are industrial chamber walls and clamped test leads steady?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Zero flicker in diagnostic boxes?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Turbulent multi-phase thermal sparks and thick smoke overwhelm Pure Code.",
+    "why_pure_dit_fails": "Pure DiT smears corner thermocouple digits as smoke fills frame.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Hazardous chamber fluid/smoke + crisp multi-channel telemetry."
+  }
+}

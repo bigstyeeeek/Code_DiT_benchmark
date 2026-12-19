@@ -1,0 +1,133 @@
+{
+  "task_id": "R1_02",
+  "regime": "R1_pure_code",
+  "subtask": "R1a_stem_derivation",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Dijkstra shortest-path execution on a 6-node weighted directed graph",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Animate Dijkstra's shortest-path algorithm from source node 'A' on a 6-node directed graph (nodes A, B, C, D, E, F) with visible edge weights '4, 2, 5, 10, 3, 4, 11'. Highlight each settled node in green, update a synchronized right-hand distance table step by step, and conclude with final distances 'A:0 B:4 C:2 D:9 E:5 F:12'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "A:0",
+              "B:4",
+              "C:2",
+              "D:9",
+              "E:5",
+              "F:12"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "graph_nodes",
+            "value": 6
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c3",
+          "type": "order",
+          "spec": {
+            "events": [
+              "settle_A",
+              "settle_C",
+              "settle_B",
+              "settle_E",
+              "settle_D",
+              "settle_F"
+            ]
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are six labeled graph nodes (A through F) and directed weighted edges clearly rendered?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the right-hand distance table update monotonically as nodes are visited?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do settled nodes follow the greedy order A -> C -> B -> E -> D -> F?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do the final table entries match A:0, B:4, C:2, D:9, E:5, F:12 accurately?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Are edge weights and table digits crisp and non-overlapping throughout 12 seconds?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "order_acc"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Graph layout needs careful spacing to avoid label overlap.",
+    "why_pure_dit_fails": "Discrete algorithmic state transitions and persistent numeric table updates are impossible for pixel diffusion.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Stateful graph algorithm visualization over 12s requires symbolic execution."
+  }
+}

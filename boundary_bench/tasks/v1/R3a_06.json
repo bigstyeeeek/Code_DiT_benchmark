@@ -1,0 +1,126 @@
+{
+  "task_id": "R3a_06",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "camera_trajectory"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "fluid_fire_smoke",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "svg"
+  },
+  "title": "Deep-sea ROV reef dive with live bathymetric sonar HUD overlay",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Photorealistic underwater ROV spotlight footage gliding slowly over colorful bioluminescent coral heads and drifting plankton haze at depth, overlaid with a crisp green calibration reticle frame displaying synchronized live corner telemetry 'DEPTH 214.6 m', 'TEMP 4.2 C', and 'O2 98%' that stays razor-sharp throughout ROV motion.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "DEPTH 214.6 m",
+              "TEMP 4.2 C",
+              "O2 98%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "spotlight beam cuts cleanly through underwater particles",
+              "crisp green HUD brackets match corner layout",
+              "HUD never warps with underwater distortion"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Is coral, water turbidity, and volumetric spotlight scattering photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do all three HUD strings ('DEPTH 214.6 m', 'TEMP 4.2 C', 'O2 98%') read sharply?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Do HUD reticle brackets remain rigidly screen-locked without wobbling?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are floating plankton particles visible behind (not smudging over) the HUD text?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Is underwater motion smooth for 8 seconds?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "hud_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal underwater caustics, coral polyps, and particle beams are costly in Pure Code.",
+    "why_pure_dit_fails": "Pure DiT blurs HUD bracket geometry and garbles numeric decimals under turbid water motion.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Weak spatial layer: photoreal ROV reef dive + crisp vector HUD reticle."
+  },
+  "asset_ids": [
+    "A_svg_hud_reticle"
+  ]
+}

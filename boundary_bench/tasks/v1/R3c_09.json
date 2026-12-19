@@ -1,0 +1,179 @@
+{
+  "task_id": "R3c_09",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "organic_motion",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 2,
+    "asset_type": "text_only"
+  },
+  "title": "Two-turn: morning mist behind locked ceramic bonsai and digital hygrometer",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed morning tabletop shot inside a sunlit conservatory: a gnarled juniper bonsai in an unglazed terracotta pot sits beside a small slate digital hygrometer displaying crisp white numbers 'RH 58% | 22 C' against a dark cedar screen.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "RH 58%",
+              "22 C"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the hygrometer clearly display 'RH 58%' and '22 C' without distortion?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Are juniper pine needles, bark texture, and moss photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does morning sunlight softly rim the bonsai pot?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is the cedar screen steady and clean?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Camera completely static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Add soft cool humidifying mist rising slowly behind the bonsai pot and weaving through lower branches without altering the bonsai geometry, terracotta pot rim, dark cedar screen frame, or crisp hygrometer readout 'RH 58% | 22 C'.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "RH 58%",
+              "22 C"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_mist_plume_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does translucent cool mist weave naturally around lower bonsai needles?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Is the hygrometer 'RH 58%' / '22 C' completely sharp and unsmudged?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Are bonsai branch topology and terracotta pot preserved identically to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does mist soften light naturally behind needles without looking painted on?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Are outer corners of the tabletop unchanged?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "juniper bonsai geometry",
+        "terracotta pot",
+        "RH 58% hygrometer readout"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal juniper needle micro-foliage + weaving humidifier mist break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT blurs hygrometer digits and hallucinates new bonsai branches on Turn 2.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Paired with R3b_01 in CP_05: localized volumetric mist synthesis while locking botanical topology + LCD text."
+  }
+}

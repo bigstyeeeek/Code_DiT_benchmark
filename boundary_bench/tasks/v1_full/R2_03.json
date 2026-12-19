@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_03",
+  "regime": "R2_pure_dit",
+  "subtask": "R2b_organic_fluid_nature",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Border collie sprinting through shallow sunset surf",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Low tracking shot along a wet sandy beach at golden hour as a black-and-white border collie sprints joyfully through shallow foaming ocean waves, kicking up glistening spray droplets while wet fur ripples and mirrors of sunset light shimmer across the retreating surf.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "four legs intact in galloping gait",
+              "realistic wet fur texture",
+              "splash droplets react to paws",
+              "golden-hour water reflections"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the border collie maintain four anatomically plausible legs throughout the sprint?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do wet fur locks and tail hairs deform organically with running momentum?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do translucent water splashes and sea foam erupt convincingly around the paws?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Does wet sand reflect the sunset sky and dog silhouette naturally?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is the low-angle camera tracking smooth without jarring temporal artifacts?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "quadruped_integrity"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Simulating quadruped muscle/fur + turbulent ocean foam + wet sand shaders purely in code is prohibitively complex.",
+    "why_pure_dit_fails": "Pure DiT naturally generates rich fur, surf foam, and golden-hour lighting.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Quadruped fur + turbulent surf spray is Pure DiT territory."
+  }
+}

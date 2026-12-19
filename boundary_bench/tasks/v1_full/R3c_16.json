@@ -1,0 +1,246 @@
+{
+  "task_id": "R3c_16",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "ref_image"
+  },
+  "title": "Three-turn: pressure dial steam addition, then needle rotation, then kPa update",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed front close-up of the CNC graduated pressure dial inside a matte industrial cabinet, red needle steady on '180' with crisp LCD readout '24.50 kPa' and clean chrome pipe fittings on the right.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "24.50 kPa"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red needle point cleanly toward tick 180?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Is the digital readout '24.50 kPa' razor-sharp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are brushed metal ring and cabinet fittings realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Graduated dial numerals 30, 90, 150, 210, 270 crisp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Add white pressurized steam jetting diagonally from the right chrome pipe valve without touching the dial glass, red needle at '180', dial ticks, or green readout '24.50 kPa'.",
+      "constraints": [
+        {
+          "id": "c2",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "24.50 kPa"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c3",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_right_pipe_steam_mask",
+            "psnr_min": 29.0,
+            "ucr_max": 0.07
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does pressurized white steam billow convincingly from the right pipe valve?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Is the entire dial face (needle + '24.50 kPa' + numerals) identical to Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Does stray steam cast subtle soft haze over outer bezel edge without smudging text?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Left cabinet side completely untouched?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Steam velocity looks pressurized?",
+          "dimension": "physics"
+        }
+      ],
+      "preserve": [
+        "dial glass",
+        "red needle 180",
+        "24.50 kPa display"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Rotate the red needle clockwise to '240' and update only the green window to '48.00 kPa', while keeping the active Turn-2 steam jet, dial numerals, and metal cabinet identical.",
+      "constraints": [
+        {
+          "id": "c4",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "48.00 kPa"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c5",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_dial_interior_mask",
+            "psnr_min": 30.0,
+            "ucr_max": 0.05
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red needle move to the 240 tick and readout update to '48.00 kPa'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does Turn-2 right steam jet keep billowing cleanly?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do dial tick numerals remain unwarped from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does cabinet outside bezel show zero cumulative drift from Turn 1?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Window update matches LCD phosphor style?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "Turn-2 steam jet",
+        "dial tick numerals",
+        "industrial cabinet"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Turbulent pressurized pipe steam + metal wear break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT smears graduated dial ticks across 3 turns of mixed steam + pointer edits.",
+    "expected_best_workflows": [
+      "H3",
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3",
+      "H5"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Three-turn mixed fluid insertion + programmatic needle/LCD update."
+  },
+  "asset_ids": [
+    "A_img_graduated_dial"
+  ]
+}

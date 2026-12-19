@@ -1,0 +1,100 @@
+{
+  "task_id": "R2_19",
+  "regime": "R2_pure_dit",
+  "subtask": "R2b_organic_fluid_nature",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "material_refraction",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Slow-motion crimson honey ribbon folding over warm buttered sourdough slice",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Extreme macro culinary lighting shot: golden viscous wildflower honey pours lazily off a wooden dipper, coiling into glossy self-folding ribbons atop coarse open crumb of toasted sourdough bread, trapping tiny glowing air bubbles inside translucent amber droplets.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "characteristic viscous honey coiling folds",
+              "translucent amber honey depth and micro-bubbles",
+              "crusty porous sourdough crumb texture"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does viscous honey coil naturally upon touching the bread instead of splashing like water?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do warm backlight and subsurface amber transmission illuminate internal bubbles?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are sourdough crust blisters and porous crumb alveoli tactile and crisp?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is the wooden honey dipper steady?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Are specular highlights rich and glossy?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Non-Newtonian viscous coiling + subsurface honey bubbles + porous bread crust break Pure Code.",
+    "why_pure_dit_fails": "Tactile food macro showcase for Pure DiT.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Visco-elastic fluid rope coiling + subsurface gastronomy."
+  }
+}

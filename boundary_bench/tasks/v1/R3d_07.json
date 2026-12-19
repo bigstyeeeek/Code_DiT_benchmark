@@ -1,0 +1,130 @@
+{
+  "task_id": "R3d_07",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Friction-coupled 30-deg rough oak incline descent (mu=0.15, a=3.631 m/s^2)",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed perpendicular side view matching the 30-degree incline rig inside a warm sunlit woodworking studio: a glossy bright red lacquered wooden block starts from rest at the top of a rough-grained oak plank angled at exactly 30 degrees (kinetic friction coefficient mu=0.15) and accelerates smoothly down the 2.5-meter slope at 3.631 m/s^2, kicking faint wood dust along its path.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "acceleration_m_s2",
+            "value_m_s2": 3.6306,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.16
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "clear 30-degree slope angle",
+              "red block accelerates smoothly down rather than constant speed",
+              "contact shadow stays tight beneath block on oak grain"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red block start cleanly from rest and accelerate perceptibly down the oak slope?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does it descend noticeably slower than frictionless steel (exact a~3.63 m/s^2)?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the block maintain flush surface contact with the 30-deg plank without hovering?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r4",
+          "question": "Are oak wood grain, varnish sheen, and studio lighting photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does the ramp remain completely rigid and stationary?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "accel_rel_error"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal rough oak wood pores + studio light falloff are heavy to write purely in Code.",
+    "why_pure_dit_fails": "Pure DiT runs at constant velocity or ignores kinetic friction slowdown mu=0.15.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired with R3d_01 in CP_07: distinguishes mu=0.0 (4.905) vs mu=0.15 (3.631) quantitative friction."
+  },
+  "asset_ids": [
+    "A_mesh_incline_30deg"
+  ],
+  "physics_ref": {
+    "model": "incline",
+    "params": {
+      "theta_deg": 30,
+      "mu": 0.15,
+      "g": 9.81,
+      "length_m": 2.5
+    }
+  }
+}

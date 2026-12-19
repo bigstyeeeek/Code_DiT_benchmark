@@ -1,0 +1,129 @@
+{
+  "task_id": "R3d_13",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "ref_image"
+  },
+  "title": "High-elasticity green silicone sphere bouncing on sunlit travertine (e=0.80, ratio=0.64)",
+  "video": {
+    "duration_s": 6,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed side view aligned with the courtyard metric calibration scale: a bright green silicone sphere drops from rest at 2.00 m onto clean travertine stone and rebounds vigorously at restitution coefficient e = 0.80 (rebound height ratio 0.6400 per bounce), compressing imperceptibly at contact and casting a sharp dynamic sun shadow.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "rebound_height_ratio",
+            "value": 0.64,
+            "color": "green"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.15
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "clean gravity acceleration",
+              "noticeably livelier bounce (~64% peak retention) than dull rubber",
+              "tight sun shadow contact on impact"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the green silicone sphere bounce crisply 4+ times with ~64% peak retention?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does ground shadow converge cleanly beneath sphere at each travertine bounce?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Are travertine stone pores and sphere sheen photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is the 1m calibration pole unwarped?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera strictly side-on?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "rebound_ratio_rel_err"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Natural sun travertine lighting + shadow softness challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT violates restitution conservation (gains energy or hovers).",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired in CP_14 against e=0.75 (0.5625) R3d_05 to test restitution coefficient sensitivity."
+  },
+  "asset_ids": [
+    "A_img_courtyard_scale"
+  ],
+  "physics_ref": {
+    "model": "bounce",
+    "params": {
+      "h0_m": 2.0,
+      "e": 0.8,
+      "g": 9.81
+    }
+  }
+}

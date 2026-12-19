@@ -1,0 +1,121 @@
+{
+  "task_id": "R3a_17",
+  "regime": "R3_hybrid",
+  "subtask": "R3a_weak_layer",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "weak",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Olympic sprint start blocks slow-motion shot with crisp split-time biomechanics HUD",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Trackside 120fps slow-motion shot of three sprinters exploding off starting blocks across wet red rubber track lanes under stadium floodlights, with clean lane-tracking vector tags floating smoothly above lane 2 and lane 4 reading 'LANE 2: 0.138 s RT | 10.4 m/s' and 'LANE 4: 0.152 s RT | 10.1 m/s'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "LANE 2: 0.138 s RT",
+              "10.4 m/s",
+              "LANE 4: 0.152 s RT"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "count",
+          "spec": {
+            "what": "sprinters",
+            "value": 3
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do three sprinters drive forward athletically with natural limb count and muscle tension?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do lane tags track smoothly beside runners while keeping decimal numbers crisp?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Are water droplets kicked off track rubber and floodlight flares realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are tag leader pointers attached cleanly without blocking athletes' faces?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r5",
+          "question": "Runner count remains strictly 3?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "count_acc"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ],
+    "seam": [
+      "hud_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal multi-athlete explosive sprinting breaks Pure Code.",
+    "why_pure_dit_fails": "Pure DiT scrambles multiple floating decimal split tags.",
+    "expected_best_workflows": [
+      "H1"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H1"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Multi-athlete biomechanics + crisp tracked timing callouts."
+  }
+}

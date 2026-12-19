@@ -1,0 +1,121 @@
+{
+  "task_id": "R1_24",
+  "regime": "R1_pure_code",
+  "subtask": "R1d_cad_kinematics",
+  "axes": {
+    "precision_axes": [
+      "geometry_kinematics",
+      "text_formula"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Orthographic wireframe 3:1 spur gear mesh verification with involute pitch circles",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Clean orthographic engineering blueprint view derived from the 3:1 spur gear pair mesh: a 12-tooth copper pinion on the left meshes without overlap against a 36-tooth steel spur gear on the right, highlighting dashed pitch-circle tangency and crisp center-distance badge 'Z1=12 | Z2=36 | CD = 1.20 m | 3:1'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "Z1=12",
+              "Z2=36",
+              "CD = 1.20 m",
+              "3:1"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "clear tangent dashed pitch circles",
+              "teeth interleave cleanly at mesh point",
+              "left gear turns 3x faster than right gear"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do pinion teeth cleanly enter spaces between larger gear teeth without overlapping?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the smaller 12-tooth gear rotate visibly 3 times faster than the 36-tooth gear?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Are dashed pitch circles shown touching tangentially at the mesh point?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are 'Z1=12', 'Z2=36', 'CD = 1.20 m', and '3:1' sharp and uncorrupted?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is blueprint vector grid crisp?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "kinematic_error",
+      "ocr_cer"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Involute pitch geometry + 3:1 angular phase relationship are exact in code.",
+    "why_pure_dit_fails": "Pure DiT melts meshing teeth and loses the 3:1 speed ratio.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired in CP_11 against photoreal brass gear forge scene R3c_11."
+  },
+  "asset_ids": [
+    "A_mesh_gear_3to1"
+  ]
+}

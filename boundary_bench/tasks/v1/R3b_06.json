@@ -1,0 +1,102 @@
+{
+  "task_id": "R3b_06",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Twin bamboo ink brushes converging to paint a symmetric circular seal",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Overhead macro shot of coarse handmade rice paper lit by warm studio lamp: two real bamboo calligraphy brushes loaded with wet sumi ink begin strictly at two fixed red alignment crosshairs on the left and right edges, sweeping symmetrically across fibrous paper with authentic bristle drag and ink bleed to join into an unbroken circular Zen enso ring at the center by frame end.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "brushes begin strictly on left and right red crosshairs",
+              "realistic wet ink soaking into rice paper fibers",
+              "two arcs join seamlessly into one closed circle"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the brush tips start aligned at the left/right alignment markers on frame 1?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does wet black ink bleed organically along rice-paper fibers behind moving bristles?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do the two semicircular sweeps close cleanly without gaps at the center?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do bamboo handles and wet brush bristles stay geometrically coherent?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is lighting steady across the studio table?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "keyframe_lock_psnr",
+      "circle_circularity"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Bristle fiber fluid capillary bleed into rice paper is tough to code photoristically.",
+    "why_pure_dit_fails": "Pure DiT misses exact start marker coordinates and symmetric circle closure.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Exact geometric brush endpoint lock + organic ink capillary absorption."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "task_id": "R2_22",
+  "regime": "R2_pure_dit",
+  "subtask": "R2c_cinematic_vfx",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "material_refraction",
+      "photoreal_lighting",
+      "organic_motion"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Glowing bioluminescent jellyfish pulsing gracefully through abyssal blue currents",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Deep ocean macro shot against velvety midnight-blue water: three translucent moon jellyfish pulse rhythmically upward, glowing with soft neon-cyan and violet bioluminescence along delicate scalloped bells as trailing gossamer oral arms drift lazily in glowing plankton currents.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "smooth rhythmic bell contraction cycles",
+              "translucent glowing internal canals",
+              "graceful trailing translucent tentacles"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do all jellyfish bells contract and relax smoothly in rhythmic propulsion?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does bioluminescent glow illuminate semi-transparent bell tissues realistically?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do gossamer tentacles trail fluidly behind bell motion without breaking apart?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Are tiny illuminated plankton motes scattered realistically in depth?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is abyssal underwater lighting rich and noise-free?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "motion_smoothness"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Soft subsurface bioluminescent membranes + flowing gossamer filaments challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT aesthetic sweet spot.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Translucent bioluminescent marine motion."
+  }
+}

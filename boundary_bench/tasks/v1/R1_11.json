@@ -1,0 +1,118 @@
+{
+  "task_id": "R1_11",
+  "regime": "R1_pure_code",
+  "subtask": "R1c_ui_motion_graphics",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Responsive three-step checkout price arithmetic state machine",
+  "video": {
+    "duration_s": 9,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Minimalist light UI screen showing a 3-step stepper header ('1. CART' -> '2. SHIPPING' -> '3. PAID'). When step 2 activates at 3s, an Express Courier toggle switches on, updating the crisp itemized ledger from '$128.00 + $0.00 = $128.00' to '$128.00 + $12.00 = $140.00' before step 3 stamps 'ORDER CONFIRMED' in green.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "$128.00",
+              "$12.00",
+              "$140.00",
+              "ORDER CONFIRMED"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "3 stepper nodes progress cleanly",
+              "toggle switch state visually flips",
+              "arithmetic equation updates consistently"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do stepper indicators '1. CART', '2. SHIPPING', '3. PAID' activate in exact order?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the ledger arithmetically update to '$128.00 + $12.00 = $140.00' when Express turns on?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Is 'ORDER CONFIRMED' stamped crisply in the final step?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do toggle animations and layout margins remain pixel-stable?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is contrast crisp across all UI labels?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "state_accuracy"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Deterministic UI state machine.",
+    "why_pure_dit_fails": "Pure DiT fails arithmetic consistency ($128+$12=$140) and corrupts currency glyphs.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Arithmetic currency ledger + multi-state UI."
+  }
+}

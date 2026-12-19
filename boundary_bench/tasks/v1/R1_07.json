@@ -1,0 +1,117 @@
+{
+  "task_id": "R1_07",
+  "regime": "R1_pure_code",
+  "subtask": "R1a_stem_derivation",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Scaled dot-product attention matrix & softmax row normalization walkthrough",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "On a dark obsidian grid, show two crisp 3x3 numeric matrices 'Q' and 'K^T' multiplying step by step to highlight each dot product, then dividing by 'sqrt(d_k) = 2.0' and applying row-wise softmax into a probability heatmap whose bottom row displays exact normalized weights '[0.09, 0.24, 0.67]' summing to '1.00'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "sqrt(d_k) = 2.0",
+              "[0.09, 0.24, 0.67]",
+              "1.00"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.03
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "3x3 grids clearly aligned",
+              "highlighted active row and column during multiply",
+              "softmax heatmap rows sum to 1.00"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are all matrix cells crisp 3x3 aligned digits without overlapping fonts?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does 'sqrt(d_k) = 2.0' render accurately throughout normalization?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Does the bottom probability row show '[0.09, 0.24, 0.67]' cleanly?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do row/column highlights visibly trace matrix multiplication order?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r5",
+          "question": "Is background slate high-contrast and free of visual noise?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "state_accuracy"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Straightforward 2D math visualization engine syntax.",
+    "why_pure_dit_fails": "Pure DiT scrambles dense 3x3 numeric tables and loses arithmetic correspondence across steps.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Dense symbolic matrix arithmetic breaks pure pixel diffusion."
+  }
+}

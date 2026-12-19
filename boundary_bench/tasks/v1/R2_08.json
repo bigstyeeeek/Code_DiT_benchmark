@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_08",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Jazz saxophonist improvising beneath moody amber club spotlight",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Shallow depth-of-field medium shot in a dim basement jazz club: a tenor saxophonist with eyes half-closed performs an expressive solo. Capture rapid natural finger movement across brass keywork, puffed cheeks and embouchure tension, warm amber rim-light reflecting off lacquered brass curves, and drifting ambient haze.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "expressive musician face and embouchure",
+              "believable finger keywork articulation",
+              "authentic lacquered brass reflections and bokeh"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do facial cheeks, brow tension, and mouthpiece contact look human and natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do fingers articulate saxophone keys naturally without merging into brass rods?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Are specular amber highlights along the curved brass bell realistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does club haze drift organically through the rim light?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is instrument geometry and musician identity stable across the clip?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Photoreal facial embouchure, articulated human hands, and atmospheric stage haze break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT excels at musical human performance and specular lighting.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Human musical expression + fine brass speculars."
+  }
+}

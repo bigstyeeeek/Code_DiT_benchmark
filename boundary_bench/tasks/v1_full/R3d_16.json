@@ -1,0 +1,114 @@
+{
+  "task_id": "R3d_16",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "camera_trajectory",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "12-15s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "360-deg orbital shot around floating glass terrarium verifying front-to-back object occlusion",
+  "video": {
+    "duration_s": 12,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "12-second smooth continuous 360-degree camera orbit inside a sunlit loft around a crystal hexagonal glass terrarium holding three distinct objects inside: a miniature red clay fox facing forward on the left, a glowing amber crystal spire at center, and a tiny blue porcelain vase on the right. As the camera circles behind the glass at 4-8s, relative left-right order cleanly reverses with accurate glass refraction and persistent object shapes.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "terrarium_objects",
+            "value": 3
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "continuous smooth 360-deg camera circle",
+              "exact 3 objects visible in swapped left-right order from back view",
+              "realistic glass bevel reflections throughout orbit"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the camera complete a smooth unbroken 360-degree orbit around the terrarium?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "When viewed from behind (4-8s), do left/right objects reverse properly with true rear occlusion?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Do all 3 objects (fox, crystal, blue vase) persist without morphing or vanishing?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are beveled glass reflections, moss, and loft sunlight photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Does final frame return smoothly to starting view?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "camera_rot_err",
+      "scene_consistency"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "360-deg backlit glass terrarium + loft depth bokeh strain Pure Code.",
+    "why_pure_dit_fails": "Pure DiT hallucinates front-facing copies on the rear side and loses left-right 3D parity.",
+    "expected_best_workflows": [
+      "H5",
+      "H4"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5",
+      "H4"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "3D orbital occlusion & refractive parity test."
+  }
+}

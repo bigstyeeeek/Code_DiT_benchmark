@@ -1,0 +1,101 @@
+{
+  "task_id": "R2_04",
+  "regime": "R2_pure_dit",
+  "subtask": "R2b_organic_fluid_nature",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Gusty autumn wind over misty birch forest and mountain stream",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Wide handheld-style nature shot of a misty mountain birch grove beside a rocky clear stream in autumn: sudden wind gusts sweep thousands of golden leaves into the air, tall grass ripples in waves, and turbulent water rushes over mossy stones under dappled morning sunbeams.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "thousands of fluttering leaves",
+              "coherent wind wave in grass",
+              "turbulent stream water",
+              "volumetric morning mist"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do thousands of golden leaves flutter and drift naturally in coherent wind gusts?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Do tall grass and birch branches sway smoothly with consistent wind direction?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does the mountain stream exhibit realistic whitewater foam around mossy rocks?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Do volumetric sunbeams filter convincingly through drifting morning mist?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is the scene free of repetitive tiled textures or rigid geometric stiffness?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "natural_dynamics"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Thousands of chaotic deforming leaves, mist scattering, and whitewater cannot be coded cleanly without heavy production assets.",
+    "why_pure_dit_fails": "Pure DiT generates dense natural stochasticity effortlessly.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "High-entropy organic foliage, mist, and stream turbulence favor Pure DiT."
+  }
+}

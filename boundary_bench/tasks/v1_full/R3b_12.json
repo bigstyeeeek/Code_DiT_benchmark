@@ -1,0 +1,112 @@
+{
+  "task_id": "R3b_12",
+  "regime": "R3_hybrid",
+  "subtask": "R3b_keyframe_interp",
+  "axes": {
+    "precision_axes": [
+      "keyframe_lock",
+      "count_order"
+    ],
+    "realism_axes": [
+      "organic_motion",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "keyframe",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Six seasonal oak leaves arranged in circle cycling green to crimson autumn to frost",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Overhead macro shot on natural limestone slab: six real veined oak leaves begin symmetrically arranged in a neat hexagram ring, bright fresh spring green on frame 1. Over 8 seconds sunlight warms then chills while every leaf retains its exact stem position and transforms organically through deep autumn crimson into rime-frosted silver winter texture.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "count",
+          "spec": {
+            "what": "oak_leaves",
+            "value": 6
+          },
+          "verifier": "program",
+          "weight": 1
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "6 leaves remain fixed in exact hexagram layout",
+              "continuous green -> amber/crimson -> frosted evolution",
+              "authentic leaf vein texture"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are 6 leaves cleanly positioned in a symmetric 6-fold circle on opening frame?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Do leaves transform organically from spring green to crimson to crisp frost crystals?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Do leaf outlines and stem positions stay strictly pinned without wandering?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Are limestone texture and frost micro-crystals photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Lighting transition feels smooth across 8 seconds?",
+          "dimension": "seam"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "count_acc",
+      "keyframe_lock_psnr"
+    ],
+    "realism": [
+      "videoscore2"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Biological seasonal senescence + frost crystal growth break Pure Code.",
+    "why_pure_dit_fails": "Pure DiT drifts leaf count and shifts pinned hexagram geometry over 8 seconds.",
+    "expected_best_workflows": [
+      "H2"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H2"
+    ],
+    "expected_worst": [
+      "C",
+      "D"
+    ],
+    "rationale": "Organic seasonal texture transformation on pinned 6-fold spatial anchors."
+  }
+}

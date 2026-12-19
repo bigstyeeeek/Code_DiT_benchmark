@@ -1,0 +1,134 @@
+{
+  "task_id": "R3d_14",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Light-into-heavy 1:3 elastic billiard rebound (v1'=-1.6 m/s, v2'=+1.6 m/s)",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed side view of a green wool billiard rail bathed in overhead warm pendant light: a lighter bright red cue ball (0.10 kg) traveling right at 3.2 m/s strikes a stationary 3x heavier blue ball (0.30 kg) head-on. Because the target is heavier, the red ball rebounds backward left at 1.60 m/s while the blue ball moves right at 1.60 m/s.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "trajectory",
+          "spec": {
+            "model": "elastic_collision_1d",
+            "colors": [
+              "red",
+              "blue"
+            ]
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rmse_norm": 0.12
+          }
+        },
+        {
+          "id": "c2",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "post_collision_v",
+            "v1_after": -1.6,
+            "v2_after": 1.6
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.25
+          }
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the lighter red ball noticeably rebound BACKWARD (leftward) after striking the heavier blue ball?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does the heavier blue ball move rightward smoothly at moderate speed (~1.6 m/s)?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Do balls maintain spherical shape and crisp collision contact without overlapping?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r4",
+          "question": "Are green felt nap and glossy billiard reflections photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Camera static side-on?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "momentum_error",
+      "trajectory_rmse"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Billiard felt nap + studio lighting challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT fails backward rebound of light striker vs 3x heavier target.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Paired in CP_15 against equal-mass stop (R3d_03) & 2:1 push-through (R3d_09)."
+  },
+  "physics_ref": {
+    "model": "elastic_collision_1d",
+    "params": {
+      "m1": 0.1,
+      "m2": 0.3,
+      "v1": 3.2,
+      "v2": 0.0,
+      "x1": 0.2,
+      "x2": 1.2,
+      "radius": 0.03
+    }
+  }
+}

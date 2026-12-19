@@ -1,0 +1,119 @@
+{
+  "task_id": "R1_17",
+  "regime": "R1_pure_code",
+  "subtask": "R1b_data_infographic",
+  "axes": {
+    "precision_axes": [
+      "text_formula",
+      "count_order"
+    ],
+    "realism_axes": [
+      "clean_typography"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Animated candlesticks OHLC financial chart with moving-average crossover alert",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dark trading terminal chart rendering 24 crisp green and red OHLC candlesticks scrolling across price ticks '$100' to '$140', while smooth cyan 7-day and amber 20-day moving-average curves cross upward at bar 16, popping a sharp emerald badge reading 'GOLDEN CROSS // $124.80 | +8.4%'.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "$100",
+              "$140",
+              "GOLDEN CROSS",
+              "$124.80",
+              "+8.4%"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.04
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "thin wicks centered on OHLC candle bodies",
+              "two distinct smooth MA lines intersecting",
+              "steady price grid"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do candlesticks show crisp vertical high-low wicks centered on rectangular bodies?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the cyan fast line cross above the amber slow line cleanly beneath the callout?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r3",
+          "question": "Does the alert badge accurately read 'GOLDEN CROSS // $124.80 | +8.4%'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do horizontal y-axis dollar labels stay stable without shimmer?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Is color separation crisp?",
+          "dimension": "realism"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "ocr_cer",
+      "line_accuracy"
+    ],
+    "realism": [
+      "vlm_aesthetic"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Code chart libraries draw OHLC geometry natively.",
+    "why_pure_dit_fails": "Pure DiT smears candlestick wicks and misprints currency numerals.",
+    "expected_best_workflows": [
+      "C"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "C"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "Dense financial candle geometry + crossover callout."
+  }
+}

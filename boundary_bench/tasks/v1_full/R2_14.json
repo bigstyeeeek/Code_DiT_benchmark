@@ -1,0 +1,102 @@
+{
+  "task_id": "R2_14",
+  "regime": "R2_pure_dit",
+  "subtask": "R2a_human_acting",
+  "axes": {
+    "precision_axes": [
+      "none"
+    ],
+    "realism_axes": [
+      "human_anatomy",
+      "fluid_fire_smoke",
+      "photoreal_lighting"
+    ],
+    "coupling_level": "none",
+    "duration_tier": "8-10s",
+    "edit_turns": 1,
+    "asset_type": "text_only"
+  },
+  "title": "Ballet dancer executing slow pirouette through swirling theatrical dry-ice fog",
+  "video": {
+    "duration_s": 8,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Dramatic dark theater stage illuminated by a crisp overhead cool-white spotlight beam: a ballerina in a flowing silk tulle dress spins gracefully en pointe, her arms sweeping smoothly through ankle-deep swirling dry-ice vapor that curls into luminous vortices behind her pleated skirt hem.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "graceful continuous human pirouette balance",
+              "translucent swirling silk tulle layers",
+              "swirling dry-ice fog reacting to spin"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Do the dancer's limbs, neck line, and pointe balance look anatomically convincing?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does layered tulle fabric flare and ripple organically during rotation?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r3",
+          "question": "Does ankle-deep dry-ice vapor curl coherently in the wake of spinning movement?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Is overhead spotlight volumetric falloff natural?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Zero limb duplication during 360-deg turns?",
+          "dimension": "preservation"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "anatomy_score",
+      "temporal_stability"
+    ],
+    "realism": [
+      "videoscore2",
+      "vbench2_human_fidelity"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Coupled human spin + flowing multilayer silk + vortex stage fog overwhelm Pure Code.",
+    "why_pure_dit_fails": "Pure DiT showcase for athletic human grace + fluid cloth/vapor.",
+    "expected_best_workflows": [
+      "D"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "D"
+    ],
+    "expected_worst": [
+      "C"
+    ],
+    "rationale": "Human choreography + coupled cloth & fog wakes."
+  }
+}

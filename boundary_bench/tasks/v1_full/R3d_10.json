@@ -1,0 +1,130 @@
+{
+  "task_id": "R3d_10",
+  "regime": "R3_hybrid",
+  "subtask": "R3d_global_3d_physics",
+  "axes": {
+    "precision_axes": [
+      "numeric_physics",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "photoreal_lighting",
+      "material_refraction"
+    ],
+    "coupling_level": "global_strong",
+    "duration_tier": "5s",
+    "edit_turns": 1,
+    "asset_type": "mesh_cc0"
+  },
+  "title": "Steep 35-deg wet granite incline descent (a = 5.627 m/s^2) with spray reflections",
+  "video": {
+    "duration_s": 3,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed perpendicular side view of a sunlit wet grey granite slab inclined steeply at 35 degrees (3.0 m length, frictionless water film): a glossy bright red block releases from rest at the top and slides rapidly down at constant acceleration 5.627 m/s^2, casting crisp moving reflections across the wet rock.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "physics_quantity",
+          "spec": {
+            "quantity": "acceleration_m_s2",
+            "value_m_s2": 5.6268,
+            "color": "red"
+          },
+          "verifier": "tracker",
+          "weight": 1,
+          "tolerance": {
+            "rel": 0.16
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "clear 35-degree slope steepness",
+              "block visibly speeds up from rest",
+              "moving specular reflection on wet granite"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the red block start from rest and accelerate steeply down the 35-deg granite plane?",
+          "dimension": "physics"
+        },
+        {
+          "id": "r2",
+          "question": "Does its wet surface reflection follow tightly beneath the block face?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Are damp granite stone grain and water sheen photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r4",
+          "question": "Does the ramp remain stationary and unwarped?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r5",
+          "question": "Camera strictly side-on?",
+          "dimension": "controllability"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "accel_rel_error"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "physics": [
+      "phygeneval",
+      "videophy2_joint"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Wet granite specular reflections challenge Pure Code.",
+    "why_pure_dit_fails": "Pure DiT slides blocks at uniform linear speed rather than 5.627 m/s^2 gravity.",
+    "expected_best_workflows": [
+      "H5"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H5"
+    ],
+    "expected_worst": [
+      "D"
+    ],
+    "rationale": "High-angle wet incline acceleration verification."
+  },
+  "asset_ids": [
+    "A_mesh_incline_30deg"
+  ],
+  "physics_ref": {
+    "model": "incline",
+    "params": {
+      "theta_deg": 35,
+      "mu": 0.0,
+      "g": 9.81,
+      "length_m": 3.0
+    }
+  }
+}

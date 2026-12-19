@@ -1,0 +1,264 @@
+{
+  "task_id": "R3c_03",
+  "regime": "R3_hybrid",
+  "subtask": "R3c_local_coupled_edit",
+  "axes": {
+    "precision_axes": [
+      "edit_locality",
+      "text_formula",
+      "geometry_kinematics"
+    ],
+    "realism_axes": [
+      "fluid_fire_smoke",
+      "photoreal_lighting",
+      "clean_typography"
+    ],
+    "coupling_level": "local_strong",
+    "duration_tier": "5s",
+    "edit_turns": 3,
+    "asset_type": "text_only"
+  },
+  "title": "Three-turn: candle ignition next to crisp brass compass then needle rotation",
+  "video": {
+    "duration_s": 5,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "turns": [
+    {
+      "turn_id": 1,
+      "instruction": "Fixed close-up on a dark oak table showing a brass mechanical compass on the left with crisp engraved cardinal letters 'N', 'E', 'S', 'W' and its red needle pointing straight to 'N', beside an unlit white beeswax candle on the right.",
+      "constraints": [
+        {
+          "id": "c1",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c2",
+          "type": "vlm_checklist",
+          "spec": {
+            "items": [
+              "unlit candle on right",
+              "compass needle points N",
+              "sharp brass markings"
+            ]
+          },
+          "verifier": "vlm",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Are cardinal markings N, E, S, W sharp and positioned correctly around the dial?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the compass needle point cleanly toward 'N'?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r3",
+          "question": "Is the candle clearly unlit?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r4",
+          "question": "Do wood grain, beeswax, and brushed brass look photorealistic?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r5",
+          "question": "Is camera framing completely locked?",
+          "dimension": "controllability"
+        }
+      ]
+    },
+    {
+      "turn_id": 2,
+      "instruction": "Ignite a flickering warm flame on the candle wick casting subtle warm reflections onto the nearby brass rim of the compass; keep the compass markings 'N, E, S, W', needle pointing 'N', and oak table grain identical.",
+      "constraints": [
+        {
+          "id": "c3",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c4",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_flame_and_rim_glow",
+            "psnr_min": 26.0,
+            "ucr_max": 0.12
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does a realistic flickering flame burn atop the beeswax candle?",
+          "dimension": "realism"
+        },
+        {
+          "id": "r2",
+          "question": "Does warm candlelight cast plausible reflections on the right rim of the brass compass?",
+          "dimension": "seam"
+        },
+        {
+          "id": "r3",
+          "question": "Do the dial markings N, E, S, W stay completely sharp and uncorrupted?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Does the needle still point straight to 'N'?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Do distant wood grain areas remain unchanged from Turn 1?",
+          "dimension": "preservation"
+        }
+      ],
+      "preserve": [
+        "compass markings",
+        "needle angle N",
+        "oak wood grain"
+      ]
+    },
+    {
+      "turn_id": 3,
+      "instruction": "Rotate only the compass needle smoothly clockwise by 45 degrees so it points halfway between 'N' and 'E' (NE), while keeping the lit flickering candle flame, warm rim light, markings, and table identical.",
+      "constraints": [
+        {
+          "id": "c5",
+          "type": "text",
+          "spec": {
+            "strings": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "exact": true
+          },
+          "verifier": "ocr",
+          "weight": 1,
+          "tolerance": {
+            "cer_max": 0.05
+          }
+        },
+        {
+          "id": "c6",
+          "type": "preserve_region",
+          "spec": {
+            "region": "outside_compass_face_mask",
+            "psnr_min": 28.0,
+            "ucr_max": 0.08
+          },
+          "verifier": "program",
+          "weight": 1
+        }
+      ],
+      "rubrics": [
+        {
+          "id": "r1",
+          "question": "Does the compass needle now rotate cleanly by ~45 degrees toward NE?",
+          "dimension": "controllability"
+        },
+        {
+          "id": "r2",
+          "question": "Does the candle remain lit with flickering flame (preserving Turn 2)?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r3",
+          "question": "Do N, E, S, W markings remain sharp and undisturbed?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r4",
+          "question": "Are oak table and candle body unchanged outside the compass face?",
+          "dimension": "preservation"
+        },
+        {
+          "id": "r5",
+          "question": "Does glass glare over the rotated needle look physically coherent?",
+          "dimension": "seam"
+        }
+      ],
+      "preserve": [
+        "lit candle flame",
+        "cardinal letters",
+        "oak table"
+      ]
+    }
+  ],
+  "metrics": {
+    "controllability": [
+      "edit_accuracy",
+      "ocr_cer"
+    ],
+    "realism": [
+      "videoscore2"
+    ],
+    "preservation": [
+      "psnr_outside_mask",
+      "unintended_change_rate",
+      "cumulative_drift"
+    ],
+    "seam": [
+      "lighting_integration"
+    ]
+  },
+  "frontier_failure_analysis": {
+    "why_pure_code_fails": "Pure Code struggles with photoreal flickering candle flame light transport onto aged brass.",
+    "why_pure_dit_fails": "Pure DiT corrupts engraved dial letters under flame lighting and cannot rotate only the needle on Turn 3.",
+    "expected_best_workflows": [
+      "H3"
+    ]
+  },
+  "hypothesis": {
+    "expected_best": [
+      "H3"
+    ],
+    "expected_worst": [
+      "D",
+      "C"
+    ],
+    "rationale": "Flagship W5 test: local non-rigid flame (DiT) + rigid rotating needle & crisp dial (Code)."
+  }
+}
