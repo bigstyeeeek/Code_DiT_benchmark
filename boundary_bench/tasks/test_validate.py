@@ -204,7 +204,29 @@ class Contracts(unittest.TestCase):
             ),
         )
         v.validate_eval_report(report)
+        soft = dict(report, constraint_violations=["c1"], joint_pass=False, joint_score=.60)
+        v.validate_eval_report(soft)
+        for invalid in (dict(soft, joint_score=.601), dict(soft, joint_pass=True),
+                        dict(soft, vlm_judge=dict(report["vlm_judge"], injection_suspected=True))):
+            with self.assertRaises(v.ValidationError):
+                v.validate_eval_report(invalid)
+        for code in [*v.FATAL_VIOLATIONS, "missing_axis.seam", "missing_evidence.r1"]:
+            self.assertTrue(v.is_fatal_violation(code))
+            fatal = dict(soft, constraint_violations=[code])
+            with self.assertRaises(v.ValidationError):
+                v.validate_eval_report(fatal)
+            v.validate_eval_report(dict(fatal, joint_score=0.))
+        edit = dict(report, turn_id=2, preservation_score=.9)
+        for field in ("clip_text_score", "clip_frame_consistency", "dino_subject_consistency",
+                      "dino_preservation_similarity", "dino_asset_fidelity"):
+            v.validate_eval_report(dict(report, **{field: None}))
+            for value in (None, 0, .5, 1):
+                v.validate_eval_report(dict(edit, **{field: value}))
+            for value in (-.01, 1.01, "0.5", True, float("nan")):
+                with self.subTest(field=field, value=value), self.assertRaises(v.ValidationError):
+                    v.validate_eval_report(dict(edit, **{field: value}))
         for name, bad in (
+            ("dino_preservation_similarity", .9),
             ("task_id", "C1_01"),
             ("joint_score", 1.1),
             ("joint_pass", 1),

@@ -39,7 +39,8 @@ def _localized_mask(diff):
 def eval_preservation(prev_frames, curr_frames, edit_mask=None, delta=.05, psnr_min=28., ucr_max=.08):
     """UCR is the fraction of changed pixels, lower is better."""
     if prev_frames.shape != curr_frames.shape or not len(prev_frames):
-        return dict(status="shape_mismatch", passed=False, preservation_rate=0., noop_suspected=False)
+        return dict(status="shape_mismatch", passed=False, preservation_rate=0., noop_suspected=False,
+                    psnr_min=psnr_min, ucr_max=ucr_max)
     masks = None if edit_mask is None else np.broadcast_to(np.asarray(edit_mask, bool), prev_frames.shape[:-1])
     full, outside, areas = [], [], []
     for i, (a, b) in enumerate(zip(prev_frames, curr_frames)):
@@ -60,7 +61,7 @@ def eval_preservation(prev_frames, curr_frames, edit_mask=None, delta=.05, psnr_
     worst = max(r[2] for r in outside)
     ok = worst <= ucr_max and data["outside_mask_psnr"] >= psnr_min and not noop
     return dict(**data, worst_frame_ucr=worst, worst_frame=int(np.argmax(np.array(outside)[:, 2])),
-                preservation_rate=1-worst, noop_suspected=noop, passed=ok,
+                preservation_rate=1-worst, noop_suspected=noop, passed=ok, psnr_min=psnr_min, ucr_max=ucr_max,
                 status="passed" if ok else "failed")
 
 
@@ -72,6 +73,8 @@ def eval_cumulative_drift(turn1_frames, prev_frames, curr_frames, mask12=None, m
     drift = not initial["passed"] and not initial["noop_suspected"]
     ok = recent["passed"] and not drift
     return dict(previous=recent, initial=initial, cumulative_drift=drift,
+                **{k: recent[k] for k in ("worst_frame_ucr", "outside_mask_psnr", "ucr_max", "psnr_min")
+                   if k in recent},
                 preservation_rate=min(recent["preservation_rate"], initial["preservation_rate"]),
                 noop_suspected=recent["noop_suspected"], passed=ok,
                 status="passed" if ok else "failed")

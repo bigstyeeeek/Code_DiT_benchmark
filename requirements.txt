@@ -5,3 +5,7 @@ pillow
 python-dotenv
 requests
 scipy
+torch
+torchvision
+transformers
+safetensors

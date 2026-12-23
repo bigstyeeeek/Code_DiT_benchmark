@@ -6,6 +6,23 @@ from .tasks.catalog import SIZES
 
 from .eval import OUTPUT
 
+BACKENDS = ("codex_cli", "fal", "openai", "openai_compat", "anthropic", "gemini")
+
+
+def add_pairwise_arguments(parser):
+    parser.add_argument("dirs", nargs="*", type=Path)
+    parser.add_argument("--submissions", nargs="+", type=Path)
+    parser.add_argument("--out", type=Path, default=OUTPUT/"pairwise_elo")
+    parser.add_argument("--split", choices=SIZES, default="seed")
+    parser.add_argument("--tasks", nargs="+")
+    parser.add_argument("--judge-backend", choices=BACKENDS)
+    parser.add_argument("--judge-model")
+    parser.add_argument("--send-video", action="store_true")
+    parser.add_argument("--k", type=int, default=8)
+    parser.add_argument("--usd-budget", type=float, default=3.)
+    parser.add_argument("--n-bootstrap", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=2026)
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="boundary_bench")
@@ -25,11 +42,16 @@ def main(argv=None):
     run.add_argument("--out", type=Path)
     run.add_argument("--split", choices=SIZES, default="seed")
     run.add_argument("--judge-mode", choices=["none", "live"], default="none")
+    run.add_argument("--vision-mode", "--video-metrics", choices=["live", "auto", "off", "fast"], default="live")
+    run.add_argument("--clip-model")
+    run.add_argument("--dino-model")
+    run.add_argument("--vision-device")
     run.add_argument("--dry-run", action="store_true")
     run.add_argument("--usd-budget", type=float, default=3.)
     run.add_argument("--generation-budget", type=float)
     run.add_argument("--mask-dir", type=Path)
     run.add_argument("--tasks", nargs="+", help="Optional subset of task IDs to evaluate")
+    add_pairwise_arguments(commands.add_parser("pairwise-elo"))
     comp = commands.add_parser("compare")
     comp.add_argument("dirs", nargs="+", type=Path)
     comp.add_argument("--out", type=Path, default=OUTPUT/"comparison")
@@ -40,8 +62,7 @@ def main(argv=None):
     audit.add_argument("--sample-size", type=int, default=12)
     for cmd in (run, audit):
         cmd.add_argument("--judge-model")
-        cmd.add_argument("--judge-backend", choices=["fal", "codex_cli", "openai", "openai_compat",
-                                                      "anthropic", "gemini"])
+        cmd.add_argument("--judge-backend", choices=BACKENDS)
     audit.add_argument("--usd-budget", type=float, default=3.)
     args = parser.parse_args(argv)
     if args.command == "build":
@@ -59,6 +80,8 @@ def main(argv=None):
             cost = sum(r.get("compute_ledger", r)["estimated_usd"] for r in rows)
             print(name, len(rows), "planned" if args.dry_run else "written", f"USD {cost:.2f}")
     elif args.command == "evaluate":
+        from dotenv import load_dotenv
+        load_dotenv()
         from .eval.runner import evaluate
         if args.dry_run:
             from .eval.runner import admit
@@ -67,7 +90,11 @@ def main(argv=None):
         evaluate(args.submissions, args.out, args.split, args.judge_mode, args.judge_model,
                  usd_budget=args.usd_budget, task_ids=args.tasks,
                  generation_budget=args.generation_budget, mask_dir=args.mask_dir,
-                 judge_backend=args.judge_backend)
+                 judge_backend=args.judge_backend, vision_mode=args.vision_mode,
+                 clip_model=args.clip_model, dino_model=args.dino_model, vision_device=args.vision_device)
+    elif args.command == "pairwise-elo":
+        from .eval.pairwise_elo import run_cli
+        run_cli(args)
     elif args.command == "compare":
         from .eval.compare import compare
         compare(args.dirs, args.out)

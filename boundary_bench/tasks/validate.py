@@ -12,6 +12,16 @@ from pathlib import Path
 from .catalog import (ROOT, SIZES, load_asset_registry, load_contrast_pairs, load_tasks,
                       load_public_manifest, public, seed_index)
 
+FATAL_VIOLATIONS = frozenset({
+    "is_blank_or_corrupt", "is_frozen_static", "injection_suspected", "missing_submission",
+    "invalid_video", "over_budget", "missing_judgment", "invalid_judgment", "judge_budget",
+})
+
+
+def is_fatal_violation(code: str) -> bool:
+    return code in FATAL_VIOLATIONS or code.startswith(("missing_evidence.", "missing_axis."))
+
+
 BANNED = re.compile(
     r"manim|blender|three[\s._-]*js|remotion|control[\s_-]*net|mini[\s_-]*max|"
     r"in[\s_-]*painting|depth[\s_-]*map|pipe[\s_-]*line|pure[\s_-]*(?:code|dit)|"
@@ -170,12 +180,19 @@ def validate_submission(data):
 
 def validate_eval_report(data):
     validate_schema(data, "eval_report")
+    if data.get("dino_preservation_similarity") is not None:
+        require(data["turn_id"] > 1, "report", "DINO preservation applies only to revisions")
     require((data["preservation_score"] is None) == (data["turn_id"] == 1),
             "report", "preservation applies only to revisions")
     for rows in (data["track1_results"], data["vlm_judge"]["ratings"]):
         require(len({r["id"] for r in rows}) == len(rows), "report", "duplicate result ID")
     if data["constraint_violations"] or data["vlm_judge"]["injection_suspected"]:
-        require(not data["joint_pass"] and data["joint_score"] == 0, "report", "unapplied hard gate")
+        require(not data["joint_pass"], "report", "unapplied hard gate")
+        if data["vlm_judge"]["injection_suspected"] or any(
+                is_fatal_violation(v) for v in data["constraint_violations"]):
+            require(data["joint_score"] == 0, "report", "unapplied fatal gate")
+        else:
+            require(data["joint_score"] <= .60 + 1e-9, "report", "unapplied violation soft cap")
 
 
 

@@ -25,6 +25,37 @@ python -m boundary_bench.cli run-seed --systems pure_dit hybrid_ref --dit-backen
 
 `evaluate` checks delivered videos strictly against each task's `video` specification (`1280×720 @ 24 fps`, `3s–12s` = `72–288` frames; only generators may normalize before submission) and outputs schema-validated `results.json` and `summary.md`.
 
+### CLIP and DINOv2
+
+`evaluate` defaults to `--vision-mode live` independently of `--judge-mode`. Install `requirements.txt` for local inference. The first run may download weights from Hugging Face. For an offline run with weights, point both model flags at local model directories. The alias `--video-metrics` accepts the same modes. Strict `live` requires both models. `auto` tries both and skips them only on ImportError, OSError or RuntimeError during initialization. `off` and `fast` skip both. Check `summary.md` for disabled metrics before promotion. With `--judge-mode none`, missing rubric evidence still blocks joint scores.
+
+| Flag | Environment variable | Default |
+|---|---|---|
+| `--clip-model` | `BOUNDARY_CLIP_MODEL` | `openai/clip-vit-base-patch32` |
+| `--dino-model` | `BOUNDARY_DINO_MODEL` | `facebook/dinov2-base` |
+| `--vision-device` | `BOUNDARY_VISION_DEVICE` | CUDA if available, otherwise CPU |
+
+The runner loads one encoder per run. Its only visual inputs are decoded RGB frames and public reference images. CLIP receives the public instruction. Protected patch measurements reuse the custodian masks supplied to Track 1 via `--mask-dir`. The evaluator caches measurements under `boundary_bench/cache/vision_v1/` by model names, input hashes and sample indices. Use distinct model names or directories when changing weights.
+
+`results.json` includes five nullable scores per report and the complete measurements under `details[uid].vision`. The comparison matrix groups CLIP-Text, CLIP-Frame and DINO-Subj by system and regime alongside the fused joint score and pass rate. DINO-Pres only applies to edits and DINO-Asset only to tasks with public image assets. Missing values display as dashes. Secondary audits reuse the frozen measurements. See [the evaluation protocol](EVALUATION_PROTOCOL.md) for thresholds and fusion rules.
+
+### Reading scores
+
+Higher is better on every scale. Seam ratings run from 0 for visible cutouts or detached overlays to 2 for seamless lighting and edges. A pass requires no violations, minimum active axis ≥ 0.70 and joint score ≥ 0.65. Fatal integrity failures score zero. Otherwise each failed authoritative non-region Track 1 check multiplies precision by 0.65 and each distinct violation multiplies the resulting joint score by 0.60. A positive score with violations cannot serve as a valid first turn.
+
+OCR samples about three frames per second, bounded to 16–24 available frames (frame zero for start-only checks). Substring CER tolerates surrounding labels. An independent VLM transcription may rescue unobservable text, confidence below 0.85 or CER above 0.45. Confident near misses stay failed. Audits use `raw_checks` before applying their own transcriptions. Freeze detection checks adjacent and roughly half-second differences together to retain subtle local motion.
+
+### Blind pairwise Elo
+
+```powershell
+python -m boundary_bench.cli pairwise-elo DIR_A DIR_B --split seed --tasks R3c_01 --judge-backend codex_cli --usd-budget 0
+python -m boundary_bench.eval.pairwise_elo DIR_A DIR_B DIR_C --judge-backend gemini --judge-model $env:VLM_JUDGE_MODEL --send-video --usd-budget 3
+```
+
+Use distinct systems and a compatible judge model. Every pair plays both orders on all shared turns. All six backends support paired frames (`--k 8`). Only `gemini` and `openai_compat` accept `--send-video`, which transmits original validated MP4 bytes. Use anonymized files, including embedded metadata. Relative edit locality is limited to visible evidence in the two candidates.
+
+`pairwise_elo.json` records votes, costs and position consistency. Both JSON and `pairwise_elo.md` show regularized Bradley–Terry Elo for controllability, realism and overall preference with 95% task-bootstrap intervals (`--seed 2026 --n-bootstrap 1000`). Cached votes under `cache/pairwise_elo_v1` cost nothing. Uncached provider calls reserve USD 0.25 each unless using the local CLI. Reported provider cost replaces the estimate when available and may exceed the reserve.
+
 ### Local Isolated Read-Only Codex CLI Judge (`gpt-6.3-astra`, `$0.00`)
 
 Recommended when judging locally without external API spend:

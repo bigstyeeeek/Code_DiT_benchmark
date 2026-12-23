@@ -27,12 +27,23 @@ def eval_temporal_signals(frames_u8, fps=24, motion_required=True):
         if prev is not None:
             delta = np.abs(a-prev)
             diffs.append(delta.mean()/255)
-            changes.append(np.mean(np.max(delta, axis=2) > 10))
-            run = run+1 if changes[-1] < .0002 else 0
+            changes.append(np.mean(np.max(delta, axis=2) > 6))
+            run = run+1 if changes[-1] < .00005 else 0
             longest = max(longest, run)
         prev = a
     d = np.array(diffs or [0.])
-    frozen = float(np.mean(np.asarray(changes or [0.]) < .0002))
+    frozen = float(np.mean(np.asarray(changes or [0.]) < .00005))
+    adj_static = frozen >= .95 or longest >= .90 * len(d)
+    stride = max(1, min(len(frames_u8) // 4, round(fps * .5)))
+    s_changes = []
+    run = strided_longest = 0
+    for i in range(stride, len(frames_u8)):
+        delta = np.abs(frames_u8[i].astype(np.int16) - frames_u8[i-stride].astype(np.int16))
+        s_changes.append(float(np.mean(np.max(delta, axis=2) > 8)))
+        run = run+1 if s_changes[-1] < .00008 else 0
+        strided_longest = max(strided_longest, run)
+    strided_frozen = float(np.mean(np.asarray(s_changes or [0.]) < .00008))
+    strided_static = strided_frozen >= .88 or strided_longest >= .85 * len(s_changes)
     flicker = float(np.abs(np.diff(d)).mean()) if len(d)>1 else 0.
     jump = float(d.max()/(np.median(d)+.001))
     return dict(blank_frame_ratio=len(blank)/len(frames_u8), blank_frames=blank,
@@ -42,7 +53,9 @@ def eval_temporal_signals(frames_u8, fps=24, motion_required=True):
                 dynamic_pixel_fraction=float(np.mean(changes or [0.])),
                 spatial_autocorr=float(np.mean(corr)), chroma_richness=float(np.mean(colors)),
                 is_blank_or_corrupt=bool(blank),
-                is_frozen_static=bool(motion_required and (frozen >= .93 or longest >= .88*len(d))),
+                strided_frozen_ratio=strided_frozen, strided_max_static_run=strided_longest,
+                strided_dynamic_pixel_fraction=float(np.mean(s_changes or [0.])),
+                is_frozen_static=bool(motion_required and adj_static and strided_static),
                 has_abrupt_jump=bool(d.max() > .13 and jump > 6))
 
 

@@ -15,6 +15,13 @@ from .vlm_judge import BoundaryVLMJudge
 from ..tasks.catalog import load_tasks, load_contrast_pairs
 from ..tasks.validate import read
 
+HEADERS = dict(precision_score="Precision", presentation_fitness="Presentation",
+               photorealism_raw="Photoreal_raw", graphic_clarity_raw="Graphic_raw",
+               temporal_coherence="Temporal", seam_score="Seam", preservation_score="Preservation",
+               clip_text_score="CLIP-Text", clip_frame_consistency="CLIP-Frame",
+               dino_subject_consistency="DINO-Subj", dino_preservation_similarity="DINO-Pres",
+               dino_asset_fidelity="DINO-Asset", joint_score="Joint Score", joint_pass="Joint Pass")
+
 
 def _fmt(x):
     return "—" if x is None else f"{x:.4f}"
@@ -53,12 +60,29 @@ def compare(dirs, out):
     matrix = {}
     for group in ("regime", "subtask"):
         profile = matrix[group] = {r["system_id"]: r["summary"][group] for r in runs}
-        rows = [[name, sys, f"{v['passed']}/{v['n']}", *(_fmt(v[k]) for k in PROFILE)]
+        rows = [[name, sys, f"{v['passed']}/{v['n']}", *(_fmt(v.get(k)) for k in PROFILE)]
                 for name in sorted(set().union(*profile.values())) for sys in ids
                 if (v := profile[sys].get(name))]
         _table(lines, group.title()+" × System",
-               [group, "System", "Pass/N", "Precision", "Presentation", "Photoreal_raw",
-                "Graphic_raw", "Temporal", "Seam", "Preservation", "Joint Score", "Joint Pass"], rows)
+               [group, "System", "Pass/N", *(HEADERS[k] for k in PROFILE)], rows)
+
+    baselines = matrix["vision_baselines"] = {sys: {} for sys in ids}
+    fields = ("clip_text_score", "clip_frame_consistency", "dino_subject_consistency")
+    rows = []
+    for name in sorted(set().union(*matrix["regime"].values())):
+        for sys in ids:
+            v = matrix["regime"][sys].get(name)
+            if v is None:
+                continue
+            entry = {k: v.get(k) for k in fields}
+            scores = [x for x in entry.values() if x is not None]
+            entry.update(vision_mean=mean(scores) if scores else None,
+                         joint_score=v["joint_score"], joint_pass=v["joint_pass"])
+            baselines[sys][name] = entry
+            rows.append([name, sys, *map(_fmt, entry.values())])
+    _table(lines, "Off-the-Shelf Vision Baselines (CLIP / DINO) vs. Fused Law 1–3",
+           ["Regime", "System", *(HEADERS[k] for k in fields), "Vision Mean", "Joint Score", "Joint Pass"], rows)
+    lines.append("\nVision Mean averages the available three baseline columns. A dash means unavailable.")
 
     flips = matrix["contrast_pairs"] = []
     for pair in pairs:
@@ -67,7 +91,7 @@ def compare(dirs, out):
             if a not in data or b not in data:
                 continue
             deltas = {k: data[b][k]-data[a][k] for k in PROFILE
-                      if data[b][k] is not None and data[a][k] is not None}
+                      if data[b].get(k) is not None and data[a].get(k) is not None}
             flips.append(dict(task_a=a, task_b=b, flipped=data[a]["joint_pass"] != data[b]["joint_pass"],
                               pair=pair["pair_id"], axis=pair["flip_axis"], system=sys,
                               a=data[a]["joint_pass"], b=data[b]["joint_pass"], deltas=deltas))
@@ -178,7 +202,7 @@ def agreement(first, second):
         if field.startswith("joint"):
             continue
         errors = [abs(u[field]-v[field]) for u, v in zip(first, second)
-                  if u[field] is not None and v[field] is not None]
+                  if u.get(field) is not None and v.get(field) is not None]
         axis_mae[field] = mean(errors) if errors else None
     return dict(axis_mae=axis_mae, n=len(x), rubric_n=len(diffs), pearson_r=float(np.corrcoef(x,y)[0,1]) if variable else None,
                 spearman_rho=float(spearmanr(x,y).statistic) if variable else None,
@@ -223,8 +247,8 @@ def audit_judge(report_dir, submissions, out, sample_size=12, model=None,
             v = judge.judge(judge_input(task, n), turn, locked(n), locked(n-1) if n>1 else None,
                             seed=None)
             fixed = [p for p in row["constraint_violations"] if p in ("over_budget","turn1_baseline_failed")]
-            second = score_turn(task, turn, v, review_checks(turn, info["checks"], v),
-                                info["temporal"], info["preservation"], violations=fixed)
+            second = score_turn(task, turn, v, review_checks(turn, info.get("raw_checks", info["checks"]), v),
+                                info["temporal"], info["preservation"], violations=fixed, vision=info.get("vision"))
             primary.append(row)
             secondary.append(second)
     result = dict(metrics=agreement(primary, secondary), secondary=secondary, vlm_spend=judge.accounting())

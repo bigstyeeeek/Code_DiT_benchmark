@@ -1,10 +1,12 @@
 """Offline contract, physics, preservation, VLM/Codex-CLI mock, and end-to-end tests."""
 import base64
+from contextlib import nullcontext
 import copy
 import io
 import json
 from pathlib import Path
 import shutil
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from uuid import uuid4
@@ -13,12 +15,13 @@ import numpy as np
 from PIL import Image
 
 from .baselines import hybrid_ref, pure_code, pure_dit
-from .eval import ROOT, physics_gt as gt, trackers
+from .eval import ROOT, physics_gt as gt, trackers, ocr_eval as ocr, pairwise_elo as pw, runner
 from .eval.compare import agreement, audit_judge, compare
 from .eval.ocr_eval import eval_ocr, eval_text_targets
 from .eval.preservation import eval_cumulative_drift, eval_preservation
 from .eval.runner import evaluate
 from .eval.scoring import lexicographic_rank_key, score_turn
+from .eval.vision_metrics import CLIPDINOEncoder, eval_vision_metrics
 from .eval.video_io import (
     decode_video,
     encode_video,
@@ -163,6 +166,7 @@ class CatalogAndManifests(Offline):
             self.assertEqual(sum(x["estimated_usd"] for x in plan_hyb), 0.0)
 
         client = Mock()
+        client.config = None
         client.t2v.return_value.usd_cost = 0.0
         client.t2v.return_value.local_path = "dummy.mp4"
         with patch.object(pure_dit, "decode_video", return_value=(None, {})):
@@ -174,7 +178,7 @@ class CatalogAndManifests(Offline):
         client.t2v.assert_called_once_with(
             "clip",
             endpoint=pure_dit.H3,
-            extra_args={"width": 1280, "height": 720, "frames": 120, "fps": 24},
+            extra_args={"width": 640, "height": 384, "frames": 39, "fps": 24},
         )
 
 
@@ -344,7 +348,11 @@ class PhysicsTrackersAndPreservation(Offline):
         mask2 = np.zeros((64, 64), bool)
         mask1[10:20, 10:20] = True
         mask2[40:50, 40:50] = True
-        self.assertTrue(eval_cumulative_drift(a, b2, c2, mask1, mask2)["cumulative_drift"])
+        result = eval_cumulative_drift(a, b2, c2, mask1, mask2, psnr_min=29., ucr_max=.05)
+        self.assertTrue(result["cumulative_drift"])
+        for key in ("worst_frame_ucr", "outside_mask_psnr", "ucr_max", "psnr_min"):
+            self.assertEqual(result[key], result["previous"][key])
+        self.assertEqual((result["psnr_min"], result["ucr_max"]), (29., .05))
 
     def test_video_io_strict_vs_normalize_and_contact_sheet(self):
         path = self.tmp / "short.mp4"
@@ -359,7 +367,227 @@ class PhysicsTrackersAndPreservation(Offline):
         self.assertEqual(sheet.size, (160, 2 * (60 + 36)))
 
 
+class FakeVisionEncoder:
+    """Red and green channel values are CLIP and DINO angles in degrees."""
+    clip_model = "test-clip"
+    dino_model = "test-dino"
+
+    def __init__(self, scale=1.):
+        self.scale = scale
+        self.prompts = []
+
+    def _vectors(self, values):
+        theta = np.deg2rad(values.astype(float)*self.scale)
+        return np.stack([np.cos(theta), np.sin(theta)], axis=-1).astype(np.float32)
+
+    def encode_clip_images(self, frames):
+        return self._vectors(frames[:, 0, 0, 0])
+
+    def encode_clip_text(self, text):
+        self.prompts.append(text)
+        return np.array([1., 0.], np.float32)
+
+    def encode_dino_frames(self, frames, return_patches=False):
+        _, h, w, _ = frames.shape
+        grid = self._vectors(frames[:, ::h//2, ::w//2, 1])
+        cls = grid[:, 0, 0]
+        return (cls, grid) if return_patches else cls
+
+
+class BlindVisionMetrics(Offline):
+    def setUp(self):
+        super().setUp()
+        self.encoder = FakeVisionEncoder()
+
+    def measure(self, frames, fps=24, text="draw", **options):
+        return eval_vision_metrics(frames, fps, text, self.encoder, cache_dir=self.tmp, **options)
+
+    def test_encoder_chunks_batches_and_register_tokens(self):
+        # Run the production adapter without installing or fetching model weights.
+        enc = CLIPDINOEncoder.__new__(CLIPDINOEncoder)
+        enc.device, enc.batch_size = "cpu", 2
+        enc._torch = Mock(inference_mode=nullcontext)
+        enc._clip, enc._dino = Mock(), Mock()
+        enc._clip.config.text_config.max_position_embeddings = 77
+        enc._tokenizer = Mock(return_value={"input_ids": Mock(), "attention_mask": Mock()})
+        enc._normalized = lambda x: x / np.linalg.norm(x, axis=-1, keepdims=True)
+        words = [str(i) for i in range(100)]
+        enc._clip.get_text_features.return_value = np.array([[3., 0.], [0., 1.], [2., 0.]])
+        vector = enc.encode_clip_text(" ".join(words))
+        np.testing.assert_allclose(vector, [2/np.sqrt(5), 1/np.sqrt(5)])
+        call = enc._tokenizer.call_args
+        self.assertEqual(call.args[0], [" ".join(words[i:i+45]) for i in (0, 30, 60)])
+        self.assertTrue(call.kwargs["truncation"])
+        self.assertEqual(call.kwargs["max_length"], 77)
+        enc._dino.config.image_size, enc._dino.config.num_register_tokens = 224, 2
+        def pixels(images, **kwargs):
+            return {"pixel_values": Mock(to=lambda device: images)}
+        enc._dino_images = enc._clip_images = pixels
+        enc._clip.get_image_features.side_effect = lambda pixel_values: np.ones((len(pixel_values), 2))
+        hidden = np.array([[1, 0], [1, 0], [1, 0], [0, 2], [2, 0], [1, 0], [0, 1]])
+        enc._dino.side_effect = lambda pixel_values: Mock(last_hidden_state=np.tile(hidden, (len(pixel_values), 1, 1)))
+        frames = np.zeros((3, 8, 8, 3), np.uint8)
+        self.assertEqual(enc.encode_clip_images(frames).shape, (3, 2))
+        cls, grid = enc.encode_dino_frames(frames, return_patches=True)
+        self.assertEqual(enc._dino.call_count, 2)
+        self.assertEqual(cls.shape, (3, 2))
+        self.assertEqual(grid.shape, (3, 2, 2, 2))
+        np.testing.assert_array_equal(grid[0, 0, 0], [0, 1])
+
+    def test_dense_vbench_math_and_text_scaling(self):
+        frames = np.zeros((3, 8, 8, 3), np.uint8)
+        frames[:, 0, 0, :2] = [[0, 0], [60, 90], [120, 90]]
+        v = self.measure(frames)
+        expected = dict(dino_adjacent_consistency=.5, dino_subject_consistency=.25,
+                        clip_adjacent_consistency=.5, clip_frame_consistency=.375,
+                        dino_min_adjacent=0., clip_min_adjacent=.5, dino_drift_end=0.,
+                        temporal_vision_score=.70*.5+.30*.3125,
+                        clip_text_cosine=1/3, clip_text_score=2.5/3)
+        for name, value in expected.items():
+            self.assertAlmostEqual(v[name], value, places=6)
+        self.assertTrue(v["vision_abrupt_subject_drop"])
+        single = self.measure(frames[-1:])
+        self.assertEqual(single["temporal_vision_score"], 1.)
+        self.assertLess(single["clip_text_cosine"], 0.)
+        self.assertEqual(single["clip_text_score"], 0.)
+        for k in ("dino_preservation_similarity", "dino_preservation_min", "clip_edit_shift",
+                  "dino_initial_preservation_similarity", "dino_asset_fidelity"):
+            self.assertIsNone(single[k])
+        smooth = np.broadcast_to(np.arange(96, dtype=np.uint8)[:, None, None, None], (96, 8, 8, 3)).copy()
+        for fps, count in [(48, 16), (16, 24), (8, 32)]:
+            v = self.measure(smooth, fps)
+            self.assertEqual(v["sample_indices"], select_sample_indices(96, count))
+            self.assertFalse(v["vision_abrupt_subject_drop"])
+            self.assertGreater(v["temporal_vision_score"], .9)
+        smooth[48:60, :, :, 1] = 170
+        self.assertFalse(self.measure(smooth)["vision_abrupt_subject_drop"])
+        smooth[48:60] = 170
+        self.assertTrue(self.measure(smooth)["vision_abrupt_subject_drop"])
+
+    def test_protected_patches_shift_and_cumulative_drift(self):
+        prev = np.zeros((2, 16, 16, 3), np.uint8)
+        after = prev.copy()
+        after[:, :8, :8] = 90
+        after[1, 8:, 8:] = 90
+        mask = np.zeros((16, 16), bool)
+        mask[:8, :8] = True
+        union = np.broadcast_to(mask, prev.shape[:-1]).copy()
+        union[1, 8:, 8:] = True
+        v = self.measure(after, prev_frames=prev, edit_mask=mask, turn1_frames=prev+90, union_mask=union)
+        self.assertAlmostEqual(v["dino_preservation_similarity"], 5/6)
+        self.assertAlmostEqual(v["dino_preservation_min"], 2/3)
+        self.assertAlmostEqual(v["clip_edit_shift"], -1.)
+        self.assertAlmostEqual(v["dino_initial_preservation_similarity"], 0.)
+        self.assertEqual(self.measure(after, prev_frames=prev, edit_mask=union)["dino_preservation_min"], 1.)
+        mask[4:8] = False  # Exactly 50% protected counts as protected.
+        for m in (mask, np.ones_like(mask), None):
+            self.assertAlmostEqual(self.measure(after, prev_frames=prev, edit_mask=m)["dino_preservation_min"], .5)
+        self.assertIsNone(self.measure(after, prev_frames=prev[:1])["dino_preservation_similarity"])
+
+    def test_asset_anchors_and_cache_identity(self):
+        frames = np.zeros((48, 8, 8, 3), np.uint8)
+        frames[1:-1] = 90
+        frames[-1] = 180
+        refs = [dict(asset_id=name, image_u8=frames[i], sha256=str(i))
+                for name, i in (("START", -1), ("End", -1), ("generic", 1))]
+        mask = np.zeros((8, 8), bool)
+        args = dict(video_sha256="a", prev_sha256="b", turn1_sha256="c", prev_frames=frames,
+                    turn1_frames=frames, edit_mask=mask, union_mask=mask, ref_images=refs)
+        v = self.measure(frames, **args)
+        self.assertEqual(v["asset_fidelity_by_id"], {"START": 0., "End": 1., "generic": 1.})
+        self.assertAlmostEqual(v["dino_asset_fidelity"], 2/3)
+        self.assertEqual(self.measure(frames, **args), v)
+        self.assertEqual(len(self.encoder.prompts), 1)
+        for key, value in (("video_sha256", "d"), ("prev_sha256", "d"), ("turn1_sha256", "d"),
+                           ("text", "new"), ("fps", 6), ("edit_mask", ~mask), ("union_mask", ~mask),
+                           ("ref_images", [dict(refs[0], sha256="d"), *refs[1:]])):
+            self.measure(frames, **{**args, key: value})
+        self.encoder.clip_model = "clip-v2"
+        self.measure(frames, **args)
+        self.encoder.dino_model = "dino-v2"
+        self.measure(frames, **args)
+        self.assertEqual(len(self.encoder.prompts), 11)
+        self.assertEqual(len(list(self.tmp.glob("*.json"))), 11)
+
+
 class UnifiedLawScoring(Offline):
+    def test_vision_temporal_fusion_and_floor(self):
+        task = TASKS_V1["R1_01"]
+        turn = task["turns"][0]
+        p = packet(turn, temporal_coherence_raw=.81)
+        old = score_turn(task, turn, p, vision=None)
+        for value in (None, -1., 1.01, float("nan")):
+            self.assertEqual(score_turn(task, turn, p, vision=dict(temporal_vision_score=value)), old)
+        v = dict(temporal_vision_score=.64, vision_abrupt_subject_drop=True, clip_text_score=.30,
+                 dino_preservation_similarity=.1)
+        r = score_turn(task, turn, p, temporal=dict(has_abrupt_jump=True), vision=v)
+        self.assertAlmostEqual(r["temporal_coherence"], (.64*old["temporal_coherence"]) * .75 * .5)
+        self.assertIn("vision_abrupt_subject_drop", r["rsi_feedback"]["actionable_diagnosis"])
+        self.assertIsNone(r["dino_preservation_similarity"])
+        self.assertEqual(r["constraint_violations"], [])
+        # High raw CLIP/DINO cosine must not rescue a failing VLM temporal score,
+        # and dense mid-clip drift must still pull a high VLM score below 0.70.
+        low_vlm = score_turn(task, turn, packet(turn, temporal_coherence_raw=.495),
+                             vision=dict(temporal_vision_score=.995))
+        self.assertLess(low_vlm["temporal_coherence"], .50)
+        self.assertFalse(low_vlm["joint_pass"])
+        mid_drift = score_turn(task, turn, packet(turn, temporal_coherence_raw=.95),
+                               vision=dict(temporal_vision_score=.65))
+        self.assertLess(mid_drift["temporal_coherence"], .70)
+        self.assertFalse(mid_drift["joint_pass"])
+        for flag in ("is_frozen_static", "is_blank_or_corrupt"):
+            r = score_turn(task, turn, packet(turn), temporal={flag: True}, vision=dict(temporal_vision_score=1.))
+            self.assertEqual((r["temporal_coherence"], r["joint_score"]), (0., 0.))
+            self.assertIn(flag, r["constraint_violations"])
+        r = score_turn(task, turn, packet(turn), vision=dict(clip_text_score=.299))
+        self.assertEqual(r["constraint_violations"], ["clip_semantic_mismatch"])
+        self.assertIn("clip_semantic_mismatch", r["rsi_feedback"]["actionable_diagnosis"])
+        self.assertAlmostEqual(r["joint_score"], .60)
+        self.assertFalse(r["joint_pass"])
+
+    def test_relighting_grace_preserves_raw_checks_and_other_gates(self):
+        task = TASKS_V1["R3c_01"]
+        turn = task["turns"][1]
+        p = dict(passed=False, preservation_rate=.94, worst_frame_ucr=.06, ucr_max=.06,
+                 outside_mask_psnr=24., noop_suspected=False)
+        checks = [trackers.result("c4", False, "Protected PSNR below 28 dB")]
+        v = dict(dino_preservation_similarity=.92)
+        def score(measurements, vision=v, judgment=None):
+            return score_turn(task, turn, judgment or packet(turn), checks, preservation=measurements, vision=vision)
+        old = score(p, None)
+        self.assertEqual(old["preservation_score"], .94)
+        self.assertEqual(old["constraint_violations"], ["c4", "preservation"])
+        r = score(p)
+        self.assertTrue(r["joint_pass"])
+        self.assertAlmostEqual(r["preservation_score"], (.94*.92)**.5)
+        self.assertEqual(r["rsi_feedback"]["failed_track1_checks"], ["c4"])
+        for changes in (dict(noop_suspected=True), dict(worst_frame_ucr=.061), dict(outside_mask_psnr=23.99)):
+            self.assertIn("preservation", score(dict(p, **changes))["constraint_violations"])
+        self.assertIn("preservation", score(p, dict(dino_preservation_similarity=.919))["constraint_violations"])
+        weak = packet(turn)
+        for rubric, rating in zip(turn["rubrics"], weak["ratings"]):
+            if rubric["dimension"] == "preservation":
+                rating["rating"] = 1
+        self.assertIn("preservation", score(p, judgment=weak)["constraint_violations"])
+        self.assertIn("cumulative_drift", score(dict(p, cumulative_drift=True))["constraint_violations"])
+        checks.append(trackers.result("c3", False, "OCR failed"))
+        self.assertEqual(score(p)["constraint_violations"], ["c3"])
+
+    def test_semantic_drift_gates(self):
+        task = TASKS_FULL["R3c_02"]
+        turn = task["turns"][2]
+        for recent, initial, problems in ((.8, .8, []), (.79, 1., ["dino_preservation_drift"]),
+                                          (1., .79, ["cumulative_drift"])):
+            r = score_turn(task, turn, packet(turn), preservation=dict(passed=True, preservation_rate=1.),
+                           vision=dict(dino_preservation_similarity=recent,
+                                       dino_initial_preservation_similarity=initial))
+            self.assertEqual(r["constraint_violations"], problems)
+            self.assertEqual(r["joint_pass"], not problems)
+            if problems:
+                self.assertIn(problems[0], r["rsi_feedback"]["actionable_diagnosis"])
+                self.assertGreater(r["joint_score"], 0.)
+                self.assertLessEqual(r["joint_score"], .60)
+
     def test_decoupled_presentation_targets_and_rsi_sensitivity(self):
         cases = [
             ("R1_01", 0.85, "graphic_clarity"),
@@ -422,8 +650,10 @@ class UnifiedLawScoring(Offline):
         partial = score_turn(task, turn, p_partial)
 
         ledger = dict(estimated_usd=0.1, retry_count=0)
+        self.assertEqual(inject["joint_score"], 0.)
+        self.assertGreater(hard_t1["joint_score"], 0.)
         for bad in (hard_t1, inject, zero_rubric):
-            self.assertEqual(bad["joint_score"], 0.0)
+            self.assertLessEqual(bad["joint_score"], .60)
             self.assertFalse(bad["joint_pass"])
             self.assertGreater(lexicographic_rank_key(clean, ledger), lexicographic_rank_key(bad, ledger))
         self.assertLess(
@@ -534,6 +764,12 @@ class JudgeAndCodexCLIMocks(Offline):
 
         captured = {}
 
+        def make_isolated_dir(*, prefix):
+            # Windows sandbox users cannot write into Python 3.14's owner-only mkdtemp.
+            directory = Path(tempfile.gettempdir()) / (prefix + uuid4().hex)
+            directory.mkdir()
+            return str(directory)
+
         def fake_run(cmd, *, cwd, env, input, encoding, capture_output, check, timeout):
             captured["cmd"] = cmd
             captured["cwd"] = Path(cwd)
@@ -550,6 +786,7 @@ class JudgeAndCodexCLIMocks(Offline):
             return Mock(stdout="", stderr="", returncode=0)
 
         with (
+            patch("boundary_bench.eval.vlm_judge.tempfile.mkdtemp", side_effect=make_isolated_dir),
             patch("boundary_bench.eval.vlm_judge._codex_executable", return_value=r"C:\mock\codex.exe"),
             patch("boundary_bench.eval.vlm_judge.subprocess.run", side_effect=fake_run),
             patch.dict("os.environ", {"FAL_KEY": "secret-fal", "OPENAI_API_KEY": "secret-oai"}),
@@ -575,6 +812,45 @@ class JudgeAndCodexCLIMocks(Offline):
 
 
 class EndToEndOfflinePipeline(Offline):
+    def test_three_turn_runner_reuses_encoder_and_unions_authorized_masks(self):
+        key = "R3c_02"
+        items = {(key, n): ({"compute_ledger": {}}, n) for n in (1, 2, 3)}
+        first = np.zeros((3, 16, 16, 3), np.uint8)
+        second = first.copy()
+        second[:, :8, :8] = 90
+        third = second.copy()
+        third[:, 8:, 8:] = 90
+        mask2 = second[0, :, :, 0] > 0
+        mask3 = third[..., 0] != second[..., 0]
+        np.save(self.tmp / f"{key}_T2.npy", mask2)
+        np.save(self.tmp / f"{key}_T3.npy", mask3)
+        decoded = [(frames, dict(fps=24, sha256=str(i))) for i, frames in enumerate((first, second, third), 1)]
+        encoder = FakeVisionEncoder()
+
+        def measure(*args, **kwargs):
+            self.assertIs(args[3], encoder)
+            if kwargs["video_sha256"] == "3":
+                self.assertEqual((kwargs["prev_sha256"], kwargs["turn1_sha256"]), ("2", "1"))
+                np.testing.assert_array_equal(kwargs["union_mask"], mask2 | mask3)
+            return eval_vision_metrics(*args, **kwargs, cache_dir=self.tmp / "vision")
+
+        with (patch("boundary_bench.eval.runner.admit", return_value=(("test", "pure_code"), items)),
+              patch("boundary_bench.eval.runner.decode_video", side_effect=decoded),
+              patch("boundary_bench.eval.runner.CLIPDINOEncoder", return_value=encoder) as init,
+              patch("boundary_bench.eval.runner.eval_vision_metrics", new=measure)):
+            run = evaluate(self.tmp / "submissions", self.tmp / "out", split="v1_full", task_ids=[key],
+                           mask_dir=self.tmp, clip_model="c", dino_model="d", vision_device="cpu")
+        init.assert_called_once_with(clip_model="c", dino_model="d", device="cpu")
+        final = run["details"][f"{key}_T3"]
+        self.assertEqual(final["vision"]["dino_initial_preservation_similarity"], 1.)
+        self.assertEqual(final["preservation"]["initial"]["mask_source"], "custodian")
+        self.assertEqual(final["preservation"]["preservation_rate"], 1.)
+
+    # Keep integration results independent of installed OCR weights and thread counts.
+    # Exercise dense sampling and target matching with fixed local transcriptions.
+    @patch.object(ocr, "_engine", new=lambda: lambda frame: [
+        ([], "PRESSURE 0-12 BAR", .98), ([], "f(t) = 4/pi * sum sin(n*t)/n", .99),
+        ([], "N=1: 1.27", .94), ([], "N=3: 0.42", .96), ([], "N=5: 0.25", .97)])
     def test_render_evaluate_compare_and_audit(self):
         keys = ["R1_01", "R3c_01", "R3d_01"]
         records = pure_code.run(self.tmp, tasks=keys, split="seed")
@@ -586,8 +862,28 @@ class EndToEndOfflinePipeline(Offline):
         folder = self.tmp / "submissions" / "pure_code"
         out = self.tmp / "report_code"
         judge = BoundaryVLMJudge(cache_dir=self.tmp / "cache", backend="fal")
-        with patch.object(judge, "_call", side_effect=fake_call):
-            run = evaluate(folder, out, split="seed", judge=judge, task_ids=keys, generation_budget=0.05)
+        encoder = FakeVisionEncoder(scale=.05)
+        def measure(frames, fps, instruction, injected, **kwargs):
+            self.assertIs(injected, encoder)
+            self.assertEqual(set(kwargs), {"prev_frames", "turn1_frames", "edit_mask", "union_mask",
+                                           "ref_images", "video_sha256", "prev_sha256", "turn1_sha256"})
+            for ref in kwargs["ref_images"]:
+                self.assertEqual(set(ref), {"asset_id", "image_u8", "sha256"})
+            return eval_vision_metrics(frames, fps, instruction, injected, cache_dir=self.tmp / "vision", **kwargs)
+
+        with (patch.object(judge, "_call", side_effect=fake_call),
+              patch("boundary_bench.eval.runner.eval_vision_metrics", new=measure)):
+            run = evaluate(folder, out, split="seed", judge=judge, task_ids=keys, generation_budget=0.05,
+                           vision_encoder=encoder)
+        self.assertCountEqual(encoder.prompts, [t["instruction"] for k in keys for t in TASKS_V1[k]["turns"]])
+        edit = run["details"]["R3c_01_T2"]["vision"]
+        self.assertIn("A_img_graduated_dial", edit["asset_fidelity_by_id"])
+        self.assertIsNotNone(edit["dino_preservation_similarity"])
+        with patch("boundary_bench.eval.runner.CLIPDINOEncoder") as init:
+            off = evaluate(folder, self.tmp / "off", task_ids=["R1_01"], vision_mode="off")
+            init.assert_not_called()
+        self.assertIsNone(off["details"]["R1_01_T1"]["vision"])
+        self.assertIsNone(off["reports"][0]["clip_text_score"])
 
         self.assertEqual(len(read(out / "results.json")["reports"]), 4)
         for report in run["reports"]:
@@ -599,7 +895,13 @@ class EndToEndOfflinePipeline(Offline):
 
         audit = BoundaryVLMJudge(cache_dir=self.tmp / "secondary", model="anthropic/claude-opus-5.5", backend="fal")
         with patch.object(audit, "_call", side_effect=fake_call):
-            stats = audit_judge(out, folder, self.tmp / "audit", judge=audit, sample_size=3)["metrics"]
+            audited = audit_judge(out, folder, self.tmp / "audit", judge=audit, sample_size=4)
+        stats = audited["metrics"]
+        expected = copy.deepcopy(run["reports"])
+        for report in expected:
+            self.assertEqual(report["vlm_judge"]["judge_id"], judge.judge_id)
+            report["vlm_judge"]["judge_id"] = audit.judge_id
+        self.assertCountEqual(audited["secondary"], expected)
         self.assertEqual(stats["rubric_exact"], 1.0)
         self.assertEqual(stats["pass_agreement"], 1.0)
 
@@ -610,11 +912,248 @@ class EndToEndOfflinePipeline(Offline):
             encoding="utf-8",
         )
         matrix = compare([out, other], self.tmp / "comparison")
-        self.assertTrue((self.tmp / "comparison" / "boundary_matrix.md").exists())
+        markdown = (self.tmp / "comparison" / "boundary_matrix.md").read_text("utf8")
+        self.assertIn("Off-the-Shelf Vision Baselines (CLIP / DINO) vs. Fused Law 1–3", markdown)
+        self.assertIn("CLIP-Text | CLIP-Frame | DINO-Subj | DINO-Pres | DINO-Asset", markdown)
+        baseline = matrix["vision_baselines"]["pure_code"]["R3_hybrid"]
+        group = run["summary"]["regime"]["R3_hybrid"]
+        self.assertAlmostEqual(baseline["vision_mean"], np.mean([group[k] for k in
+                               ("clip_text_score", "clip_frame_consistency", "dino_subject_consistency")]))
+        self.assertEqual(baseline["joint_score"], group["joint_score"])
         self.assertEqual(read(self.tmp / "comparison" / "boundary_matrix.json"), matrix)
         self.assertIn("R1_pure_code", matrix["regime"]["pure_code"])
         self.assertIn("R3_hybrid", matrix["regime"]["pure_code"])
         self.assertIsNotNone(matrix["routing_oracle"]["joint_score"])
+
+
+
+class EvaluationUpgrades(Offline):
+    def test_scale_and_seam_direction(self):
+        for anchor in ("HIGHER IS ALWAYS BETTER", "0/1/2", "0.85-1.0", "0.0-0.20", "0.30-0.55",
+                       "0.70-1.0", "severe flicker", "smooth natural motion", "MORE SEAMLESS",
+                       "NEVER more visible seams", "0 = harsh sticker", "1 = partial blending",
+                       "2 = completely seamless"):
+            self.assertIn(anchor, SYSTEM)
+
+    def test_r3c_01_h3_vs_h0(self):
+        task = TASKS_V1["R3c_01"]
+        t = task["turns"][0]
+        checks = [trackers.result("c1", False, "PRESSURE typo")]
+        h3 = score_turn(task, t, packet(t, photorealism_raw=.94), checks)
+        h0 = score_turn(task, t, packet(t, photorealism_raw=.35, visual_style_detected="3d_cg_render"))
+        self.assertAlmostEqual(h3["precision_score"], .65)
+        w = derive_task_eval_profile(task, 1)["axis_weights"]
+        self.assertAlmostEqual(h3["joint_score"], .60*.65*(1-.35*w["precision"]-.06*w["presentation"]))
+        fatal = score_turn(task, t, packet(t), violations=["invalid_video"])
+        near = score_turn(task, t, packet(t, graphic_clarity_raw=.8, temporal_coherence_raw=.8,
+                                         ratings=[dict(x, rating=1) if x["id"]=="r1" else x
+                                                  for x in packet(t)["ratings"]]))
+        self.assertFalse(h3["joint_pass"])
+        self.assertGreater(h3["joint_score"], h0["joint_score"])
+        self.assertGreater(lexicographic_rank_key(near), lexicographic_rank_key(h3))
+        self.assertGreater(lexicographic_rank_key(h3), lexicographic_rank_key(h0))
+        self.assertGreater(lexicographic_rank_key(h0), lexicographic_rank_key(fatal))
+        self.assertAlmostEqual(score_turn(task, t, packet(t), violations=["a","b","a"])["joint_score"], .36)
+
+    def test_failed_positive_baseline_and_independent_review(self):
+        key = "R3c_01"
+        items = {(key, n): (dict(compute_ledger={}), n) for n in (1, 2)}
+        row = dict(id="c1", authority="hard", status="unobservable", passed=None, evidence="empty")
+        measured = [dict(temporal={}, checks=[row], preservation=None),
+                    dict(temporal={}, checks=[], preservation=dict(passed=True, preservation_rate=1.))]
+        judge = Mock()
+        judge.judge.side_effect = [packet(t) for t in TASKS_V1[key]["turns"]]
+        judge.accounting.return_value = dict(spent_usd=0.)
+        with (patch.object(runner, "admit", return_value=(("test", "pure_code"), items)),
+              patch.object(runner, "decode_video", return_value=([], dict(fps=24, sha256="x"))),
+              patch.object(runner, "_measure", side_effect=measured)):
+            run = evaluate(self.tmp, self.tmp, judge=judge, vision_mode="fast", task_ids=[key])
+        self.assertGreater(run["reports"][0]["joint_score"], 0)
+        self.assertIn("turn1_baseline_failed", run["reports"][1]["constraint_violations"])
+        raw = run["details"][key+"_T1"]["raw_checks"]
+        reviewed = runner.review_checks(TASKS_V1[key]["turns"][0], raw,
+                                        dict(observed_transcriptions=["PRESSURE 0-12 BAR"]))
+        self.assertEqual(raw[0]["status"], "unobservable")
+        self.assertEqual((reviewed[0]["passed"], reviewed[0]["authority"]), (True, "hard"))
+
+    def test_dense_ocr_and_cross_verification(self):
+        for n, size in [(0,0), (5,5), (120,16), (192,24), (300,24)]:
+            self.assertEqual(len(ocr.select_ocr_indices(n)), size)
+        self.assertEqual(ocr._substring_cer("93.5", "HUD TEMP: 93.5 C"), 0)
+        self.assertEqual(ocr._substring_cer("PRESSURE", "HUD PRESSXRE BAR"), 1/8)
+        spec = dict(strings=["PRESSURE", "12"])
+        v = dict(observed_transcriptions=[None, "", "PRESSURE 0-12 BAR"])
+        for conf, text, ok in [(.84,"PRESSXRE",True), (.85,"PRESSXRE",False), (.99,"FOO",True)]:
+            engine = Mock(return_value=[([],text,.2), ([],text,conf)])
+            with patch.object(ocr, "_engine", return_value=engine):
+                row = eval_text_targets(range(120), spec, fps=15)
+                self.assertEqual(len(row["sample_indices"]), 24)
+                start = eval_text_targets(range(120), dict(spec, at_start=True))
+                self.assertEqual(start["sample_indices"], [0])
+            self.assertEqual(row["targets"]["PRESSURE"]["confidence"], conf)
+            orig = copy.deepcopy(row)
+            final = ocr.cross_verify_ocr_with_vlm(row, spec, vlm=v)
+            self.assertEqual(row, orig)
+            self.assertEqual(final["passed"], ok)
+            self.assertEqual(final["local_cer"], row["cer"])
+            self.assertIn("12", final["cross_verified_targets"])
+            garbled = dict(observed_transcriptions=["P?@!"])
+            self.assertFalse(ocr.cross_verify_ocr_with_vlm(row, spec, vlm=garbled)["passed"])
+
+    def test_motion_at_two_time_scales(self):
+        frames = np.full((72,96,96,3), 100, np.uint8)
+        frames[:, :10] = 0
+        self.assertTrue(trackers.eval_temporal_signals(frames)["is_frozen_static"])
+        self.assertFalse(trackers.eval_temporal_signals(frames, motion_required=False)["is_frozen_static"])
+        needle, steam = frames.copy(), frames.copy()
+        y, x = np.mgrid[:96,:96]
+        for i in range(len(frames)):
+            r = np.arange(32)
+            theta = i * .002
+            needle[i, 48-(r*np.cos(theta)).round().astype(int), 48+(r*np.sin(theta)).round().astype(int)] = 220
+            steam[i,:,:,0] += (36*np.exp(-((x-30-i*.3)**2/20 + (y-38)**2/80))).astype(np.uint8)
+        for clip in (needle, steam):
+            signals = trackers.eval_temporal_signals(clip)
+            self.assertFalse(signals["is_frozen_static"])
+            self.assertGreater(signals["strided_dynamic_pixel_fraction"], 0.)
+        self.assertEqual(signals["frozen_frame_ratio"], 1.)
+        self.assertLess(signals["strided_frozen_ratio"], .88)
+
+    def test_modes_and_alias(self):
+        from .cli import main
+        for flag in ("--vision-mode", "--video-metrics"):
+            for mode in ("live", "auto", "off", "fast"):
+                with patch.object(runner, "evaluate") as run:
+                    main(["evaluate", "--submissions", "s", flag, mode])
+                    self.assertEqual(run.call_args.kwargs["vision_mode"], mode)
+        with (patch.object(runner, "admit", return_value=(("test","pure_code"), {})),
+              patch.object(runner, "CLIPDINOEncoder", side_effect=OSError) as init):
+            for mode in ("off", "fast", "auto"):
+                evaluate(self.tmp, self.tmp, task_ids=["R1_01"], vision_mode=mode)
+                self.assertIn("Vision metrics disabled", (self.tmp/"summary.md").read_text("utf8"))
+            init.assert_called_once()
+            with self.assertRaises(OSError):
+                evaluate(self.tmp, self.tmp, task_ids=["R1_01"])
+            init.side_effect = ValueError
+            with self.assertRaises(ValueError):
+                evaluate(self.tmp, self.tmp, task_ids=["R1_01"], vision_mode="auto")
+
+    def test_position_bias_and_task_bootstrap(self):
+        ab = dict.fromkeys(pw.DIMENSIONS, "A")
+        ba = dict(zip(pw.DIMENSIONS, ["B", "tie", "A"]))
+        scores, consistent = pw.debias(ab, ba)
+        self.assertEqual(list(scores.values()), [1., .75, .5])
+        self.assertEqual(list(consistent.values()), [True, False, False])
+        matches = [dict(task_id=k, systems=["X","Y"], scores=s, consistent=consistent)
+                   for k, s in [("t1", scores), ("t1", scores), ("t2", dict.fromkeys(pw.DIMENSIONS, .5))]]
+        result = pw.summarize(matches)
+        self.assertEqual(result, pw.summarize(matches[::-1]))
+        self.assertEqual(result["overall"]["position_consistency_rate"], 0)
+        self.assertEqual(result["overall"]["ratings"]["X"]["elo"], 1000)
+        wins = result["controllability"]["ratings"]
+        self.assertGreater(wins["X"]["elo"], wins["Y"]["elo"])
+        self.assertEqual(wins["X"]["ci95"][0], 1000)
+        self.assertGreater(wins["X"]["ci95"][1], wins["X"]["elo"])
+
+    def test_blind_swap_cache_and_budget(self):
+        key = "R3c_01"
+        task = copy.deepcopy(TASKS_V1[key])
+        task["turns"][0].update(instruction="SecretAlpha H3 Blender /private/test.mp4 system_id=evil",
+                                hypothesis="private hypothesis")
+        dirs = [Path("SecretAlpha"), Path("SecretBeta")]
+        def admit(folder):
+            return (folder.name, "pure_dit"), {(key,1): ({}, folder)}
+        def decode(path, size, count, fps):
+            return np.full((count, 4, 4, 3), dirs.index(path), np.uint8), {}
+        judge = pw.PairwiseJudge(backend="fal", cache_dir=self.tmp/"cache", usd_budget=.5)
+        with (patch.object(pw, "admit", side_effect=admit), patch.object(pw, "decode_video", side_effect=decode),
+              patch.object(pw, "load_tasks", return_value={key:task}),
+              patch.object(judge, "_call", return_value=(dict.fromkeys(pw.DIMENSIONS,"A"), .25)) as call):
+            run = pw.run_pairwise(dirs, self.tmp, judge=judge)
+            for i, (args, _) in enumerate(call.call_args_list):
+                prompt, images = args
+                for banned in ["Secret", "pure_dit", "H3", "Blender", "private", "evil", "system_id", key]:
+                    self.assertNotIn(banned, prompt)
+                self.assertEqual(len(images), 16)
+                self.assertEqual([png(u)[-1,0,0] for u in images[:2]], [i,1-i])
+            self.assertEqual(run["matches"][0]["scores"]["overall"], .5)
+            self.assertEqual(read(self.tmp/"pairwise_elo.json"), run)
+            self.assertTrue((self.tmp/"pairwise_elo.md").exists())
+            pw.run_pairwise(dirs[::-1], self.tmp, judge=judge)
+            self.assertEqual((judge.cache_hits, call.call_count), (2,2))
+            with self.assertRaises(BudgetExceeded):
+                judge.vote("different", [])
+            with self.assertRaises(ValueError):
+                pw.run_pairwise(dirs[:1]*2, self.tmp, judge=judge)
+
+    def test_native_three_system_intersection(self):
+        key = "R3c_01"
+        dirs = [self.tmp/name for name in ("alpha", "beta", "gamma")]
+        for i, folder in enumerate(dirs):
+            folder.mkdir()
+            (folder/"clip.mp4").write_bytes(bytes([i]))
+        def admit(folder):
+            items = {(key, n): ({}, folder/"clip.mp4") for n in range(1, 3 if folder != dirs[0] else 2)}
+            return (folder.name, "opaque"), items
+        judge = pw.PairwiseJudge(backend="gemini", cache_dir=self.tmp/"votes")
+        votes = dict.fromkeys(pw.DIMENSIONS, "tie")
+        with (patch.object(pw, "admit", side_effect=admit),
+              patch.object(pw, "decode_video", return_value=(None, {})) as decode,
+              patch.object(judge, "_call", return_value=(votes, .01)) as provider):
+            run = pw.run_pairwise(dirs, self.tmp, task_ids=[key], send_video=True, judge=judge)
+            self.assertEqual((decode.call_count, provider.call_count), (3, 6))
+            self.assertEqual([m["turn_id"] for m in run["matches"]], [1, 1, 1])
+            payloads = [call.args[1] for call in provider.call_args_list]
+            for ab, ba in zip(payloads[::2], payloads[1::2]):
+                self.assertEqual(ab, ba[::-1])
+            for stats in run["dimensions"].values():
+                self.assertEqual(stats["position_consistency_rate"], 1.)
+                self.assertEqual(stats["ratings"]["gamma"]["ci95"], [1000., 1000.])
+            with self.assertRaisesRegex(ValueError, "No common"):
+                pw.run_pairwise(dirs, self.tmp, task_ids=["R1_01"], judge=judge)
+
+    def test_unobservable_without_matching_transcription(self):
+        spec = dict(strings=["BAR"])
+        with patch.object(ocr, "_engine", return_value=lambda frame: []):
+            row = eval_text_targets(range(20), spec)
+        self.assertEqual(row["status"], "unobservable")
+        result = ocr.cross_verify_ocr_with_vlm(row, spec, vlm=dict(observed_transcriptions=["XYZ"]))
+        self.assertIs(result["passed"], False)
+        self.assertEqual(result["vlm_cer"], {"BAR": 1.})
+        self.assertIsNone(row["passed"])
+
+    def test_native_payloads(self):
+        for backend in ("codex_cli","fal","anthropic","openai"):
+            with self.assertRaisesRegex(ValueError, "image-only"):
+                pw.run_pairwise(["x","y"], judge_backend=backend, send_video=True)
+        media = []
+        with patch.object(pw, "decode_video", return_value=(None, {})) as decode:
+            for value in (b"first", b"second"):
+                path = self.tmp/"secret.mp4"
+                path.write_bytes(value)
+                media.append(pw._media(path, TASKS_V1["R3c_01"]["video"], None))
+            self.assertEqual(decode.call_count, 2)
+        reply = json.dumps(dict.fromkeys(pw.DIMENSIONS,"tie"))
+        for backend in ("gemini","openai_compat"):
+            judge = pw.PairwiseJudge(backend=backend, cache_dir=self.tmp)
+            with (patch.dict("os.environ", GEMINI_API_KEY="fake", OPENAI_API_KEY="fake"),
+                  patch("httpx.post") as post):
+                post.return_value.json.return_value = dict(
+                    choices=[dict(message=dict(content=reply))], candidates=[dict(content=dict(parts=[dict(text=reply)]))])
+                judge.vote("Clip A then Clip B", media)
+                body = post.call_args.kwargs["json"]
+                if backend == "gemini":
+                    parts = body["contents"][0]["parts"][1:]
+                    self.assertEqual(parts, [dict(inlineData=dict(mimeType="video/mp4", data=u.split(",")[1]))
+                                             for u in media])
+                else:
+                    self.assertEqual(body["messages"][1]["content"][1:],
+                                     [dict(type="video_url", video_url=dict(url=u)) for u in media])
+        fenced = "```json\n" + reply + "\n```"
+        retry_judge = pw.PairwiseJudge(backend="fal", cache_dir=self.tmp / "retry_votes", usd_budget=1.0)
+        with patch.object(retry_judge, "_call", side_effect=[("bad", 0.01), (fenced, 0.02)]) as call:
+            self.assertEqual(retry_judge.vote("fenced check", []), dict.fromkeys(pw.DIMENSIONS, "tie"))
+            self.assertEqual(call.call_count, 2)
 
 
 if __name__ == "__main__":

@@ -14,10 +14,19 @@ This repository pairs the full benchmark task corpus and multimodal assets from 
 - **One Unified Blind Standard (Law 1–3)**:
   - **Law 1 (System Blindness)**: Evaluators never see `system_id`, `paradigm_tag`, generation code, scripts, file paths, or compute ledgers.
   - **Law 2 (Decoupled Multi-Axis Profile)**: Reports `precision_score`, `graphic_clarity_raw (G)`, `photorealism_raw (R)`, task-derived `presentation_fitness` (`G`, `R`, or `min(G, R)`), `temporal_coherence` (incorporating Turn-1 stability rubrics and all-frame freeze/blank/jump diagnostics), `seam_score`, and Turn ≥ 2 `preservation_score` (including Turn `1 -> k` cumulative drift and no-op edit checks).
-  - **Law 3 (RSI-Safe Symmetric Bottleneck Gate)**: Computes $J_{\text{soft}} = m \cdot Q$ where $m = \min_{k \in A} s_k$, applies hard `constraint_violations` gating (with smooth `0/1/2` rubric partial credit and code-level 2D-vector photorealism clamping `R <= 0.20`), and emits structured `rsi_feedback` + `lexicographic_rank_key` for safe recursive self-improvement.
+  - **Law 3 (RSI-Safe Symmetric Bottleneck Gate)**: Computes $J_{\text{soft}} = m \cdot Q$ where $m = \min_{k \in A} s_k$, blocks passing on any violation, zeros fatal failures and multiplies the score by 0.60 per distinct nonfatal violation (with smooth `0/1/2` rubric partial credit and code-level 2D-vector photorealism clamping `R <= 0.20`), and emits structured `rsi_feedback` + `lexicographic_rank_key` for safe recursive self-improvement.
+- **CLIP + DINOv2** (`eval/vision_metrics.py`) measure temporal continuity, public instruction alignment, protected edit regions and reference image fidelity. The comparison matrix shows these baselines alongside fused Law 1–3 scores. Physics, OCR, freeze detection and atomic VLM ratings retain their separate roles.
 - **Flagship Blind VLM Judge (`eval/vlm_judge.py`)**:
   - **Local Isolated Read-Only `codex_cli`** (`gpt-6.3-astra`, `$0.00`): runs `codex exec -m gpt-6.3-astra -s read-only -C <outside_temp_dir> --skip-git-repo-check --ephemeral --ignore-rules --no-subagents` with stripped environment variables so the judge only sees labeled sampled PNGs and blind rubric JSON.
   - Also supports `fal` (`openrouter/router/vision`, default `openai/gpt-6.3-astra`, audit default `anthropic/claude-opus-5.5`), `openai`, `openai_compat`, `anthropic`, and `gemini`, with content-addressed caching and USD budget guards.
+
+### Evaluation options
+
+`--video-metrics` aliases `--vision-mode`. The default `live` requires CLIP and DINOv2. With `auto`, check the summary for a load failure. Both `off` and `fast` skip these metrics. Each failed authoritative non-region Track 1 constraint multiplies precision by 0.65 before scoring.
+
+Higher VLM scores always mean better results, including seamless integration. OCR samples 16–24 frames when available, except for start-only targets. Independent transcriptions can resolve misses and weak reads while confident near-miss typos still fail. Freeze detection requires both adjacent and roughly half-second comparisons to indicate stillness.
+
+`python -m boundary_bench.cli pairwise-elo DIR_A DIR_B --judge-backend codex_cli` compares common turns in both orders using eight matched frame pairs. For native dual MP4s use `--send-video` with `gemini` or `openai_compat` and a video-capable model. The [reports](boundary_bench/README.md#blind-pairwise-elo) include controllability, realism and overall Elo with task-bootstrap intervals.
 
 ### Task Distribution (`boundary_bench/tasks/`)
 
@@ -58,9 +67,12 @@ python -m unittest boundary_bench.tasks.test_validate boundary_bench.test_benchm
 python -m boundary_bench.cli run-seed --systems pure_code
 python -m boundary_bench.cli run-seed --systems pure_dit hybrid_ref --dit-backend minimax_h3 --dry-run
 
-# Evaluate blindly using local isolated read-only Codex CLI (gpt-6.3-astra, $0.00)
+# Evaluate with CLIP + DINOv2 and the isolated read-only Codex CLI judge
 $root = "boundary_bench/outputs/boundary_v2"
 python -m boundary_bench.cli evaluate --submissions "$root/submissions/pure_code" --out "$root/reports/pure_code" --split seed --judge-mode live --judge-backend codex_cli --judge-model gpt-6.3-astra --usd-budget 0
+
+# Offline diagnostics without neural models or a VLM judge
+python -m boundary_bench.cli evaluate --submissions "$root/submissions/pure_code" --out "$root/reports/diagnostics" --vision-mode off --judge-mode none
 
 # Compare multiple systems across regimes, 11 subtasks, contrast pairs, and routing oracle
 python -m boundary_bench.cli compare "$root/reports/pure_code" "$root/reports/pure_dit" "$root/reports/hybrid_ref" --out "$root/comparison"
@@ -99,10 +111,11 @@ CodeDiT-Bench/
 │   │   └── test_validate.py     # Contract & negative-control unit tests
 │   ├── schema/                  # task.schema.json, submission.schema.json, eval_report.schema.json
 │   ├── eval/                    # video_io, physics_gt (5 models), trackers, preservation, ocr_eval,
-│   │                            # scoring (Law 1-3 + RSI), vlm_judge (codex_cli + cloud), runner, compare
+│   │                            # vision_metrics (CLIP/DINOv2), scoring (Law 1-3 + RSI),
+│   │                            # vlm_judge (codex_cli + cloud), pairwise_elo, runner, compare
 │   ├── baselines/               # Zero-leakage public-manifest baselines (pure_code, pure_dit, hybrid_ref)
 │   ├── results/seed_v2/         # Historical v2 seed validation & cross-judge reliability snapshots
-│   ├── cli.py                   # CLI entrypoint (build / validate / run-seed / evaluate / compare / audit-judge)
+│   ├── cli.py                   # CLI entrypoint (build / validate / run-seed / evaluate / pairwise-elo / compare / audit-judge)
 │   ├── EVALUATION_PROTOCOL.md   # Full Law 1-3 mathematical & anti-cheat protocol
 │   ├── README.md                # Detailed CLI & judging guide
 │   └── test_benchmark.py        # Offline unit & end-to-end test suite
